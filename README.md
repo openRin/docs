@@ -1,6 +1,6 @@
 # Rin Documentation Site (`openRin/docs`)
 
-This repository contains **only** the version manifest (`versions.json`), sync script (`scripts/sync-docs.ts`), and Rspress configuration used to build the multi-version bilingual Rin documentation site.
+This repository contains the version manifest (`versions.json`), sync script (`scripts/sync-docs.ts`), and `@openrin/ssg` configuration (`ssg.config.ts`) used to build the multi-version bilingual Rin documentation site.
 
 All Markdown documentation lives in [`openRin/Rin`](https://github.com/openRin/Rin) and is fetched at build time from the exact commit SHAs pinned in `versions.json`.
 

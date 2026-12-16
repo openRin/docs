@@ -20,20 +20,15 @@ const GENERATED_DIR = join(ROOT, ".generated-docs");
 const TMP_DIR = join(ROOT, ".tmp-sync");
 const PUBLIC_SRC = join(ROOT, "public");
 
-function writeJson(filePath: string, data: unknown): void {
-  writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
-}
-
 function rewriteRepoRelativeLinks(
   dir: string,
   repo: string,
   commit: string,
-  docsPath: string,
 ): void {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
-      rewriteRepoRelativeLinks(full, repo, commit, docsPath);
+      rewriteRepoRelativeLinks(full, repo, commit);
       continue;
     }
     if (!/\.(md|mdx)$/i.test(entry.name)) continue;
@@ -55,32 +50,6 @@ function rewriteRepoRelativeLinks(
     if (updated !== raw) {
       writeFileSync(full, updated, "utf8");
     }
-  }
-}
-
-function writeV1Scaffold(targetLangDir: string, lang: "zh" | "en"): void {
-  const isZh = lang === "zh";
-  writeJson(join(targetLangDir, "_meta.json"), [
-    {
-      text: isZh ? "使用指南" : "Guide",
-      link: "/guide/quick-start",
-      activeMatch: "/guide/",
-    },
-    {
-      text: isZh ? "架构说明" : "Architecture",
-      link: "/architecture",
-      activeMatch: "/architecture",
-    },
-  ]);
-
-  const guideDir = join(targetLangDir, "guide");
-  if (existsSync(guideDir)) {
-    writeJson(join(guideDir, "_meta.json"), [
-      { type: "file", name: "quick-start", label: isZh ? "快速开始" : "Quick Start" },
-      { type: "file", name: "deploy", label: isZh ? "部署指南" : "Deploy Guide" },
-      { type: "file", name: "plugins", label: isZh ? "插件与主题" : "Plugins & Themes" },
-      { type: "file", name: "api-and-mcp", label: isZh ? "API 与 MCP" : "API & MCP" },
-    ]);
   }
 }
 
@@ -153,8 +122,8 @@ async function main() {
       if (item.layout === "locale-bcp47") {
         const zhSrc = join(srcDocsRoot, "zh_CN");
         const enSrc = join(srcDocsRoot, "en_US");
-        const zhDest = join(versionOut, "zh");
-        const enDest = join(versionOut, "en");
+        const zhDest = join(versionOut, "zh_CN");
+        const enDest = join(versionOut, "en_US");
 
         if (!existsSync(zhSrc) || !existsSync(enSrc)) {
           throw new Error(`Missing zh_CN or en_US in ${item.version} (${srcDocsRoot})`);
@@ -162,10 +131,8 @@ async function main() {
 
         cpSync(zhSrc, zhDest, { recursive: true });
         cpSync(enSrc, enDest, { recursive: true });
-        rewriteRepoRelativeLinks(zhDest, manifest.repo, item.commit, item.docsPath);
-        rewriteRepoRelativeLinks(enDest, manifest.repo, item.commit, item.docsPath);
-        writeV1Scaffold(zhDest, "zh");
-        writeV1Scaffold(enDest, "en");
+        rewriteRepoRelativeLinks(zhDest, manifest.repo, item.commit);
+        rewriteRepoRelativeLinks(enDest, manifest.repo, item.commit);
       } else {
         const zhSrc = join(srcDocsRoot, "zh");
         const enSrc = join(srcDocsRoot, "en");
@@ -175,16 +142,6 @@ async function main() {
         cpSync(zhSrc, zhDest, { recursive: true });
         cpSync(enSrc, enDest, { recursive: true });
         mergeDirNoOverwrite(join(srcDocsRoot, "public"), join(GENERATED_DIR, "public"));
-
-        if (!existsSync(join(zhDest, "index.md")) && existsSync(join(srcDocsRoot, "index.md"))) {
-          cpSync(join(srcDocsRoot, "index.md"), join(zhDest, "index.md"));
-        }
-        if (!existsSync(join(zhDest, "_meta.json")) && existsSync(join(zhDest, "_nav.json"))) {
-          cpSync(join(zhDest, "_nav.json"), join(zhDest, "_meta.json"));
-        }
-        if (!existsSync(join(enDest, "_meta.json")) && existsSync(join(enDest, "_nav.json"))) {
-          cpSync(join(enDest, "_nav.json"), join(enDest, "_meta.json"));
-        }
       }
     }
   } finally {

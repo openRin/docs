@@ -1,9 +1,15 @@
 {
   "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "jsx": "react-jsx",
-    "esModuleInterop": true
+    "jsxImportSource": "@openrin/theme-sdk",
+    "types": ["bun", "node"]
   },
-  "mdx": {
-    "checkMdx": true
-  }
+  "include": ["ssg.config.ts", "scripts/**/*.ts"]
 }

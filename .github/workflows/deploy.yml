@@ -1,4 +1,4 @@
-name: Deploy Rspress site to Pages
+name: Deploy Rin Docs to Pages
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: bun install
 
-      - name: Sync & build docs with Rspress
+      - name: Sync & build docs with @openrin/ssg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOCS_BASE: /docs/

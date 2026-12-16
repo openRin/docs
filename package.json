@@ -2,17 +2,21 @@
   "name": "openrin-docs",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "sync": "bun scripts/sync-docs.ts",
-    "dev": "bun run sync && rspress dev",
-    "build": "bun run sync && rspress build",
-    "preview": "rspress preview"
+    "dev": "bun run sync && bun scripts/ssg.ts dev",
+    "build": "bun run sync && bun scripts/ssg.ts build",
+    "preview": "bun scripts/ssg.ts preview"
   },
   "dependencies": {
-    "rspress": "^1.25.0"
+    "@openrin/ssg": "^1.0.1-alpha1",
+    "@openrin/theme-sdk": "^1.0.1-alpha1",
+    "@openrin/ui": "^1.0.1-alpha1"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "@types/node": "^22"
+    "@types/node": "^22",
+    "typescript": "7.1.1-rc"
   }
 }
