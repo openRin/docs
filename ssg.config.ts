@@ -80,8 +80,7 @@ export default createDocsSite({
                 buttonText: "部署到 Cloudflare",
               },
               showcase: {
-                lightImage: "/preview-light.webp",
-                darkImage: "/preview-dark.webp",
+                iframeUrl: "https://demo.openrin.org/",
                 alt: "Rin 在线演示 (demo.openrin.org)",
                 caption: "demo.openrin.org",
                 href: "https://demo.openrin.org",
@@ -145,11 +144,10 @@ export default createDocsSite({
                 buttonText: "Deploy to Cloudflare",
               },
               showcase: {
-                lightImage: "/preview-light.webp",
-                darkImage: "/preview-dark.webp",
+                iframeUrl: "https://demo.openrin.org/en/",
                 alt: "Rin Live Demo (demo.openrin.org)",
                 caption: "demo.openrin.org",
-                href: "https://demo.openrin.org",
+                href: "https://demo.openrin.org/en/",
               },
               features: [
                 {
