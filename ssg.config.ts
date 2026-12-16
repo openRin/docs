@@ -76,6 +76,7 @@ export default createDocsSite({
               {
                 text: "深入理解",
                 items: [
+                  { text: "边缘微内核（Edge Core）", slug: "edge-kernel" },
                   { text: "R2 写穿透镜像", slug: "r2-mirror" },
                   { text: "架构说明", slug: "architecture" },
                 ],
@@ -154,6 +155,7 @@ export default createDocsSite({
               {
                 text: "Deep Dive",
                 items: [
+                  { text: "Edge Core Kernel", slug: "edge-kernel" },
                   { text: "R2 Write-Through Mirror", slug: "r2-mirror" },
                   { text: "Architecture", slug: "architecture" },
                 ],
