@@ -76,7 +76,7 @@ export default createDocsSite({
               ],
               deployCard: {
                 label: "部署到 Cloudflare",
-                href: "https://deploy.workers.cloudflare.com/?url=https://github.com/openRin/Rin/tree/next",
+                href: "/guide/deploy",
                 buttonText: "部署到 Cloudflare",
               },
               showcase: {
@@ -140,7 +140,7 @@ export default createDocsSite({
               ],
               deployCard: {
                 label: "Deploy to Cloudflare",
-                href: "https://deploy.workers.cloudflare.com/?url=https://github.com/openRin/Rin/tree/next",
+                href: "/en/guide/deploy",
                 buttonText: "Deploy to Cloudflare",
               },
               showcase: {
