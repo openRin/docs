@@ -25,6 +25,7 @@ export default createDocsSite({
   githubUrl: "https://github.com/openRin/Rin",
   outDir: join(ROOT, "doc_build"),
   base: process.env.DOCS_BASE || "/",
+  siteUrl: process.env.DOCS_SITE_URL || "https://docs.openrin.org",
   publicDir: join(GENERATED_DIR, "public"),
   defaultVersion: manifest.defaultVersion,
   defaultLocale: "zh",

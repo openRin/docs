@@ -27,6 +27,7 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -35,7 +36,8 @@ jobs:
       - name: Sync & build docs with @openrin/ssg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DOCS_BASE: /docs/
+          DOCS_BASE: ${{ steps.pages.outputs.base_path || '/' }}
+          DOCS_SITE_URL: ${{ steps.pages.outputs.origin }}
         run: bun run build
 
       - name: Upload artifact
