@@ -37,7 +37,7 @@ export default createDocsSite({
     if (v.layout === "locale-bcp47") {
       return {
         id: v.version,
-        label: `${v.version} (Latest)`,
+        label: "Next",
         rootDir: join(GENERATED_DIR, v.version),
         landing: true,
         locales: [
@@ -68,47 +68,40 @@ export default createDocsSite({
               },
             ],
             landing: {
-              badge: "Rin v1 · Cloudflare Workers + D1",
-              title: "为边缘而生的开源模块化博客",
-              tagline:
-                "只需 Cloudflare Worker 与 D1 免费额度即可部署。同步 Micro-JSX 零水合 SSR、GitHub 原生插件生态与内置 MCP 服务。",
+              title: "Rin",
+              tagline: "基于 Cloudflare Workers 与 D1 的开源博客系统。",
               actions: [
-                { text: "快速开始", link: "/guide/quick-start", variant: "primary" },
-                { text: "查看架构", link: "/architecture", variant: "secondary" },
+                { text: "阅读文档", link: "/guide/quick-start", variant: "secondary" },
+                { text: "在线演示", link: "https://demo.openrin.org", variant: "secondary" },
               ],
-              quickStartLabel: "本地启动预览",
-              quickStartCommand: "git clone https://github.com/openRin/Rin.git && cd Rin && bun install && bun run dev",
-              featuresTitle: "核心特性",
+              deployCard: {
+                label: "部署到 Cloudflare",
+                href: "https://deploy.workers.cloudflare.com/?url=https://github.com/openRin/Rin/tree/next",
+                buttonText: "部署到 Cloudflare",
+              },
+              showcase: {
+                lightImage: "/preview-light.webp",
+                darkImage: "/preview-dark.webp",
+                alt: "Rin 在线演示 (demo.openrin.org)",
+                caption: "demo.openrin.org",
+                href: "https://demo.openrin.org",
+              },
               features: [
                 {
-                  icon: "zap",
-                  title: "极致轻量与 PoP 缓存",
-                  description: "同步 Micro-JSX 直接输出 HTML，不依赖重型运行时；Worker 入口极简，配合 PoP 缓存实现毫秒级响应。",
+                  title: "零服务器部署",
+                  description: "仅需 Cloudflare Workers + D1 免费额度，无需预配置环境变量。",
                 },
                 {
-                  icon: "layers",
-                  title: "免费额度友好",
-                  description: "仅需 Cloudflare Worker + D1 即可完整运行；R2、KV 与 Turnstile 按需自动探测接入，零强制付费依赖。",
+                  title: "模块化功能",
+                  description: "文章、随笔、评论、友链、全文搜索、统计与 AI 摘要按需开关。",
                 },
                 {
-                  icon: "plug",
-                  title: "插件与主题生态",
-                  description: "通过 @openrin/theme-sdk 与 RIN_PLUGINS 扩展独立主题或功能模块，支持管理后台 GitHub App 一键安装。",
+                  title: "主题与插件",
+                  description: "内置 Rin Classic 主题，支持后台从 GitHub 安装社区主题与插件。",
                 },
                 {
-                  icon: "terminal",
-                  title: "内置 REST API 与 MCP",
-                  description: "提供个人访问令牌与 Streamable HTTP MCP 端点（/api/mcp），让 AI 客户端直接安全地读写博客内容。",
-                },
-                {
-                  icon: "shield",
-                  title: "端到端类型与 HTML 安全",
-                  description: "从 D1 查询到 @openrin/contracts 契约全链路 TypeScript 严格校验，所有渲染 HTML 均经过严格清洗。",
-                },
-                {
-                  icon: "globe",
-                  title: "原生双语与多版本文档",
-                  description: "内置简体中文与英文多语言路由、多版本切换以及零依赖前端全文检索。",
+                  title: "开放接口",
+                  description: "原生多语言、备份导入、REST API 与内置 MCP 端点。",
                 },
               ],
             },
@@ -140,47 +133,40 @@ export default createDocsSite({
               },
             ],
             landing: {
-              badge: "Rin v1 · Cloudflare Workers + D1",
-              title: "Edge-First Modular Blogging Platform",
-              tagline:
-                "Runs comfortably on Cloudflare Workers + D1 free tier. Synchronous Micro-JSX SSR, GitHub-native plugins, and built-in MCP.",
+              title: "Rin",
+              tagline: "Open-source blogging platform built on Cloudflare Workers & D1.",
               actions: [
-                { text: "Quick Start", link: "/en/guide/quick-start", variant: "primary" },
-                { text: "Architecture", link: "/en/architecture", variant: "secondary" },
+                { text: "Read Docs", link: "/en/guide/quick-start", variant: "secondary" },
+                { text: "Live Demo", link: "https://demo.openrin.org", variant: "secondary" },
               ],
-              quickStartLabel: "Run locally in seconds",
-              quickStartCommand: "git clone https://github.com/openRin/Rin.git && cd Rin && bun install && bun run dev",
-              featuresTitle: "Why Rin",
+              deployCard: {
+                label: "Deploy to Cloudflare",
+                href: "https://deploy.workers.cloudflare.com/?url=https://github.com/openRin/Rin/tree/next",
+                buttonText: "Deploy to Cloudflare",
+              },
+              showcase: {
+                lightImage: "/preview-light.webp",
+                darkImage: "/preview-dark.webp",
+                alt: "Rin Live Demo (demo.openrin.org)",
+                caption: "demo.openrin.org",
+                href: "https://demo.openrin.org",
+              },
               features: [
                 {
-                  icon: "zap",
-                  title: "Ultra-Light & PoP Cached",
-                  description: "Synchronous Micro-JSX renders HTML directly with zero hydration overhead and minimal Worker cold starts.",
+                  title: "Zero-Server Deploy",
+                  description: "Runs on Cloudflare Workers + D1 free tier with no required env vars.",
                 },
                 {
-                  icon: "layers",
-                  title: "Free-Tier Ready",
-                  description: "Only Worker + D1 required. R2, KV, and Turnstile are auto-detected and strictly optional.",
+                  title: "Modular Features",
+                  description: "Toggle posts, moments, comments, friends, search, analytics, and AI tools.",
                 },
                 {
-                  icon: "plug",
-                  title: "Theme & Plugin SDK",
-                  description: "Build custom themes and feature modules with @openrin/* SDKs or install community plugins via RIN_PLUGINS.",
+                  title: "Themes & Plugins",
+                  description: "Built-in Rin Classic theme, plus one-click GitHub themes and plugins.",
                 },
                 {
-                  icon: "terminal",
-                  title: "Built-in REST API & MCP",
-                  description: "Authenticate with Personal Access Tokens and connect AI assistants directly via /api/mcp.",
-                },
-                {
-                  icon: "shield",
-                  title: "Strict Types & Sanitized HTML",
-                  description: "End-to-end TypeScript contracts and strict HTML sanitization across edge and browser pipelines.",
-                },
-                {
-                  icon: "globe",
-                  title: "Bilingual & Multi-Version",
-                  description: "First-class English and Simplified Chinese support with versioned documentation.",
+                  title: "Open & Extensible",
+                  description: "Multi-lingual support, full export/import, REST API, and built-in MCP.",
                 },
               ],
             },
@@ -191,13 +177,13 @@ export default createDocsSite({
 
     return {
       id: v.version,
-      label: `${v.version} (Legacy)`,
+      label: "Legacy",
       rootDir: join(GENERATED_DIR, v.version),
       isLegacy: true,
       landing: false,
       legacyNotice: {
-        zh: `你正在查看 Rin ${v.version} 历史版本文档（仅作归档参考）。`,
-        en: `You are viewing legacy Rin ${v.version} documentation (archived).`,
+        zh: "你正在查看 Rin Legacy (v0) 历史版本文档（仅作归档参考）。",
+        en: "You are viewing archived Rin Legacy (v0) documentation.",
       },
       locales: [
         {
