@@ -50,6 +50,7 @@ export default createDocsSite({
             outlineTitle: "本页大纲",
             nav: [
               { text: "使用指南", link: "/guide/quick-start", activeMatch: "/guide/" },
+              { text: "插件开发", link: "/plugins/overview", activeMatch: "/plugins/" },
               { text: "架构说明", link: "/architecture", activeMatch: "/architecture" },
             ],
             sidebar: [
@@ -58,8 +59,18 @@ export default createDocsSite({
                 items: [
                   { text: "快速开始", slug: "guide/quick-start" },
                   { text: "部署指南", slug: "guide/deploy" },
-                  { text: "插件与主题", slug: "guide/plugins" },
+                  { text: "安装与管理插件", slug: "guide/plugins" },
                   { text: "API 与 MCP", slug: "guide/api-and-mcp" },
+                ],
+              },
+              {
+                text: "插件开发",
+                items: [
+                  { text: "插件架构与清单", slug: "plugins/overview" },
+                  { text: "主题开发指南", slug: "plugins/theme-development" },
+                  { text: "功能模块与服务端", slug: "plugins/module-development" },
+                  { text: "管理后台扩展", slug: "plugins/admin-extensions" },
+                  { text: "调试、测试与发布", slug: "plugins/testing-and-publishing" },
                 ],
               },
               {
@@ -117,6 +128,7 @@ export default createDocsSite({
             outlineTitle: "ON THIS PAGE",
             nav: [
               { text: "Guide", link: "/en/guide/quick-start", activeMatch: "/guide/" },
+              { text: "Plugins", link: "/en/plugins/overview", activeMatch: "/plugins/" },
               { text: "Architecture", link: "/en/architecture", activeMatch: "/architecture" },
             ],
             sidebar: [
@@ -125,8 +137,18 @@ export default createDocsSite({
                 items: [
                   { text: "Quick Start", slug: "guide/quick-start" },
                   { text: "Deploy Guide", slug: "guide/deploy" },
-                  { text: "Plugins & Themes", slug: "guide/plugins" },
+                  { text: "Install & Manage Plugins", slug: "guide/plugins" },
                   { text: "API & MCP", slug: "guide/api-and-mcp" },
+                ],
+              },
+              {
+                text: "Plugin Development",
+                items: [
+                  { text: "Architecture & Manifest", slug: "plugins/overview" },
+                  { text: "Theme Development", slug: "plugins/theme-development" },
+                  { text: "Feature Modules & Server", slug: "plugins/module-development" },
+                  { text: "Admin UI Extensions", slug: "plugins/admin-extensions" },
+                  { text: "Testing & Publishing", slug: "plugins/testing-and-publishing" },
                 ],
               },
               {
