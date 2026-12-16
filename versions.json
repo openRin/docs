@@ -1,0 +1,18 @@
+{
+  "repo": "openRin/Rin",
+  "defaultVersion": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "commit": "8363beac38c8efb388359600d008ed0f2928ee9a",
+      "docsPath": "docs",
+      "layout": "locale-bcp47"
+    },
+    {
+      "version": "v0",
+      "commit": "1c4b21626c2214e18b24bb75db285e7baf30c34b",
+      "docsPath": "docs/docs",
+      "layout": "legacy-rspress"
+    }
+  ]
+}

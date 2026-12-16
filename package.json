@@ -1,16 +1,18 @@
 {
-  "name": "rspress-doc-template",
+  "name": "openrin-docs",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "rspress dev",
-    "build": "rspress build",
+    "sync": "bun scripts/sync-docs.ts",
+    "dev": "bun run sync && rspress dev",
+    "build": "bun run sync && rspress build",
     "preview": "rspress preview"
   },
   "dependencies": {
     "rspress": "^1.25.0"
   },
   "devDependencies": {
-    "@types/node": "^16"
+    "@types/bun": "latest",
+    "@types/node": "^22"
   }
 }

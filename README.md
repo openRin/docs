@@ -1,35 +1,31 @@
-# Docs for Rin
+# Rin Documentation Site (`openRin/docs`)
 
-## Quick Start
+This repository contains **only** the version manifest (`versions.json`), sync script (`scripts/sync-docs.ts`), and Rspress configuration used to build the multi-version bilingual Rin documentation site.
+
+All Markdown documentation lives in [`openRin/Rin`](https://github.com/openRin/Rin) and is fetched at build time from the exact commit SHAs pinned in `versions.json`.
+
+## Updating a Version
+
+Edit `versions.json` with the target version name and `openRin/Rin` commit SHA:
+
+```json
+{
+  "version": "v1",
+  "commit": "<commit-sha>",
+  "docsPath": "docs",
+  "layout": "locale-bcp47"
+}
+```
+
+## Local Preview
 
 ```bash
-git clone https://github.com/openRin/docs.git
-cd docs
-bun i
-bun dev
+bun install
+bun run dev
 ```
 
-# License
-```
-MIT License
+Or build the static site into `doc_build/`:
 
-Copyright (c) 2024 Rin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+```bash
+bun run build
 ```

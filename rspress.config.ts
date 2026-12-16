@@ -1,42 +1,53 @@
-import * as path from 'path';
-import { defineConfig } from 'rspress/config';
+import { readFileSync } from "node:fs";
+import * as path from "node:path";
+import { defineConfig } from "rspress/config";
+
+const manifest = JSON.parse(
+  readFileSync(path.join(__dirname, "versions.json"), "utf8"),
+) as {
+  defaultVersion: string;
+  versions: Array<{ version: string }>;
+};
 
 export default defineConfig({
-  root: path.join(__dirname, 'docs'),
-  lang: 'zh',
-  title: 'Rin',
-  description: '️Rin 是一个基于 Cloudflare Pages + Workers + D1 + R2 全家桶的博客，无需服务器无需备案，只需要一个解析到 Cloudflare 的域名即可部署。 ',
-  icon: '/rin-icon.png',
+  root: path.join(__dirname, ".generated-docs"),
+  base: process.env.DOCS_BASE || "/",
+  lang: "zh",
+  title: "Rin",
+  description: "基于 Cloudflare Workers + D1 的开源模块化边缘博客系统",
+  icon: "/rin-icon.png",
+  multiVersion: {
+    default: manifest.defaultVersion,
+    versions: manifest.versions.map((v) => v.version),
+  },
   locales: [
     {
-      lang: 'en',
-      // 导航栏切换语言的标签
-      label: 'English',
-      title: 'Rin',
-      description: 'Dynamic blog based on Cloudflare',
+      lang: "en",
+      label: "English",
+      title: "Rin",
+      description: "An edge-first, modular open-source blogging platform on Cloudflare Workers + D1",
     },
     {
-      lang: 'zh',
-      // 导航栏切换语言的标签
-      label: '简体中文',
-      title: 'Rin',
-      description: '基于 Cloudflare 的动态博客系统',
+      lang: "zh",
+      label: "简体中文",
+      title: "Rin",
+      description: "基于 Cloudflare Workers + D1 的开源模块化边缘博客系统",
     },
   ],
   themeConfig: {
     socialLinks: [
-      { icon: 'github', mode: 'link', content: 'https://github.com/openRin/Rin' },
+      { icon: "github", mode: "link", content: "https://github.com/openRin/Rin" },
     ],
     locales: [
       {
-        lang: 'en',
-        label: 'English',
-        outlineTitle: 'ON THIS Page',
+        lang: "en",
+        label: "English",
+        outlineTitle: "ON THIS PAGE",
       },
       {
-        lang: 'zh',
-        label: '简体中文',
-        outlineTitle: '大纲',
+        lang: "zh",
+        label: "简体中文",
+        outlineTitle: "大纲",
       },
     ],
   },
