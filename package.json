@@ -10,9 +10,9 @@
     "preview": "bun scripts/ssg.ts preview"
   },
   "dependencies": {
-    "@openrin/ssg": "^1.0.1-alpha7",
-    "@openrin/theme-sdk": "^1.0.1-alpha7",
-    "@openrin/ui": "^1.0.1-alpha7"
+    "@openrin/ssg": "^1.0.1-alpha8",
+    "@openrin/theme-sdk": "^1.0.1-alpha8",
+    "@openrin/ui": "^1.0.1-alpha8"
   },
   "devDependencies": {
     "@types/bun": "latest",
