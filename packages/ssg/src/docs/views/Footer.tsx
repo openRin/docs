@@ -1,5 +1,5 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { Icon, Text } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { Icon, Text } from "@openrin/ui/ssr";
 import { Monitor, Moon, Sun } from "lucide";
 
 export interface FooterProps {

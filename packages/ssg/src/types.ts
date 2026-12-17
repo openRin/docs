@@ -1,5 +1,5 @@
 import type { BrowserMarkdownOptions, CompiledMarkdownResult } from "@openrin/markdown";
-import type { SsrNode } from "@openrin/theme-sdk";
+import type { SsrNode } from "@openrin/jsx";
 
 export interface CompiledStyleAsset {
   /** Relative asset path without leading slash, e.g. "assets/style.a1b2c3d4.css" */

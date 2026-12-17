@@ -1,5 +1,6 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { Icon, InlineScript, Row, type SsrNode, Text } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { InlineScript, type SsrNode } from "@openrin/jsx";
+import { Icon, Row, Text } from "@openrin/ui/ssr";
 import { Search, X } from "lucide";
 import type { CompiledStyleAsset } from "../../types.ts";
 import { THEME_INIT_SCRIPT } from "../client.ts";

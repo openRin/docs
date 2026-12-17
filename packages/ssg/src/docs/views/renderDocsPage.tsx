@@ -1,5 +1,5 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { renderHtmlDocument } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { renderHtmlDocument } from "@openrin/jsx";
 import type { RenderContext } from "../../types.ts";
 import type {
   DocsLandingConfig,

@@ -1,5 +1,6 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { cx, Icon } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { cx } from "@openrin/jsx";
+import { Icon } from "@openrin/ui/ssr";
 import { Command } from "lucide";
 
 export interface KbdProps {

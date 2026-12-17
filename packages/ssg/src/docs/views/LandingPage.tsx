@@ -1,5 +1,5 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { Column, Container, Icon, Row } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { Column, Container, Icon, Row } from "@openrin/ui/ssr";
 import { ArrowRight, Cloud, ExternalLink } from "lucide";
 import { routeToHref, withBase } from "../../paths.ts";
 import type { DocsLandingConfig } from "../types.ts";

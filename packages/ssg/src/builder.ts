@@ -1,6 +1,6 @@
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { renderHtmlDocument } from "@openrin/theme-sdk";
+import { renderHtmlDocument } from "@openrin/jsx";
 import { normalizeBase, normalizeRoutePath, routeToHref, routeToOutputFile } from "./paths.ts";
 import { compileLessFiles } from "./styles.ts";
 import type { BuildReport, StaticSiteConfig } from "./types.ts";

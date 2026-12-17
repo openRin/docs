@@ -1,5 +1,5 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { Column, Icon, type IconNode, Row, Text } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { Column, Icon, type IconNode, Row, Text } from "@openrin/ui/ssr";
 import { Moon, Sun, X } from "lucide";
 import { routeToHref, withBase } from "../../paths.ts";
 import type { DocsNavItem, ResolvedSidebarGroup, SwitchOption } from "../types.ts";

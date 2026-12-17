@@ -12,7 +12,7 @@
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "@openrin/theme-sdk",
+    "jsxImportSource": "@openrin/jsx",
     "types": ["bun", "node"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]

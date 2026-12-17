@@ -1,5 +1,5 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { Column, Icon, Text } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { Column, Icon, Text } from "@openrin/ui/ssr";
 import { ArrowLeft } from "lucide";
 
 export interface NotFoundPageProps {

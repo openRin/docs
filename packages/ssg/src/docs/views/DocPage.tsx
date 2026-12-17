@@ -1,5 +1,6 @@
-/** @jsxImportSource @openrin/theme-sdk */
-import { Column, Icon, RawHtml, Row, Text } from "@openrin/theme-sdk";
+/** @jsxImportSource @openrin/jsx */
+import { RawHtml } from "@openrin/jsx";
+import { Column, Icon, Row, Text } from "@openrin/ui/ssr";
 import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide";
 import type { ResolvedDocPage, ResolvedSidebarGroup } from "../types.ts";
 import { Footer } from "./Footer.tsx";
