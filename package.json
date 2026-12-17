@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "sync": "bun scripts/sync-docs.ts",
     "dev": "bun run sync && bun scripts/ssg.ts dev",
@@ -10,9 +13,9 @@
     "preview": "bun scripts/ssg.ts preview"
   },
   "dependencies": {
-    "@openrin/ssg": "^1.0.1-alpha8",
-    "@openrin/theme-sdk": "^1.0.1-alpha8",
-    "@openrin/ui": "^1.0.1-alpha8"
+    "@openrin/ssg": "workspace:*",
+    "@openrin/theme-sdk": "1.0.1-alpha9",
+    "@openrin/ui": "1.0.1-alpha9"
   },
   "devDependencies": {
     "@types/bun": "latest",
