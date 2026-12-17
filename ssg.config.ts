@@ -59,6 +59,8 @@ export default createDocsSite({
                 items: [
                   { text: "快速开始", slug: "guide/quick-start" },
                   { text: "部署指南", slug: "guide/deploy" },
+                  { text: "用户手册", slug: "guide/user-handbook" },
+                  { text: "运维最佳实践", slug: "guide/best-practices" },
                   { text: "安装与管理插件", slug: "guide/plugins" },
                   { text: "API 与 MCP", slug: "guide/api-and-mcp" },
                 ],
@@ -70,12 +72,15 @@ export default createDocsSite({
                   { text: "主题开发指南", slug: "plugins/theme-development" },
                   { text: "功能模块与服务端", slug: "plugins/module-development" },
                   { text: "管理后台扩展", slug: "plugins/admin-extensions" },
+                  { text: "插件开发实战示例", slug: "plugins/examples" },
+                  { text: "插件最佳实践与陷阱", slug: "plugins/best-practices" },
                   { text: "调试、测试与发布", slug: "plugins/testing-and-publishing" },
                 ],
               },
               {
                 text: "深入理解",
                 items: [
+                  { text: "核心特性", slug: "features" },
                   { text: "边缘内核", slug: "edge-kernel" },
                   { text: "R2 写穿透镜像", slug: "r2-mirror" },
                   { text: "架构说明", slug: "architecture" },
@@ -138,6 +143,8 @@ export default createDocsSite({
                 items: [
                   { text: "Quick Start", slug: "guide/quick-start" },
                   { text: "Deploy Guide", slug: "guide/deploy" },
+                  { text: "User Handbook", slug: "guide/user-handbook" },
+                  { text: "Best Practices", slug: "guide/best-practices" },
                   { text: "Install & Manage Plugins", slug: "guide/plugins" },
                   { text: "API & MCP", slug: "guide/api-and-mcp" },
                 ],
@@ -149,12 +156,15 @@ export default createDocsSite({
                   { text: "Theme Development", slug: "plugins/theme-development" },
                   { text: "Feature Modules & Server", slug: "plugins/module-development" },
                   { text: "Admin UI Extensions", slug: "plugins/admin-extensions" },
+                  { text: "Plugin Examples", slug: "plugins/examples" },
+                  { text: "Best Practices & Pitfalls", slug: "plugins/best-practices" },
                   { text: "Testing & Publishing", slug: "plugins/testing-and-publishing" },
                 ],
               },
               {
                 text: "Deep Dive",
                 items: [
+                  { text: "Features Overview", slug: "features" },
                   { text: "Edge Core", slug: "edge-kernel" },
                   { text: "R2 Write-Through Mirror", slug: "r2-mirror" },
                   { text: "Architecture", slug: "architecture" },
