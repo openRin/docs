@@ -4,7 +4,7 @@
   "versions": [
     {
       "version": "v1",
-      "commit": "227931e95900f5d21038b75100d69eafe649a224",
+      "commit": "5559dd8ecdeec01df5917bb10eed48a43ab594d4",
       "docsPath": "docs",
       "layout": "locale-bcp47"
     },

@@ -164,7 +164,7 @@ export default createDocsSite({
               {
                 text: "Deep Dive",
                 items: [
-                  { text: "Features Overview", slug: "features" },
+                  { text: "Core Features", slug: "features" },
                   { text: "Edge Core", slug: "edge-kernel" },
                   { text: "R2 Write-Through Mirror", slug: "r2-mirror" },
                   { text: "Architecture", slug: "architecture" },
