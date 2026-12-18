@@ -23,11 +23,11 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@openrin/contracts": "1.0.1-alpha18",
-    "@openrin/i18n": "1.0.1-alpha18",
-    "@openrin/jsx": "1.0.1-alpha18",
-    "@openrin/markdown": "1.0.1-alpha18",
-    "@openrin/ui": "1.0.1-alpha18",
+    "@openrin/contracts": "1.0.1-alpha19",
+    "@openrin/i18n": "1.0.1-alpha19",
+    "@openrin/jsx": "1.0.1-alpha19",
+    "@openrin/markdown": "1.0.1-alpha19",
+    "@openrin/ui": "1.0.1-alpha19",
     "less": "^4.2.2",
     "lucide": "^1.0.0"
   },
