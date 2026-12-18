@@ -190,7 +190,6 @@ export const v1ZhLocale: DocsLocaleConfig = {
     projectsTitle: "OpenRin 生态仓库",
     projects: [
       {
-        badge: "博客应用 · 12 插件",
         title: "Rin 边缘博客",
         description: "零服务器、模块化开源博客系统，内置文章、媒体、评论、搜索、统计、AI 摘要与 R2 静态镜像。",
         href: "/guide/quick-start",
@@ -198,7 +197,6 @@ export const v1ZhLocale: DocsLocaleConfig = {
         repoLabel: "openRin/Rin",
       },
       {
-        badge: "核心框架 · 25 包",
         title: "@openrin/* SDK",
         description: "完全领域无关的边缘插件内核、声明式资源、CLI 构建工具与 9 个通用平台插件，零 apps/ 目录即可启动新应用。",
         href: "/sdk/overview",
@@ -206,7 +204,6 @@ export const v1ZhLocale: DocsLocaleConfig = {
         repoLabel: "openRin/sdk",
       },
       {
-        badge: "监控与告警 · 4 插件",
         title: "OpenRin Stats",
         description: "基于同一套 SDK 构建的边缘服务可用性监控、邮件/Webhook 故障事件台与公开 SVG 状态徽章页。",
         href: "/stats/overview",
@@ -214,7 +211,6 @@ export const v1ZhLocale: DocsLocaleConfig = {
         repoLabel: "openRin/stats",
       },
       {
-        badge: "官方扩展 · 独立仓库",
         title: "官方插件与主题生态",
         description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",

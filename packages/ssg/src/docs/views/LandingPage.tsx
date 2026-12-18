@@ -164,30 +164,53 @@ export function LandingPage(props: LandingPageProps) {
                 const href = proj.href.startsWith("http")
                   ? proj.href
                   : routeToHref(base, proj.href, true);
+                const repoLink = proj.repoUrl ? (
+                  <a
+                    href={proj.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rin-project-repo"
+                  >
+                    <span>{proj.repoLabel ?? "GitHub"}</span>
+                    <Icon icon={ExternalLink} size={12} />
+                  </a>
+                ) : null;
                 return (
                   <div class="rin-project-card">
-                    <div class="rin-project-top">
-                      {proj.badge ? <span class="rin-project-badge">{proj.badge}</span> : null}
-                      {proj.repoUrl ? (
-                        <a
-                          href={proj.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="rin-project-repo"
-                        >
-                          <span>{proj.repoLabel ?? "GitHub"}</span>
-                          <Icon icon={ExternalLink} size={12} />
+                    {proj.badge ? (
+                      <>
+                        <div class="rin-project-top">
+                          <span class="rin-project-badge">{proj.badge}</span>
+                          {repoLink}
+                        </div>
+                        <a href={href} class="rin-project-main">
+                          <h3 class="rin-project-title">{proj.title}</h3>
+                          <p class="rin-project-desc">{proj.description}</p>
+                          <span class="rin-project-cta">
+                            <span>{props.isZh ? "阅读文档" : "Read docs"}</span>
+                            <Icon icon={ArrowRight} size={14} />
+                          </span>
                         </a>
-                      ) : null}
-                    </div>
-                    <a href={href} class="rin-project-main">
-                      <h3 class="rin-project-title">{proj.title}</h3>
-                      <p class="rin-project-desc">{proj.description}</p>
-                      <span class="rin-project-cta">
-                        <span>{props.isZh ? "阅读文档" : "Read docs"}</span>
-                        <Icon icon={ArrowRight} size={14} />
-                      </span>
-                    </a>
+                      </>
+                    ) : (
+                      <>
+                        <div class="rin-project-header">
+                          <h3 class="rin-project-title">
+                            <a href={href} class="rin-project-title-link">
+                              {proj.title}
+                            </a>
+                          </h3>
+                          {repoLink}
+                        </div>
+                        <a href={href} class="rin-project-main">
+                          <p class="rin-project-desc">{proj.description}</p>
+                          <span class="rin-project-cta">
+                            <span>{props.isZh ? "阅读文档" : "Read docs"}</span>
+                            <Icon icon={ArrowRight} size={14} />
+                          </span>
+                        </a>
+                      </>
+                    )}
                   </div>
                 );
               })}

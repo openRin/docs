@@ -192,7 +192,6 @@ export const v1EnLocale: DocsLocaleConfig = {
     projectsTitle: "OpenRin Ecosystem Repositories",
     projects: [
       {
-        badge: "Blog App · 12 Plugins",
         title: "Rin Blog",
         description:
           "Edge-first open-source blogging platform with posts, media, comments, FTS5 search, analytics, AI summaries, and R2 static mirror.",
@@ -201,7 +200,6 @@ export const v1EnLocale: DocsLocaleConfig = {
         repoLabel: "openRin/Rin",
       },
       {
-        badge: "Core SDK · 25 Packages",
         title: "@openrin/* SDK",
         description:
           "Domain-agnostic plugin kernel, declarative resources, CLI toolchain, and 9 platform core plugins with zero apps/ boilerplate.",
@@ -210,7 +208,6 @@ export const v1EnLocale: DocsLocaleConfig = {
         repoLabel: "openRin/sdk",
       },
       {
-        badge: "Monitoring · 4 Plugins",
         title: "OpenRin Stats",
         description:
           "Edge uptime probes, email/webhook incident desk, and public status pages with crisp SVG badges built on the exact same SDK.",
@@ -219,7 +216,6 @@ export const v1EnLocale: DocsLocaleConfig = {
         repoLabel: "openRin/stats",
       },
       {
-        badge: "Official Extensions",
         title: "Ecosystem Plugins & Themes",
         description:
           "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, and Shiue masonry theme — installable directly from Admin.",

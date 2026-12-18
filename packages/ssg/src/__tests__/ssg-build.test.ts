@@ -265,6 +265,13 @@ describe("createDocsSite + buildStaticSite", () => {
                       repoUrl: "https://github.com/openRin/sdk",
                       repoLabel: "openRin/sdk",
                     },
+                    {
+                      title: "Rin Blog",
+                      description: "Edge blogging platform",
+                      href: "/guide/intro",
+                      repoUrl: "https://github.com/openRin/Rin",
+                      repoLabel: "openRin/Rin",
+                    },
                   ],
                   features: [],
                 },
@@ -277,7 +284,9 @@ describe("createDocsSite + buildStaticSite", () => {
 
     const landingHtml = readFileSync(join(outDir, "index.html"), "utf8");
     expect(landingHtml).toContain("rin-projects-grid");
+    expect(landingHtml).toContain("rin-project-header");
     expect(landingHtml).toContain("@openrin/* SDK");
+    expect(landingHtml).toContain("Rin Blog");
 
     const sdkHtml = readFileSync(join(outDir, "sdk/overview/index.html"), "utf8");
     expect(sdkHtml).toContain("SDK Overview");
