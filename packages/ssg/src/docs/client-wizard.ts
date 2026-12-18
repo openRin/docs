@@ -133,15 +133,18 @@ function render(syncInputs){
   }
   if(focusRepoBtn)focusRepoBtn.hidden=Boolean(state.githubRepo);
 
-  var permCount=isMin?(cfg.minimalPermCount||3):(cfg.recommendedPermCount||8);
+  var permCount=isMin?(cfg.minimalPermCount||4):(cfg.recommendedPermCount||9);
+  var manualCount=cfg.manualPermCount||2;
   if(tokenLink)tokenLink.setAttribute("href",isMin?cfg.minimalTokenUrl:cfg.recommendedTokenUrl);
   if(tokenLabel){
     tokenLabel.textContent=isZh
-      ?"一键生成 API Token（"+(isMin?"最小化 ":"推荐 ")+permCount+" 项权限）"
-      :"Create Pre-filled Token ("+(isMin?"Minimal":"Recommended")+" · "+permCount+" perms)";
+      ?(isMin?"一键生成 API Token（最小化 "+permCount+" 项权限）":"一键生成 API Token（推荐 "+permCount+" 项预填）")
+      :(isMin?"Create Pre-filled Token (Minimal · "+permCount+" perms)":"Create Pre-filled Token (Recommended · "+permCount+" pre-filled)");
   }
   if(permsSummary){
-    permsSummary.textContent=isZh?"查看将自动勾选的 "+permCount+" 项权限":"View "+permCount+" pre-selected permissions";
+    permsSummary.textContent=isZh
+      ?(isMin?"查看将自动预填的 "+permCount+" 项权限":"查看 "+permCount+" 项自动预填权限（另有 "+manualCount+" 项需手动添加）")
+      :(isMin?"View "+permCount+" pre-filled permissions":"View "+permCount+" pre-filled permissions (+ "+manualCount+" manual)");
   }
 
   var activeRepo=state.githubRepo;

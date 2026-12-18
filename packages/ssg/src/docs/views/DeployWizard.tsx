@@ -8,7 +8,6 @@ import {
   Info,
   Rocket,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Zap,
 } from "lucide";
@@ -16,8 +15,7 @@ import { DEFAULT_VARS_STORAGE_KEY } from "../client-vars.ts";
 import {
   buildCloudflareTokenUrl,
   buildSetupUrl,
-  CF_ACCOUNT_ID_URL,
-  CF_PERMISSION_DETAILS,
+  CF_MANUAL_PERMISSION_DETAILS,
   CF_WORKERS_DASH_URL,
   DEFAULT_SITE_DOMAIN,
   MINIMAL_CF_PERMISSIONS,
@@ -26,6 +24,7 @@ import {
   WIZARD_STORAGE_KEY,
 } from "../deploy-wizard.ts";
 import { getDeployWizardCopy } from "../deploy-wizard-copy.ts";
+import { DeployWizardTokenSection } from "./DeployWizardTokenSection.tsx";
 
 export interface DeployWizardProps {
   isZh: boolean;
@@ -112,6 +111,7 @@ export function DeployWizard(props: DeployWizardProps) {
     recommendedTokenUrl,
     minimalPermCount: MINIMAL_CF_PERMISSIONS.length,
     recommendedPermCount: RECOMMENDED_CF_PERMISSIONS.length,
+    manualPermCount: CF_MANUAL_PERMISSION_DETAILS.length,
   });
 
   return (
@@ -203,31 +203,7 @@ export function DeployWizard(props: DeployWizardProps) {
         </WizardStep>
 
         <WizardStep step={3} title={t.step3Title} isZh={isZh} markDoneTitle={t.markDoneTitle}>
-          <div class="rin-wizard-security-note" role="note">
-            <Icon icon={ShieldCheck} size={15} class="rin-wizard-security-icon" />
-            <span>{t.securityNote}</span>
-          </div>
-          <div class="rin-wizard-actions">
-            <a href={recommendedTokenUrl} target="_blank" rel="noopener noreferrer" class="rin-wizard-btn is-primary" data-rin-wizard-token-link="true">
-              <span data-rin-wizard-token-label="true">{t.tokenBtnRec}</span>
-              <Icon icon={ExternalLink} size={13} />
-            </a>
-            <a href={CF_ACCOUNT_ID_URL} target="_blank" rel="noopener noreferrer" class="rin-wizard-btn is-secondary">
-              <span>{t.accountIdBtn}</span>
-              <Icon icon={ExternalLink} size={13} />
-            </a>
-          </div>
-          <details class="rin-wizard-perms">
-            <summary data-rin-wizard-perms-summary="true">{t.permsSummaryRec}</summary>
-            <ul class="rin-wizard-perms-list">
-              {CF_PERMISSION_DETAILS.map((perm) => (
-                <li data-rin-wizard-recommended-only={perm.recommendedOnly ? "true" : undefined}>
-                  <code>{perm.key}</code>
-                  <span>{isZh ? perm.zh : perm.en}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
+          <DeployWizardTokenSection isZh={isZh} t={t} recommendedTokenUrl={recommendedTokenUrl} />
         </WizardStep>
 
         <WizardStep step={4} title={t.step4Title} isZh={isZh} markDoneTitle={t.markDoneTitle}>

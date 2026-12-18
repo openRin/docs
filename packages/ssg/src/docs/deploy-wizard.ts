@@ -1,14 +1,17 @@
 export type DeployWizardMode = "minimal" | "recommended";
+export type CloudflarePermissionType = "edit" | "read" | "purge";
 
 export interface CloudflarePermissionKey {
   readonly key: string;
-  readonly type: "edit" | "read";
+  readonly type: CloudflarePermissionType;
 }
 
 export interface CloudflarePermissionMeta extends CloudflarePermissionKey {
   readonly zh: string;
   readonly en: string;
   readonly recommendedOnly?: boolean;
+  readonly manualAdd?: boolean;
+  readonly verifyOnForm?: boolean;
 }
 
 export const WIZARD_STORAGE_KEY = "openrin-deploy-wizard-v1";
@@ -16,33 +19,45 @@ export const DEFAULT_SITE_DOMAIN = "blog.example.com";
 export const TEMPLATE_GENERATE_URL = "https://github.com/openRin/rin-template/generate";
 export const CF_ACCOUNT_ID_URL = "https://dash.cloudflare.com/?to=/:account/workers-and-pages";
 export const CF_WORKERS_DASH_URL = CF_ACCOUNT_ID_URL;
+export const CF_R2_DASH_URL = "https://dash.cloudflare.com/?to=/:account/r2/overview";
 
 export const MINIMAL_CF_PERMISSIONS: readonly CloudflarePermissionKey[] = [
   { key: "workers_scripts", type: "edit" },
   { key: "d1", type: "edit" },
   { key: "queues", type: "edit" },
+  { key: "account_settings", type: "read" },
 ];
 
 export const RECOMMENDED_CF_PERMISSIONS: readonly CloudflarePermissionKey[] = [
   { key: "workers_scripts", type: "edit" },
   { key: "d1", type: "edit" },
   { key: "queues", type: "edit" },
+  { key: "account_settings", type: "read" },
   { key: "workers_r2", type: "edit" },
+  { key: "zone", type: "read" },
   { key: "workers_routes", type: "edit" },
   { key: "dns", type: "edit" },
-  { key: "cache_rules", type: "edit" },
-  { key: "transform_rules", type: "edit" },
+  { key: "cache", type: "purge" },
 ];
 
 export const CF_PERMISSION_DETAILS: readonly CloudflarePermissionMeta[] = [
   { key: "workers_scripts", type: "edit", zh: "Workers 脚本 · 编辑", en: "Workers Scripts · Edit" },
   { key: "d1", type: "edit", zh: "D1 数据库 · 编辑", en: "D1 · Edit" },
   { key: "queues", type: "edit", zh: "Queues 队列 · 编辑", en: "Queues · Edit" },
+  { key: "account_settings", type: "read", zh: "账户设置 · 读取", en: "Account Settings · Read" },
   {
     key: "workers_r2",
     type: "edit",
     zh: "Workers R2 存储 · 编辑",
     en: "Workers R2 Storage · Edit",
+    recommendedOnly: true,
+    verifyOnForm: true,
+  },
+  {
+    key: "zone",
+    type: "read",
+    zh: "区域 Zone · 读取",
+    en: "Zone · Read",
     recommendedOnly: true,
   },
   {
@@ -60,20 +75,35 @@ export const CF_PERMISSION_DETAILS: readonly CloudflarePermissionMeta[] = [
     recommendedOnly: true,
   },
   {
+    key: "cache",
+    type: "purge",
+    zh: "缓存清除 Cache Purge · 清除",
+    en: "Cache Purge · Purge",
+    recommendedOnly: true,
+  },
+  {
     key: "cache_rules",
     type: "edit",
-    zh: "缓存规则 Cache Rules · 编辑",
-    en: "Cache Rules · Edit",
+    zh: "区域 · 缓存规则 (Cache Rules) · 编辑",
+    en: "Zone · Cache Rules · Edit",
     recommendedOnly: true,
+    manualAdd: true,
   },
   {
     key: "transform_rules",
     type: "edit",
-    zh: "转换规则 Transform Rules · 编辑",
-    en: "Transform Rules · Edit",
+    zh: "区域 · 转换规则 (Transform Rules) · 编辑",
+    en: "Zone · Transform Rules · Edit",
     recommendedOnly: true,
+    manualAdd: true,
   },
 ];
+
+export const CF_AUTO_PREFILLED_PERMISSION_DETAILS: readonly CloudflarePermissionMeta[] =
+  CF_PERMISSION_DETAILS.filter((perm) => !perm.manualAdd);
+
+export const CF_MANUAL_PERMISSION_DETAILS: readonly CloudflarePermissionMeta[] =
+  CF_PERMISSION_DETAILS.filter((perm) => perm.manualAdd);
 
 export function getCloudflarePermissions(
   mode: DeployWizardMode,

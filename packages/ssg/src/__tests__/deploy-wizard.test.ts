@@ -12,6 +12,9 @@ import {
   buildGithubWorkflowUrl,
   buildSetupUrl,
   CF_ACCOUNT_ID_URL,
+  CF_AUTO_PREFILLED_PERMISSION_DETAILS,
+  CF_MANUAL_PERMISSION_DETAILS,
+  CF_R2_DASH_URL,
   CF_WORKERS_DASH_URL,
   MINIMAL_CF_PERMISSIONS,
   normalizeGithubRepo,
@@ -30,7 +33,7 @@ afterEach(() => {
 });
 
 describe("buildCloudflareTokenUrl", () => {
-  test("encodes exact permissionGroupKeys JSON for minimal mode", () => {
+  test("encodes exact official permissionGroupKeys JSON for minimal mode", () => {
     const url = new URL(buildCloudflareTokenUrl("minimal"));
     expect(url.origin + url.pathname).toBe("https://dash.cloudflare.com/profile/api-tokens");
     expect(url.searchParams.get("accountId")).toBe("*");
@@ -43,11 +46,12 @@ describe("buildCloudflareTokenUrl", () => {
       { key: "workers_scripts", type: "edit" },
       { key: "d1", type: "edit" },
       { key: "queues", type: "edit" },
+      { key: "account_settings", type: "read" },
     ]);
-    expect(MINIMAL_CF_PERMISSIONS).toHaveLength(3);
+    expect(MINIMAL_CF_PERMISSIONS).toHaveLength(4);
   });
 
-  test("encodes exact permissionGroupKeys JSON for recommended mode", () => {
+  test("encodes exact official permissionGroupKeys JSON for recommended mode without unsupported keys", () => {
     const url = new URL(buildCloudflareTokenUrl("recommended"));
     expect(url.origin + url.pathname).toBe("https://dash.cloudflare.com/profile/api-tokens");
     expect(url.searchParams.get("accountId")).toBe("*");
@@ -56,17 +60,31 @@ describe("buildCloudflareTokenUrl", () => {
 
     const rawKeys = url.searchParams.get("permissionGroupKeys");
     expect(rawKeys).toBeTruthy();
-    expect(JSON.parse(rawKeys!)).toEqual([
+    const parsed = JSON.parse(rawKeys!) as Array<{ key: string; type: string }>;
+    expect(parsed).toEqual([
       { key: "workers_scripts", type: "edit" },
       { key: "d1", type: "edit" },
       { key: "queues", type: "edit" },
+      { key: "account_settings", type: "read" },
       { key: "workers_r2", type: "edit" },
+      { key: "zone", type: "read" },
       { key: "workers_routes", type: "edit" },
       { key: "dns", type: "edit" },
-      { key: "cache_rules", type: "edit" },
-      { key: "transform_rules", type: "edit" },
+      { key: "cache", type: "purge" },
     ]);
-    expect(RECOMMENDED_CF_PERMISSIONS).toHaveLength(8);
+    expect(RECOMMENDED_CF_PERMISSIONS).toHaveLength(9);
+    const keySet = new Set(parsed.map((item) => item.key));
+    expect(keySet.has("cache_rules")).toBe(false);
+    expect(keySet.has("transform_rules")).toBe(false);
+  });
+
+  test("keeps auto-prefilled and manual permission metadata aligned with official short keys", () => {
+    expect(CF_AUTO_PREFILLED_PERMISSION_DETAILS.map((p) => ({ key: p.key, type: p.type }))).toEqual(
+      [...RECOMMENDED_CF_PERMISSIONS],
+    );
+    expect(CF_AUTO_PREFILLED_PERMISSION_DETAILS.find((p) => p.key === "workers_r2")?.verifyOnForm).toBe(true);
+    expect(CF_MANUAL_PERMISSION_DETAILS.map((p) => p.key)).toEqual(["cache_rules", "transform_rules"]);
+    expect(CF_MANUAL_PERMISSION_DETAILS.every((p) => p.manualAdd && p.recommendedOnly)).toBe(true);
   });
 });
 
@@ -232,8 +250,9 @@ describe("wizard URL builders and intro splitter", () => {
         defaultSiteDomain: "blog.example.com",
         minimalTokenUrl: buildCloudflareTokenUrl("minimal"),
         recommendedTokenUrl: buildCloudflareTokenUrl("recommended"),
-        minimalPermCount: 3,
-        recommendedPermCount: 8,
+        minimalPermCount: 4,
+        recommendedPermCount: 9,
+        manualPermCount: 2,
       }),
     });
     const wizDomainInp = new MockEl({ "data-rin-wizard-input": "siteDomain" });
@@ -241,6 +260,11 @@ describe("wizard URL builders and intro splitter", () => {
     const repoStatus = new MockEl({ "data-rin-wizard-repo-status": "true" }, "Fill repo");
     const tokenLink = new MockEl({ "data-rin-wizard-token-link": "true" });
     const tokenLabel = new MockEl({ "data-rin-wizard-token-label": "true" });
+    const permsSummary = new MockEl({ "data-rin-wizard-perms-summary": "true" });
+    const manualNotice = new MockEl({
+      "data-rin-wizard-manual-notice": "true",
+      "data-rin-wizard-recommended-only": "true",
+    });
     const setupLink = new MockEl({ "data-rin-wizard-setup-link": "true", "data-rin-wizard-recommended-only": "true" });
     const setupUrlEl = new MockEl({ "data-rin-wizard-setup-url": "true" });
     const cfDashLink = new MockEl({ "data-rin-wizard-cf-dash-link": "true", "data-rin-wizard-minimal-only": "true" });
@@ -265,6 +289,7 @@ describe("wizard URL builders and intro splitter", () => {
       if (sel === "[data-rin-wizard-repo-status]") return repoStatus;
       if (sel === "[data-rin-wizard-token-link]") return tokenLink;
       if (sel === "[data-rin-wizard-token-label]") return tokenLabel;
+      if (sel === "[data-rin-wizard-perms-summary]") return permsSummary;
       if (sel === "[data-rin-wizard-setup-link]") return setupLink;
       if (sel === "[data-rin-wizard-setup-url]") return setupUrlEl;
       if (sel === '[data-rin-wizard-value="siteDomain"]') return domainValEl;
@@ -277,7 +302,7 @@ describe("wizard URL builders and intro splitter", () => {
     wiz._qsa = (sel) => {
       if (sel === "[data-rin-wizard-mode]") return [recBtn, minBtn];
       if (sel === "[data-rin-wizard-repo-link]") return [secretsLink, varsLink, workflowLink];
-      if (sel === "[data-rin-wizard-recommended-only]") return [varsBlock, setupLink];
+      if (sel === "[data-rin-wizard-recommended-only]") return [manualNotice, varsBlock, setupLink];
       if (sel === "[data-rin-wizard-minimal-only]") return [minimalInfoNote, cfDashLink];
       if (sel === "[data-rin-wizard-step-toggle]") return [step1Toggle];
       return [];
@@ -332,9 +357,16 @@ describe("wizard URL builders and intro splitter", () => {
     expect(varsLink.getAttribute("href")).toBe("https://github.com/alice/my-blog/settings/variables/actions");
     expect(workflowLink.getAttribute("href")).toBe("https://github.com/alice/my-blog/actions/workflows/deploy.yml");
 
-    // 3. Switch to Minimal -> token URL uses 3 perms, hides Variables & direct setup link, reveals Cloudflare Dashboard CTA & info note
+    // 3. Switch to Minimal -> token URL uses 4 perms, hides manual-add/R2 notice, Variables & direct setup link, reveals Cloudflare Dashboard CTA & info note
+    expect(manualNotice.hidden).toBe(false);
+    expect(tokenLabel.textContent).toBe("Create Pre-filled Token (Recommended · 9 pre-filled)");
+    expect(permsSummary.textContent).toBe("View 9 pre-filled permissions (+ 2 manual)");
+
     minBtn.dispatch("click");
     expect(tokenLink.getAttribute("href")).toBe(buildCloudflareTokenUrl("minimal"));
+    expect(tokenLabel.textContent).toBe("Create Pre-filled Token (Minimal · 4 perms)");
+    expect(permsSummary.textContent).toBe("View 4 pre-filled permissions");
+    expect(manualNotice.hidden).toBe(true);
     expect(varsBlock.hidden).toBe(true);
     expect(setupLink.hidden).toBe(true);
     expect(minimalInfoNote.hidden).toBe(false);
@@ -343,6 +375,7 @@ describe("wizard URL builders and intro splitter", () => {
 
     // 4. Switch back to Recommended & Header Vars Modal edits Site Domain -> syncs back into Wizard input & Step 5 setup URL
     recBtn.dispatch("click");
+    expect(manualNotice.hidden).toBe(false);
     expect(setupLink.hidden).toBe(false);
     expect(cfDashLink.hidden).toBe(true);
     modalSiteInp.value = "https://blog.alice.dev/";
@@ -466,15 +499,23 @@ describe("DeployWizard mounting in createDocsSite", () => {
     expect(zhQuickStart).toContain("快速部署向导");
     expect(zhQuickStart).toContain(TEMPLATE_GENERATE_URL);
     expect(zhQuickStart).toContain(CF_ACCOUNT_ID_URL);
+    expect(zhQuickStart).toContain(CF_R2_DASH_URL);
     expect(zhQuickStart).toContain(CF_WORKERS_DASH_URL);
     expect(zhQuickStart).toContain("CLOUDFLARE_API_TOKEN");
     expect(zhQuickStart).toContain("CLOUDFLARE_ACCOUNT_ID");
     expect(zhQuickStart).toContain("SITE_DOMAIN");
+    expect(zhQuickStart).toContain("SITE_BUCKET");
+    expect(zhQuickStart).toContain(`data-rin-wizard-manual-notice="true"`);
+    expect(zhQuickStart).toContain("区域 · 缓存规则 (Cache Rules) · 编辑");
+    expect(zhQuickStart).toContain("区域 · 转换规则 (Transform Rules) · 编辑");
+    expect(zhQuickStart).toContain("无需手动创建 R2 存储桶或绑定 Worker");
     expect(zhQuickStart).toContain("切勿粘贴到文档站");
     expect(zhQuickStart).toContain("Cloudflare Workers &amp; Pages 控制台");
     expect(zhQuickStart).toContain("https://&lt;worker&gt;.&lt;subdomain&gt;.workers.dev");
     expect(zhQuickStart).not.toContain("my-rin-blog.workers.dev");
     expect(zhQuickStart).not.toContain(`data-rin-wizard-input="workerName"`);
+    expect(zhQuickStart).not.toContain("%22cache_rules%22");
+    expect(zhQuickStart).not.toContain("%22transform_rules%22");
     const introIdx = zhQuickStart.indexOf(`rin-docs-prose-intro`);
     const wizardIdx = zhQuickStart.indexOf(`data-rin-deploy-wizard="true"`);
     const bodyIdx = zhQuickStart.indexOf(`rin-docs-prose-body`);
@@ -485,10 +526,18 @@ describe("DeployWizard mounting in createDocsSite", () => {
     expect(enQuickStart).toContain(`data-rin-deploy-wizard="true"`);
     expect(enQuickStart).toContain("Guided Setup Wizard");
     expect(enQuickStart).toContain(TEMPLATE_GENERATE_URL);
+    expect(enQuickStart).toContain(CF_R2_DASH_URL);
+    expect(enQuickStart).toContain(`data-rin-wizard-manual-notice="true"`);
+    expect(enQuickStart).toContain("Zone · Cache Rules · Edit");
+    expect(enQuickStart).toContain("Zone · Transform Rules · Edit");
+    expect(enQuickStart).toContain("No manual R2 bucket or Worker binding needed");
+    expect(enQuickStart).toContain("SITE_BUCKET");
     expect(enQuickStart).toContain("never into this docs site");
     expect(enQuickStart).toContain("Cloudflare Workers &amp; Pages Dashboard");
     expect(enQuickStart).toContain("https://&lt;worker&gt;.&lt;subdomain&gt;.workers.dev");
     expect(enQuickStart).not.toContain("my-rin-blog.workers.dev");
+    expect(enQuickStart).not.toContain("%22cache_rules%22");
+    expect(enQuickStart).not.toContain("%22transform_rules%22");
 
     expect(zhDeploy).not.toContain(`data-rin-deploy-wizard="true"`);
     expect(enDeploy).not.toContain(`data-rin-deploy-wizard="true"`);

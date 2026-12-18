@@ -142,57 +142,6 @@ html[data-color-mode="dark"] .rin-wizard-hint.is-valid { color: #34d399; }
 :root.dark .rin-wizard-hint.is-error,
 html[data-color-mode="dark"] .rin-wizard-hint.is-error { color: #f87171; }
 
-.rin-wizard-info-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-  margin-bottom: 0.75rem;
-  padding: 0.58rem 0.78rem;
-  border-radius: 0.55rem;
-  border: 1px solid rgb(var(--rin-accent-rgb) / 0.24);
-  background: rgb(var(--rin-accent-rgb) / 0.06);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--rin-text);
-
-  &[hidden] { display: none; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.74rem;
-    padding: 0.06rem 0.34rem;
-    border-radius: 0.3rem;
-    border: 1px solid rgb(var(--rin-accent-rgb) / 0.22);
-    background: var(--rin-surface);
-    color: var(--rin-text);
-    overflow-wrap: anywhere;
-  }
-}
-
-.rin-wizard-info-icon { color: var(--rin-accent); flex-shrink: 0; margin-top: 2px; }
-:root.dark .rin-wizard-info-note,
-html[data-color-mode="dark"] .rin-wizard-info-note {
-  background: rgb(var(--rin-accent-rgb) / 0.11);
-  code { background: #1d1d21; }
-}
-
-.rin-wizard-security-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-  margin-bottom: 0.75rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.55rem;
-  border: 1px solid rgb(16 185 129 / 0.26);
-  background: rgb(16 185 129 / 0.06);
-  font-size: 0.78rem;
-  line-height: 1.48;
-  color: var(--rin-text);
-}
-
-.rin-wizard-security-icon { color: #059669; flex-shrink: 0; margin-top: 2px; }
-:root.dark .rin-wizard-security-icon,
-html[data-color-mode="dark"] .rin-wizard-security-icon { color: #34d399; }
-
 .rin-wizard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
 
 .rin-wizard-btn {
@@ -237,26 +186,6 @@ html[data-color-mode="dark"] .rin-wizard-security-icon { color: #34d399; }
 html[data-color-mode="dark"] .rin-wizard-btn.is-secondary,
 :root.dark .rin-wizard-btn.is-needs-repo,
 html[data-color-mode="dark"] .rin-wizard-btn.is-needs-repo { background: #1d1d21; }
-
-.rin-wizard-perms {
-  margin-top: 0.65rem; font-size: 0.78rem; color: var(--rin-text-muted);
-  summary { cursor: pointer; user-select: none; font-weight: 500; &:hover { color: var(--rin-text); } }
-}
-
-.rin-wizard-perms-list {
-  list-style: none; margin: 0.5rem 0 0; padding: 0.6rem 0.75rem; border-radius: 0.55rem; border: 1px solid var(--rin-border);
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.75rem;
-  li { display: flex; align-items: center; gap: 0.4rem; min-width: 0; &[hidden] { display: none; } }
-  code {
-    font-size: 0.72rem;
-    padding: 0.08rem 0.35rem;
-    border-radius: 0.3rem;
-    border: 1px solid var(--rin-border);
-    background: var(--rin-control-bg);
-    color: var(--rin-text);
-    flex-shrink: 0;
-  }
-}
 
 .rin-wizard-subblock {
   display: flex; flex-direction: column; gap: 0.55rem;

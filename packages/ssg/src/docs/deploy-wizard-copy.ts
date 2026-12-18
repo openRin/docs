@@ -1,4 +1,8 @@
-import { MINIMAL_CF_PERMISSIONS, RECOMMENDED_CF_PERMISSIONS } from "./deploy-wizard.ts";
+import {
+  CF_MANUAL_PERMISSION_DETAILS,
+  MINIMAL_CF_PERMISSIONS,
+  RECOMMENDED_CF_PERMISSIONS,
+} from "./deploy-wizard.ts";
 
 export interface DeployWizardCopy {
   heading: string;
@@ -33,6 +37,30 @@ export interface DeployWizardCopy {
   tokenBtnRec: string;
   accountIdBtn: string;
   permsSummaryRec: string;
+  verifyR2Badge: string;
+  manualPermsHeading: string;
+  manualBadge: string;
+  manualNoticeTitle: string;
+  manualNoticeRulesLead: string;
+  manualNoticeRulesBefore: string;
+  manualNoticeRulesItem1: string;
+  manualNoticeRulesJoin: string;
+  manualNoticeRulesItem2: string;
+  manualNoticeRulesAfter: string;
+  manualNoticeR2Lead: string;
+  manualNoticeR2Before: string;
+  manualNoticeR2Perm: string;
+  manualNoticeR2Mid1: string;
+  manualNoticeR2Link: string;
+  manualNoticeR2Mid2: string;
+  manualNoticeR2Path: string;
+  manualNoticeR2After: string;
+  manualNoticeAutoLead: string;
+  manualNoticeAutoBefore: string;
+  manualNoticeAutoSiteDomain: string;
+  manualNoticeAutoMid: string;
+  manualNoticeAutoSiteBucket: string;
+  manualNoticeAutoAfter: string;
   step4Title: string;
   secretsNeedRepo: string;
   varsNeedRepo: string;
@@ -54,6 +82,7 @@ export interface DeployWizardCopy {
 export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
   const recCount = RECOMMENDED_CF_PERMISSIONS.length;
   const minCount = MINIMAL_CF_PERMISSIONS.length;
+  const manualCount = CF_MANUAL_PERMISSION_DETAILS.length;
   void minCount;
 
   if (isZh) {
@@ -85,11 +114,35 @@ export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
       step2Desc: "点击下方按钮直达模板创建页，填入仓库名并创建，完成后把 owner/repo 填回第 1 步。",
       useTemplateBtn: "使用 openRin/rin-template 创建仓库",
       focusRepoBtn: "建好了，填入仓库名 ↑",
-      step3Title: "一键生成预填全部权限的 Cloudflare API Token",
+      step3Title: "一键生成预填权限的 Cloudflare API Token",
       securityNote: "Token 仅在 Cloudflare 生成并直接填入你的 GitHub 仓库，切勿粘贴到文档站。",
-      tokenBtnRec: `一键生成 API Token（推荐 ${recCount} 项权限）`,
+      tokenBtnRec: `一键生成 API Token（推荐 ${recCount} 项预填）`,
       accountIdBtn: "查看 Cloudflare Account ID",
-      permsSummaryRec: `查看将自动勾选的 ${recCount} 项权限`,
+      permsSummaryRec: `查看 ${recCount} 项自动预填权限（另有 ${manualCount} 项需手动添加）`,
+      verifyR2Badge: "需先启用 R2",
+      manualPermsHeading: `以下 ${manualCount} 项需在 Cloudflare 表单中手动添加（快捷链接暂不支持自动预填）：`,
+      manualBadge: "手动添加",
+      manualNoticeTitle: "推荐配置 · 点击 Create Token 前请核对",
+      manualNoticeRulesLead: "手动补加 2 项区域规则权限：",
+      manualNoticeRulesBefore: "Cloudflare 快捷链接无法自动预填 ",
+      manualNoticeRulesItem1: "区域 · 缓存规则 (Cache Rules) · 编辑",
+      manualNoticeRulesJoin: " 与 ",
+      manualNoticeRulesItem2: "区域 · 转换规则 (Transform Rules) · 编辑",
+      manualNoticeRulesAfter: "，请在表单中手动点击添加后再生成 Token。",
+      manualNoticeR2Lead: "若表单未出现 R2 权限：",
+      manualNoticeR2Before: "若列表中没有 ",
+      manualNoticeR2Perm: "账户 · Workers R2 存储 · 编辑",
+      manualNoticeR2Mid1: "，请先前往 ",
+      manualNoticeR2Link: "Cloudflare 控制台 → R2",
+      manualNoticeR2Mid2: " 一键免费启用（每月 10 GB 免费额度），再在表单手动添加 ",
+      manualNoticeR2Path: "Account → Workers R2 Storage → Edit",
+      manualNoticeR2After: "。",
+      manualNoticeAutoLead: "无需手动创建 R2 存储桶或绑定 Worker：",
+      manualNoticeAutoBefore: "配置好 ",
+      manualNoticeAutoSiteDomain: "SITE_DOMAIN",
+      manualNoticeAutoMid: " 且 Token 具备 R2 权限后，GitHub Actions 部署时会自动创建 R2 存储桶、写入 ",
+      manualNoticeAutoSiteBucket: "SITE_BUCKET",
+      manualNoticeAutoAfter: " 绑定、挂载自定义域名并配置区域规则。",
       step4Title: "一键直达仓库配置 Secrets & Variables",
       secretsNeedRepo: "先在第 1 步填写仓库，直达 Actions Secrets",
       varsNeedRepo: "先在第 1 步填写仓库，直达 Actions Variables",
@@ -142,9 +195,33 @@ export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
     step3Title: "Create Pre-filled Cloudflare API Token",
     securityNote:
       "Generate the token on Cloudflare and paste it directly into GitHub — never into this docs site.",
-    tokenBtnRec: `Create Pre-filled Token (Recommended · ${recCount} perms)`,
+    tokenBtnRec: `Create Pre-filled Token (Recommended · ${recCount} pre-filled)`,
     accountIdBtn: "Find Account ID",
-    permsSummaryRec: `View ${recCount} pre-selected permissions`,
+    permsSummaryRec: `View ${recCount} pre-filled permissions (+ ${manualCount} manual)`,
+    verifyR2Badge: "Requires R2",
+    manualPermsHeading: `Add these ${manualCount} permissions manually in Cloudflare's form (shortcut URLs cannot pre-fill them):`,
+    manualBadge: "Manual",
+    manualNoticeTitle: "Recommended mode · Check before clicking Create Token",
+    manualNoticeRulesLead: "Add 2 Zone Rule permissions manually: ",
+    manualNoticeRulesBefore: "Cloudflare's shortcut URL cannot auto-prefill ",
+    manualNoticeRulesItem1: "Zone · Cache Rules · Edit",
+    manualNoticeRulesJoin: " or ",
+    manualNoticeRulesItem2: "Zone · Transform Rules · Edit",
+    manualNoticeRulesAfter: " — add both manually in the token form before clicking Create Token.",
+    manualNoticeR2Lead: "If R2 is missing from the form: ",
+    manualNoticeR2Before: "If ",
+    manualNoticeR2Perm: "Account · Workers R2 Storage · Edit",
+    manualNoticeR2Mid1: " does not appear, activate R2 once in ",
+    manualNoticeR2Link: "Cloudflare Dashboard → R2",
+    manualNoticeR2Mid2: " (free 10 GB/month tier), then manually add ",
+    manualNoticeR2Path: "Account → Workers R2 Storage → Edit",
+    manualNoticeR2After: ".",
+    manualNoticeAutoLead: "No manual R2 bucket or Worker binding needed: ",
+    manualNoticeAutoBefore: "You do not need to create an R2 bucket or attach Worker bindings — once ",
+    manualNoticeAutoSiteDomain: "SITE_DOMAIN",
+    manualNoticeAutoMid: " is set and the token has R2 permission, GitHub Actions automatically creates the R2 bucket, binds ",
+    manualNoticeAutoSiteBucket: "SITE_BUCKET",
+    manualNoticeAutoAfter: ", attaches your custom domain, and configures Zone rules during deployment.",
     step4Title: "Configure Repo Secrets & Variables",
     secretsNeedRepo: "Fill repo in Step 1 to open Actions Secrets",
     varsNeedRepo: "Fill repo in Step 1 to open Actions Variables",
