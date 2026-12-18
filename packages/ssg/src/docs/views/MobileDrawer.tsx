@@ -1,8 +1,13 @@
 /** @jsxImportSource @openrin/jsx */
 import { Column, Icon, type IconNode, Row, Text } from "@openrin/ui/ssr";
-import { Moon, Sun, X } from "lucide";
+import { Moon, SlidersHorizontal, Sun, X } from "lucide";
 import { withBase } from "../../core/paths.ts";
-import type { DocsNavItem, ResolvedSidebarGroup, SwitchOption } from "../types.ts";
+import type {
+  DocsNavItem,
+  DocsVariablesConfig,
+  ResolvedSidebarGroup,
+  SwitchOption,
+} from "../types.ts";
 import { formatVersionLabel, resolveNavHref, resolveNavIcon } from "./navIcons.ts";
 
 export interface MobileDrawerProps {
@@ -16,6 +21,7 @@ export interface MobileDrawerProps {
   locales: SwitchOption[];
   githubUrl?: string;
   githubIcon: IconNode;
+  variables?: DocsVariablesConfig;
   isZh: boolean;
 }
 
@@ -137,6 +143,20 @@ export function MobileDrawer(props: MobileDrawerProps) {
                 </div>
               ))}
             </Column>
+          ) : null}
+
+          {props.variables ? (
+            <div class="rin-mobile-vars-row">
+              <button
+                type="button"
+                class="rin-mobile-action-pill rin-mobile-vars-pill"
+                data-rin-vars-trigger="true"
+              >
+                <Icon icon={SlidersHorizontal} size={15} />
+                <span>{props.variables.buttonLabel ?? (props.isZh ? "配置域名" : "My Domain")}</span>
+                <span class="rin-vars-count" data-rin-vars-count="true" hidden={true} />
+              </button>
+            </div>
           ) : null}
 
           <Row gap={2} align="center" class="rin-mobile-drawer-foot">

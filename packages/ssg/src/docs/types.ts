@@ -100,6 +100,26 @@ export interface DocsLandingConfig {
 
 export type DocsSidebarConfig = DocsSidebarGroup[] | Record<string, DocsSidebarGroup[]>;
 
+export interface DocsVariableField {
+  readonly key: string;
+  readonly defaultValue: string;
+  readonly aliases?: readonly string[];
+  readonly label: string;
+  readonly placeholder?: string;
+  readonly hint?: string;
+  readonly normalize?: "host" | "identifier" | "raw";
+}
+
+export interface DocsVariablesConfig {
+  readonly storageKey?: string;
+  readonly buttonLabel?: string;
+  readonly title?: string;
+  readonly description?: string;
+  readonly resetLabel?: string;
+  readonly saveLabel?: string;
+  readonly fields: readonly DocsVariableField[];
+}
+
 export interface DocsLocaleConfig {
   id: string;
   label: string;
@@ -110,6 +130,7 @@ export interface DocsLocaleConfig {
   nav?: DocsNavItem[];
   sidebar?: DocsSidebarConfig;
   landing?: DocsLandingConfig;
+  readonly variables?: DocsVariablesConfig;
 }
 
 export interface DocsVersionConfig {
@@ -152,6 +173,7 @@ export interface DocsSiteConfig {
   versions: DocsVersionConfig[];
   markdown?: BrowserMarkdownOptions;
   mermaid?: boolean | DocsMermaidConfig;
+  readonly variables?: DocsVariablesConfig | Record<string, DocsVariablesConfig>;
   footer?: Record<string, string>;
 }
 

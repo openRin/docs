@@ -1,9 +1,14 @@
 /** @jsxImportSource @openrin/jsx */
 import { Icon, type IconNode, Text } from "@openrin/ui/ssr";
-import { Check, ChevronDown, Globe, Menu, Moon, Search, Sun } from "lucide";
+import { Check, ChevronDown, Globe, Menu, Moon, Search, SlidersHorizontal, Sun } from "lucide";
 import { withBase } from "../../core/paths.ts";
 import { resolveActiveNavIndex } from "../nav.ts";
-import type { DocsNavItem, ResolvedSidebarGroup, SwitchOption } from "../types.ts";
+import type {
+  DocsNavItem,
+  DocsVariablesConfig,
+  ResolvedSidebarGroup,
+  SwitchOption,
+} from "../types.ts";
 import { Kbd } from "./Kbd.tsx";
 import { MobileDrawer } from "./MobileDrawer.tsx";
 import { formatVersionLabel } from "./navIcons.ts";
@@ -31,6 +36,7 @@ export interface HeaderProps {
   versions: SwitchOption[];
   locales: SwitchOption[];
   githubUrl?: string;
+  variables?: DocsVariablesConfig;
   showMenuButton?: boolean;
   isZh: boolean;
 }
@@ -42,6 +48,10 @@ export function Header(props: HeaderProps) {
     props.activeNavIndex ??
     resolveActiveNavIndex(props.nav, props.currentSlug ?? "", props.currentRoute);
   const searchPrompt = props.isZh ? "搜索文档、SDK、插件..." : "Search docs, SDK, plugins...";
+  const varsBtnLabel =
+    props.variables?.buttonLabel ?? (props.isZh ? "配置域名" : "My Domain");
+  const varsAriaLabel =
+    props.variables?.title ?? (props.isZh ? "自定义站点变量" : "Customize site variables");
 
   return (
     <>
@@ -134,6 +144,21 @@ export function Header(props: HeaderProps) {
             </div>
 
             <div class="rin-header-right">
+              {props.variables ? (
+                <button
+                  type="button"
+                  class="rin-vars-trigger rin-desktop-only"
+                  data-rin-vars-trigger="true"
+                  aria-label={varsAriaLabel}
+                  title={varsAriaLabel}
+                >
+                  <Icon icon={SlidersHorizontal} size={14} />
+                  <span class="rin-vars-trigger-label">{varsBtnLabel}</span>
+                  <span class="rin-vars-count" data-rin-vars-count="true" hidden={true} />
+                  <span class="rin-vars-dot" aria-hidden="true" />
+                </button>
+              ) : null}
+
               {props.locales.length > 1 && activeLocale ? (
                 <div
                   class="rin-dropdown rin-desktop-only"
@@ -192,6 +217,18 @@ export function Header(props: HeaderProps) {
                 </a>
               ) : null}
 
+              {props.variables ? (
+                <button
+                  type="button"
+                  class="rin-icon-btn rin-vars-mobile-btn rin-mobile-only"
+                  data-rin-vars-trigger="true"
+                  aria-label={varsAriaLabel}
+                >
+                  <Icon icon={SlidersHorizontal} size={16} />
+                  <span class="rin-vars-dot" aria-hidden="true" />
+                </button>
+              ) : null}
+
               <button
                 type="button"
                 class="rin-icon-btn rin-mobile-only"
@@ -226,6 +263,7 @@ export function Header(props: HeaderProps) {
         locales={props.locales}
         githubUrl={props.githubUrl}
         githubIcon={GITHUB_ICON}
+        variables={props.variables}
         isZh={props.isZh}
       />
     </>

@@ -10,6 +10,7 @@ import {
   resolveVersionOptions,
 } from "./discovery.ts";
 import type { DocsSiteConfig } from "./types.ts";
+import { resolveDocsVariablesConfig } from "./vars-transform.ts";
 import {
   renderDocRoute,
   renderLandingRoute,
@@ -19,6 +20,7 @@ import {
 const DOCS_LESS_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "styles/docs.less");
 
 export { resolveActiveNavIndex } from "./nav.ts";
+export { resolveDocsVariablesConfig, transformDocsVariablesHtml } from "./vars-transform.ts";
 export type {
   DocsLandingAction,
   DocsLandingConfig,
@@ -34,6 +36,8 @@ export type {
   DocsSidebarGroup,
   DocsSidebarItem,
   DocsSiteConfig,
+  DocsVariableField,
+  DocsVariablesConfig,
   DocsVersionConfig,
   ResolvedDocSourceRepo,
   SwitchOption,
@@ -77,6 +81,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
         const siteDesc = bundle.locale.description ?? config.description ?? siteTitle;
         const outlineTitle = bundle.locale.outlineTitle ?? (isZh ? "本页大纲" : "ON THIS PAGE");
         const footerText = config.footer?.[bundle.locale.id];
+        const localeVars = resolveDocsVariablesConfig(config, bundle.locale);
         const latestSameLocale =
           bundles.find(
             (b) => b.version.id === config.defaultVersion && b.locale.id === bundle.locale.id,
@@ -109,6 +114,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                 versions: resolveVersionOptions(bundles, bundle, "", ctx.base),
                 locales: resolveLocaleOptions(bundles, bundle, ""),
                 githubUrl: config.githubUrl,
+                variables: localeVars,
                 isZh,
                 landing,
                 footerText,
@@ -146,6 +152,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                 versions: resolveVersionOptions(bundles, bundle, page.slug, ctx.base),
                 locales: resolveLocaleOptions(bundles, bundle, page.slug),
                 githubUrl: config.githubUrl,
+                variables: localeVars,
                 isZh,
                 page,
                 sidebar: resolveSidebarForSlug(bundle, page.slug),
@@ -184,6 +191,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                   versions: resolveVersionOptions(bundles, bundle, fallbackPage.slug, ctx.base),
                   locales: resolveLocaleOptions(bundles, bundle, fallbackPage.slug),
                   githubUrl: config.githubUrl,
+                  variables: localeVars,
                   isZh,
                   page: fallbackPage,
                   sidebar: resolveSidebarForSlug(bundle, fallbackPage.slug),
@@ -202,6 +210,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
       if (defaultBundle) {
         const isZh = defaultBundle.locale.id.startsWith("zh");
         const siteTitle = defaultBundle.locale.title ?? config.title;
+        const defaultVars = resolveDocsVariablesConfig(config, defaultBundle.locale);
         routes.push({
           path: "/404",
           render: (ctx) =>
@@ -220,6 +229,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
               versions: resolveVersionOptions(bundles, defaultBundle, "", ctx.base),
               locales: resolveLocaleOptions(bundles, defaultBundle, ""),
               githubUrl: config.githubUrl,
+              variables: defaultVars,
               isZh,
             }),
         });

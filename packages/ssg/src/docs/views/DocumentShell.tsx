@@ -4,7 +4,9 @@ import { Icon, Row, Text } from "@openrin/ui/ssr";
 import { Search, X } from "lucide";
 import type { CompiledStyleAsset } from "../../types.ts";
 import { THEME_INIT_SCRIPT } from "../client.ts";
+import type { DocsVariablesConfig } from "../types.ts";
 import { Kbd } from "./Kbd.tsx";
+import { VarsDialog } from "./VarsDialog.tsx";
 
 export interface DocumentShellProps {
   title: string;
@@ -14,6 +16,7 @@ export interface DocumentShellProps {
   styles: CompiledStyleAsset[];
   clientScriptHref: string;
   searchIndexHref: string;
+  variables?: DocsVariablesConfig;
   isZh: boolean;
   children: SsrNode;
 }
@@ -101,6 +104,10 @@ export function DocumentShell(props: DocumentShellProps) {
             </Row>
           </div>
         </div>
+
+        {props.variables ? (
+          <VarsDialog variables={props.variables} isZh={props.isZh} />
+        ) : null}
 
         <script defer={true} src={props.clientScriptHref} />
       </body>

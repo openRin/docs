@@ -10,7 +10,13 @@ import {
   ExternalLink,
   GitBranch,
 } from "lucide";
-import type { DocsNavItem, ResolvedDocPage, ResolvedSidebarGroup } from "../types.ts";
+import type {
+  DocsNavItem,
+  DocsVariablesConfig,
+  ResolvedDocPage,
+  ResolvedSidebarGroup,
+} from "../types.ts";
+import { transformDocsVariablesHtml } from "../vars-transform.ts";
 import { Footer } from "./Footer.tsx";
 import { formatVersionLabel, resolveNavHref, resolveNavIcon } from "./navIcons.ts";
 
@@ -25,6 +31,7 @@ export interface DocPageProps {
   versionLabel?: string;
   legacyNotice?: string;
   latestHomeHref?: string;
+  variables?: DocsVariablesConfig;
   isZh: boolean;
   footerText?: string;
 }
@@ -34,6 +41,9 @@ export function DocPage(props: DocPageProps) {
   const toc = page.doc.compiled.toc.filter((h) => h.depth >= 2 && h.depth <= 3);
   const activeSpace = props.activeNavIndex >= 0 ? props.nav[props.activeNavIndex] : props.nav[0];
   const showRootToggle = props.nav.length > 1 && Boolean(activeSpace);
+  const articleHtml = props.variables
+    ? transformDocsVariablesHtml(page.doc.compiled.renderedHtml, props.variables)
+    : page.doc.compiled.renderedHtml;
 
   return (
     <div class="rin-docs-page-wrap">
@@ -177,7 +187,7 @@ export function DocPage(props: DocPageProps) {
               ) : null}
 
               <article class="rin-prose rin-docs-prose">
-                <RawHtml html={page.doc.compiled.renderedHtml} />
+                <RawHtml html={articleHtml} />
               </article>
 
               {page.sourceRepo ? (

@@ -5,6 +5,7 @@ import { resolveActiveNavIndex } from "../nav.ts";
 import type {
   DocsLandingConfig,
   DocsNavItem,
+  DocsVariablesConfig,
   ResolvedDocPage,
   ResolvedSidebarGroup,
   SwitchOption,
@@ -29,6 +30,7 @@ export interface DocsShellRenderInput {
   versions: SwitchOption[];
   locales: SwitchOption[];
   githubUrl?: string;
+  variables?: DocsVariablesConfig;
   isZh: boolean;
 }
 
@@ -49,6 +51,7 @@ export function renderLandingRoute(
       styles={input.ctx.styles}
       clientScriptHref={input.clientScriptHref}
       searchIndexHref={input.searchIndexHref}
+      variables={input.variables}
       isZh={input.isZh}
     >
       <Header
@@ -62,6 +65,7 @@ export function renderLandingRoute(
         versions={input.versions}
         locales={input.locales}
         githubUrl={input.githubUrl}
+        variables={input.variables}
         showMenuButton={false}
         isZh={input.isZh}
       />
@@ -99,6 +103,7 @@ export function renderDocRoute(
       styles={input.ctx.styles}
       clientScriptHref={input.clientScriptHref}
       searchIndexHref={input.searchIndexHref}
+      variables={input.variables}
       isZh={input.isZh}
     >
       <Header
@@ -114,6 +119,7 @@ export function renderDocRoute(
         versions={input.versions}
         locales={input.locales}
         githubUrl={input.githubUrl}
+        variables={input.variables}
         showMenuButton={true}
         isZh={input.isZh}
       />
@@ -128,6 +134,7 @@ export function renderDocRoute(
         versionLabel={input.versionLabel}
         legacyNotice={input.legacyNotice}
         latestHomeHref={input.latestHomeHref}
+        variables={input.variables}
         isZh={input.isZh}
         footerText={input.footerText}
       />
@@ -150,6 +157,7 @@ export function renderNotFoundRoute(
       styles={input.ctx.styles}
       clientScriptHref={input.clientScriptHref}
       searchIndexHref={input.searchIndexHref}
+      variables={input.variables}
       isZh={input.isZh}
     >
       <Header
@@ -163,6 +171,7 @@ export function renderNotFoundRoute(
         versions={input.versions}
         locales={input.locales}
         githubUrl={input.githubUrl}
+        variables={input.variables}
         showMenuButton={false}
         isZh={input.isZh}
       />
