@@ -45,7 +45,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox、Demo Mode、DB Migrator 与 Shiue 官方扩展",
+      description: "Mailbox、Demo Mode、DB Migrator、文章内容声明与 Shiue 官方扩展",
       badge: "openRin/*",
     },
     {
@@ -170,6 +170,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "Mailbox 收件箱插件", slug: "ecosystem/plugin-mailbox" },
           { text: "Demo Mode 演示沙箱", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 跨区域迁移", slug: "ecosystem/plugin-db-migrator" },
+          { text: "文章内容声明", slug: "ecosystem/plugin-entry-notice" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -213,7 +214,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "官方插件与主题生态",
-        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",

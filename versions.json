@@ -61,6 +61,15 @@
           "label": "openRin/plugin-db-migrator"
         },
         {
+          "repo": "openRin/plugin-entry-notice",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-entry-notice",
+          "localDir": "plugin-entry-notice",
+          "label": "openRin/plugin-entry-notice"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",

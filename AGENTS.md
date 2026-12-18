@@ -13,7 +13,7 @@ Multi-repo bilingual documentation hub for the `openRin/*` ecosystem (`https://d
 
 ## Manifest & Sidebar Rules (`versions.json`, `ssg.config.ts`, `config/`)
 
-- **Version Sources**: `v1` (`locale-bcp47`, default) pulls from `main` across `openRin/Rin`, `openRin/sdk`, `openRin/stats`, and official ecosystem repos (`plugin-mailbox`, `plugin-demo-mode`, `plugin-db-migrator`, `theme-shiue`). `v0` (`legacy-rspress`) is frozen at the `v0.3.2` commit on `openRin/Rin`'s `legacy` branch.
+- **Version Sources**: `v1` (`locale-bcp47`, default) pulls from `main` across `openRin/Rin`, `openRin/sdk`, `openRin/stats`, and official ecosystem repos (`plugin-mailbox`, `plugin-demo-mode`, `plugin-db-migrator`, `plugin-entry-notice`, `theme-shiue`). `v0` (`legacy-rspress`) is frozen at the `v0.3.2` commit on `openRin/Rin`'s `legacy` branch.
 - **Exact H1 Parity (Mandatory)**: Every sidebar entry title in `config/v1-zh.ts` and `config/v1-en.ts` MUST match its corresponding Markdown page's `# H1` character-for-character in both `zh_CN` and `en_US`.
 - **No Unreleased/Next Labels**: Keep v1 switcher label clean (`"v1"`, badge `最新`/`Latest`); do not reintroduce `"Next"` or `next` branch refs.
 

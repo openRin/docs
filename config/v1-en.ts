@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Demo Mode, DB Migrator & Shiue extensions",
+      description: "Mailbox, Demo Mode, DB Migrator, Entry Notice & Shiue",
       badge: "openRin/*",
     },
     {
@@ -171,6 +171,7 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Mailbox Plugin", slug: "ecosystem/plugin-mailbox" },
           { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 Region Migrator", slug: "ecosystem/plugin-db-migrator" },
+          { text: "Entry Notice", slug: "ecosystem/plugin-entry-notice" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -219,7 +220,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, and Shiue masonry theme — installable directly from Admin.",
+          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
