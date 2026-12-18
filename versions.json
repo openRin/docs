@@ -8,8 +8,8 @@
       "sources": [
         {
           "repo": "openRin/Rin",
-          "ref": "next",
-          "editBranch": "next",
+          "ref": "main",
+          "editBranch": "main",
           "docsPath": "docs",
           "targetPrefix": "",
           "localDir": "rin",
@@ -74,7 +74,7 @@
     {
       "version": "v0",
       "repo": "openRin/Rin",
-      "commit": "1c4b21626c2214e18b24bb75db285e7baf30c34b",
+      "commit": "9cabfcaba3b409d00688b45517110f79b01c91cd",
       "docsPath": "docs/docs",
       "layout": "legacy-rspress"
     }

@@ -143,13 +143,13 @@ describe("single-row header, RootToggle, and mobile drawer rendering", () => {
         versions: [
           {
             id: "v1",
-            label: "Next",
+            label: "v1",
             badge: { zh: "最新", en: "Latest" },
             description: { zh: "多仓库边缘生态", en: "Multi-repo ecosystem" },
             rootDir: join(root, "content/v1"),
             landing: true,
             repoSources: [
-              { prefix: "", repo: "openRin/Rin", branch: "next", docsPath: "docs", label: "openRin/Rin" },
+              { prefix: "", repo: "openRin/Rin", branch: "main", docsPath: "docs", label: "openRin/Rin" },
               { prefix: "sdk", repo: "openRin/sdk", branch: "main", docsPath: "docs", label: "openRin/sdk" },
             ],
             locales: [
@@ -216,7 +216,7 @@ describe("single-row header, RootToggle, and mobile drawer rendering", () => {
     expect(sdkHtml).toContain("rin-header-left");
     expect(sdkHtml).toContain("rin-header-center");
     expect(sdkHtml).toContain("rin-header-right");
-    expect(sdkHtml).toContain("v1 · Next");
+    expect(sdkHtml).toContain("<span>v1</span>");
     expect(sdkHtml).toContain("v0 · Legacy");
 
     // Bottom doc source bar still shows repo provenance

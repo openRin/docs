@@ -235,11 +235,11 @@ describe("createDocsSite + buildStaticSite", () => {
         versions: [
           {
             id: "v1",
-            label: "Next",
+            label: "v1",
             rootDir: join(root, "content/v1"),
             landing: true,
             repoSources: [
-              { prefix: "", repo: "openRin/Rin", branch: "next", docsPath: "docs", label: "openRin/Rin" },
+              { prefix: "", repo: "openRin/Rin", branch: "main", docsPath: "docs", label: "openRin/Rin" },
               { prefix: "sdk", repo: "openRin/sdk", branch: "main", docsPath: "docs", label: "openRin/sdk" },
             ],
             locales: [

@@ -8,8 +8,8 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "@openrin/theme-sdk",
+    "jsxImportSource": "@openrin/jsx",
     "types": ["bun", "node"]
   },
-  "include": ["ssg.config.ts", "scripts/**/*.ts"]
+  "include": ["ssg.config.ts", "config/**/*.ts", "scripts/**/*.ts", "packages/ssg/src/less.d.ts"]
 }

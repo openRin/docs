@@ -64,6 +64,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
         items: [
           { text: "快速开始", slug: "guide/quick-start" },
           { text: "部署指南", slug: "guide/deploy" },
+          { text: "从 Rin v0.3.x 迁移", slug: "guide/migration-v0" },
           { text: "用户手册", slug: "guide/user-handbook" },
           { text: "运维最佳实践", slug: "guide/best-practices" },
           { text: "安装与管理插件", slug: "guide/plugins" },

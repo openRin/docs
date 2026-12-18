@@ -8,13 +8,16 @@
   ],
   "scripts": {
     "sync": "bun scripts/sync-docs.ts",
+    "check:hygiene": "bun scripts/check-docs-hygiene.ts",
+    "check": "tsc --noEmit && bun run --cwd packages/ssg check && bun run check:hygiene",
+    "test": "bun run --cwd packages/ssg test",
     "dev": "bun run sync && bun scripts/ssg.ts dev",
-    "build": "bun run sync && bun scripts/ssg.ts build",
+    "build": "bun run sync && bun run check:hygiene && bun scripts/ssg.ts build",
     "preview": "bun scripts/ssg.ts preview"
   },
   "dependencies": {
     "@openrin/ssg": "workspace:*",
-    "@openrin/ui": "1.0.1-alpha21"
+    "@openrin/ui": "1.0.1-alpha29"
   },
   "devDependencies": {
     "@types/bun": "latest",

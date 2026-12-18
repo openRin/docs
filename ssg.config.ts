@@ -40,7 +40,7 @@ export default createDocsSite({
       }));
       return {
         id: v.version,
-        label: "Next",
+        label: "v1",
         badge: { zh: "最新", en: "Latest" },
         description: {
           zh: "多仓库边缘生态：Rin、SDK、Stats 与官方插件",

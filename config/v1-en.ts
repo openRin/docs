@@ -65,6 +65,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         items: [
           { text: "Quick Start", slug: "guide/quick-start" },
           { text: "Deploy Guide", slug: "guide/deploy" },
+          { text: "Migrating from Rin v0.3.x", slug: "guide/migration-v0" },
           { text: "User Handbook", slug: "guide/user-handbook" },
           { text: "Best Practices", slug: "guide/best-practices" },
           { text: "Install & Manage Plugins", slug: "guide/plugins" },
