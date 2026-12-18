@@ -22,7 +22,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/catalog",
       activeMatch: "catalog",
       icon: "blocks",
-      description: "13 built-in blog plugins & classic theme",
+      description: "12 built-in blog plugins & classic theme",
       badge: "openRin/Rin",
     },
     {
@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Demo Mode & Shiue extensions",
+      description: "Mailbox, Demo Mode, DB Migrator & Shiue extensions",
       badge: "openRin/*",
     },
     {
@@ -120,7 +120,6 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "AI Summary", slug: "catalog/ai-summary" },
           { text: "Importer & Backup", slug: "catalog/importer" },
           { text: "R2 Static Mirror", slug: "catalog/r2-mirror" },
-          { text: "D1 Region Migrator", slug: "catalog/db-migrator" },
         ],
       },
       {
@@ -170,6 +169,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         items: [
           { text: "Mailbox Plugin", slug: "ecosystem/plugin-mailbox" },
           { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
+          { text: "D1 Region Migrator", slug: "ecosystem/plugin-db-migrator" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -192,7 +192,7 @@ export const v1EnLocale: DocsLocaleConfig = {
     projectsTitle: "OpenRin Ecosystem Repositories",
     projects: [
       {
-        badge: "Blog App · 13 Plugins",
+        badge: "Blog App · 12 Plugins",
         title: "Rin Blog",
         description:
           "Edge-first open-source blogging platform with posts, media, comments, FTS5 search, analytics, AI summaries, and R2 static mirror.",
@@ -222,7 +222,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         badge: "Official Extensions",
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, and Shiue masonry theme — installable directly from Admin.",
+          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
@@ -245,7 +245,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       },
       {
         title: "Rich Plugin Ecosystem",
-        description: "9 platform plugins, 13 blog plugins, 4 monitoring plugins, and standalone official repos.",
+        description: "9 platform plugins, 12 blog plugins, 4 monitoring plugins, and standalone official repos.",
       },
       {
         title: "Unified Search & Source Links",

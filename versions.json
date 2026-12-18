@@ -52,6 +52,15 @@
           "label": "openRin/plugin-demo-mode"
         },
         {
+          "repo": "openRin/plugin-db-migrator",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-db-migrator",
+          "localDir": "plugin-db-migrator",
+          "label": "openRin/plugin-db-migrator"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",

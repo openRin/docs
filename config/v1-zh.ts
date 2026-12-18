@@ -21,7 +21,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/catalog",
       activeMatch: "catalog",
       icon: "blocks",
-      description: "13 个内置博客插件与经典主题",
+      description: "12 个内置博客插件与经典主题",
       badge: "openRin/Rin",
     },
     {
@@ -45,7 +45,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox、Demo Mode 与 Shiue 官方扩展",
+      description: "Mailbox、Demo Mode、DB Migrator 与 Shiue 官方扩展",
       badge: "openRin/*",
     },
     {
@@ -119,7 +119,6 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "AI 摘要", slug: "catalog/ai-summary" },
           { text: "数据导入与备份", slug: "catalog/importer" },
           { text: "R2 静态镜像", slug: "catalog/r2-mirror" },
-          { text: "D1 跨区域迁移", slug: "catalog/db-migrator" },
         ],
       },
       {
@@ -169,6 +168,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
         items: [
           { text: "Mailbox 收件箱插件", slug: "ecosystem/plugin-mailbox" },
           { text: "Demo Mode 演示沙箱", slug: "ecosystem/plugin-demo-mode" },
+          { text: "D1 跨区域迁移", slug: "ecosystem/plugin-db-migrator" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -190,7 +190,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
     projectsTitle: "OpenRin 生态仓库",
     projects: [
       {
-        badge: "博客应用 · 13 插件",
+        badge: "博客应用 · 12 插件",
         title: "Rin 边缘博客",
         description: "零服务器、模块化开源博客系统，内置文章、媒体、评论、搜索、统计、AI 摘要与 R2 静态镜像。",
         href: "/guide/quick-start",
@@ -216,7 +216,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       {
         badge: "官方扩展 · 独立仓库",
         title: "官方插件与主题生态",
-        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
@@ -239,7 +239,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "完整插件生态",
-        description: "9 个平台插件 + 13 个博客插件 + 4 个监控插件 + 官方独立仓库扩展。",
+        description: "9 个平台插件 + 12 个博客插件 + 4 个监控插件 + 官方独立仓库扩展。",
       },
       {
         title: "统一搜索与源码直达",
