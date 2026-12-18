@@ -76,7 +76,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
         items: [
           { text: "核心特性", slug: "features" },
           { text: "边缘内核", slug: "edge-kernel" },
-          { text: "R2 写穿透镜像", slug: "r2-mirror" },
+          { text: "静态页面加速", slug: "r2-mirror" },
           { text: "架构说明", slug: "architecture" },
         ],
       },
@@ -119,7 +119,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "高级流量洞察", slug: "catalog/analytics-insights" },
           { text: "AI 摘要", slug: "catalog/ai-summary" },
           { text: "数据导入与备份", slug: "catalog/importer" },
-          { text: "R2 静态镜像", slug: "catalog/r2-mirror" },
+          { text: "静态页面加速", slug: "catalog/r2-mirror" },
         ],
       },
       {
@@ -192,7 +192,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
     projects: [
       {
         title: "Rin 边缘博客",
-        description: "零服务器、模块化开源博客系统，内置文章、媒体、评论、搜索、统计、AI 摘要与 R2 静态镜像。",
+        description: "零服务器、模块化开源博客系统，内置文章、媒体、评论、搜索、统计、AI 摘要与静态页面加速。",
         href: "/guide/quick-start",
         repoUrl: "https://github.com/openRin/Rin",
         repoLabel: "openRin/Rin",

@@ -77,7 +77,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         items: [
           { text: "Core Features", slug: "features" },
           { text: "Edge Core", slug: "edge-kernel" },
-          { text: "R2 Write-Through Mirror", slug: "r2-mirror" },
+          { text: "Static Page Cache", slug: "r2-mirror" },
           { text: "Architecture", slug: "architecture" },
         ],
       },
@@ -120,7 +120,7 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Analytics Insights", slug: "catalog/analytics-insights" },
           { text: "AI Summary", slug: "catalog/ai-summary" },
           { text: "Importer & Backup", slug: "catalog/importer" },
-          { text: "R2 Static Mirror", slug: "catalog/r2-mirror" },
+          { text: "Static Page Cache", slug: "catalog/r2-mirror" },
         ],
       },
       {
@@ -195,7 +195,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Rin Blog",
         description:
-          "Edge-first open-source blogging platform with posts, media, comments, FTS5 search, analytics, AI summaries, and R2 static mirror.",
+          "Edge-first open-source blogging platform with posts, media, comments, FTS5 search, analytics, AI summaries, and Static Page Cache.",
         href: "/en/guide/quick-start",
         repoUrl: "https://github.com/openRin/Rin",
         repoLabel: "openRin/Rin",

@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@openrin/ssg": "workspace:*",
-    "@openrin/ui": "1.0.1-alpha29"
+    "@openrin/ui": "1.0.1-alpha30"
   },
   "devDependencies": {
     "@types/bun": "latest",
