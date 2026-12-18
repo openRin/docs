@@ -110,7 +110,6 @@ export function renderDocRoute(
         currentSlug={input.page.slug}
         nav={input.nav}
         activeNavIndex={activeNavIndex}
-        sourceRepo={input.page.sourceRepo}
         sidebar={input.sidebar}
         versions={input.versions}
         locales={input.locales}

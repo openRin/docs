@@ -1,17 +1,12 @@
 /** @jsxImportSource @openrin/jsx */
 import { Icon, type IconNode, Text } from "@openrin/ui/ssr";
-import { Check, ChevronDown, GitBranch, Globe, Menu, Moon, Search, Sun } from "lucide";
+import { Check, ChevronDown, Globe, Menu, Moon, Search, Sun } from "lucide";
 import { withBase } from "../../core/paths.ts";
 import { resolveActiveNavIndex } from "../nav.ts";
-import type {
-  DocsNavItem,
-  ResolvedDocSourceRepo,
-  ResolvedSidebarGroup,
-  SwitchOption,
-} from "../types.ts";
+import type { DocsNavItem, ResolvedSidebarGroup, SwitchOption } from "../types.ts";
 import { Kbd } from "./Kbd.tsx";
 import { MobileDrawer } from "./MobileDrawer.tsx";
-import { formatVersionLabel, resolveNavHref, resolveNavIcon } from "./navIcons.ts";
+import { formatVersionLabel } from "./navIcons.ts";
 
 const GITHUB_ICON: IconNode = [
   [
@@ -32,7 +27,6 @@ export interface HeaderProps {
   currentSlug?: string;
   nav: DocsNavItem[];
   activeNavIndex?: number;
-  sourceRepo?: ResolvedDocSourceRepo;
   sidebar?: ResolvedSidebarGroup[];
   versions: SwitchOption[];
   locales: SwitchOption[];
@@ -219,65 +213,6 @@ export function Header(props: HeaderProps) {
             </div>
           </div>
         </div>
-
-        {props.nav.length > 0 ? (
-          <div class="rin-header-tabs">
-            <div
-              class={
-                props.sourceRepo
-                  ? "rin-header-tabs-inner is-doc"
-                  : "rin-header-tabs-inner is-centered"
-              }
-            >
-              <nav
-                class="rin-tabs-nav"
-                aria-label={props.isZh ? "主导航" : "Main navigation"}
-              >
-                {props.nav.map((item, idx) => {
-                  const href = resolveNavHref(props.base, item.link);
-                  const isActive = idx === activeNavIndex;
-                  return (
-                    <a
-                      href={href}
-                      class={isActive ? "rin-nav-link is-active" : "rin-nav-link"}
-                      aria-current={isActive ? "page" : undefined}
-                    >
-                      {item.icon ? (
-                        <Icon icon={resolveNavIcon(item.icon)} size={14} class="rin-nav-link-icon" />
-                      ) : null}
-                      <span>{item.text}</span>
-                    </a>
-                  );
-                })}
-              </nav>
-
-              {props.sourceRepo ? (
-                <a
-                  href={props.sourceRepo.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rin-header-repo-pill"
-                  title={
-                    props.isZh
-                      ? `查看 ${props.sourceRepo.label} 仓库`
-                      : `Open ${props.sourceRepo.label} on GitHub`
-                  }
-                >
-                  <Icon icon={GitBranch} size={13} />
-                  <span class="rin-header-repo-name">{props.sourceRepo.label}</span>
-                  {props.sourceRepo.branch ? (
-                    <>
-                      <span class="rin-header-repo-dot" aria-hidden="true">
-                        ·
-                      </span>
-                      <span class="rin-header-repo-branch">{props.sourceRepo.branch}</span>
-                    </>
-                  ) : null}
-                </a>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
       </header>
 
       <MobileDrawer

@@ -114,8 +114,8 @@ describe("resolveActiveNavIndex", () => {
   });
 });
 
-describe("two-tier header, RootToggle, and mobile drawer rendering", () => {
-  test("renders exact 1 active top-nav tab, repo provenance, RootToggle, and mobile nav on /sdk/plugins/admin-console", async () => {
+describe("single-row header, RootToggle, and mobile drawer rendering", () => {
+  test("renders single-row 3-column header without Row 2 tabs, RootToggle with exact 1 active space, and mobile nav on /sdk/plugins/admin-console", async () => {
     const root = mkdtempSync(join(tmpdir(), "openrin-nav-header-"));
     tempDirs.push(root);
 
@@ -204,40 +204,56 @@ describe("two-tier header, RootToggle, and mobile drawer rendering", () => {
     );
 
     const sdkHtml = readFileSync(join(outDir, "sdk/plugins/admin-console/index.html"), "utf8");
-    const activeTopLinks = [
-      ...sdkHtml.matchAll(/<a [^>]*class="rin-nav-link is-active"[^>]*>([\s\S]*?)<\/a>/g),
-    ];
-    expect(activeTopLinks.length).toBe(1);
-    expect(activeTopLinks[0]![0]).toContain('aria-current="page"');
-    expect(activeTopLinks[0]![1]).toContain("<span>SDK 与核心</span>");
-    expect(activeTopLinks[0]![1]).not.toContain("插件开发");
 
-    // Two-tier header + repo provenance + rich version dropdown
+    // Row 2 horizontal tab bar & header repo pill are NOT rendered
+    expect(sdkHtml).not.toContain("rin-header-tabs");
+    expect(sdkHtml).not.toContain("rin-tabs-nav");
+    expect(sdkHtml).not.toContain("rin-nav-link");
+    expect(sdkHtml).not.toContain("rin-header-repo-pill");
+
+    // Row 1 symmetric 3-column header + rich version dropdown ARE rendered
     expect(sdkHtml).toContain("rin-header-top-inner");
-    expect(sdkHtml).toContain("rin-header-tabs-inner is-doc");
-    expect(sdkHtml).toContain("rin-header-repo-pill");
-    expect(sdkHtml).toContain("openRin/sdk");
-    expect(sdkHtml).toContain("rin-header-repo-branch\">main</span>");
+    expect(sdkHtml).toContain("rin-header-left");
+    expect(sdkHtml).toContain("rin-header-center");
+    expect(sdkHtml).toContain("rin-header-right");
     expect(sdkHtml).toContain("v1 · Next");
     expect(sdkHtml).toContain("v0 · Legacy");
 
-    // Sidebar RootToggle space switcher
+    // Bottom doc source bar still shows repo provenance
+    expect(sdkHtml).toContain("rin-doc-source-bar");
+    expect(sdkHtml).toContain("openRin/sdk");
+
+    // Sidebar RootToggle space switcher renders with exact 1 active space ("SDK 与核心")
     expect(sdkHtml).toContain("rin-space-switcher");
     expect(sdkHtml).toContain("rin-space-trigger");
     expect(sdkHtml).toContain("rin-space-menu");
+    expect(sdkHtml).toContain('<span class="rin-space-trigger-title">SDK 与核心</span>');
+    const activeSpaceOptions = [
+      ...sdkHtml.matchAll(/<a [^>]*class="rin-space-option is-active"[^>]*>([\s\S]*?)<\/a>/g),
+    ];
+    expect(activeSpaceOptions.length).toBe(1);
+    expect(activeSpaceOptions[0]![1]).toContain("SDK 与核心");
+    expect(activeSpaceOptions[0]![1]).not.toContain("插件开发");
 
-    // Mobile drawer includes cross-section nav links ABOVE sidebar groups
+    // Mobile drawer includes all cross-section spaces ABOVE sidebar groups
     expect(sdkHtml).toContain("rin-mobile-spaces");
-    expect(sdkHtml).toContain("rin-mobile-space-link is-active");
+    const activeMobileSpaces = [
+      ...sdkHtml.matchAll(/<a [^>]*class="rin-mobile-space-link is-active"[^>]*>([\s\S]*?)<\/a>/g),
+    ];
+    expect(activeMobileSpaces.length).toBe(1);
+    expect(activeMobileSpaces[0]![1]).toContain("SDK 与核心");
+    for (const item of V1_NAV) {
+      expect(sdkHtml).toContain(item.text);
+    }
     expect(sdkHtml.indexOf("rin-mobile-spaces")).toBeLessThan(
       sdkHtml.indexOf("rin-mobile-sidebar-section"),
     );
 
-    // Landing page centers Row 2 tabs without repo pill
+    // Landing page also renders clean single-row header without Row 2 tabs
     const landingHtml = readFileSync(join(outDir, "index.html"), "utf8");
-    expect(landingHtml).toContain("rin-header-tabs-inner is-centered");
+    expect(landingHtml).toContain("rin-header-top-inner");
+    expect(landingHtml).not.toContain("rin-header-tabs");
     expect(landingHtml).not.toContain("rin-header-repo-pill");
-    expect(landingHtml.match(/class="rin-nav-link is-active"/g) ?? []).toHaveLength(0);
 
     // Legacy v0 page renders upgraded amber legacy badge
     const v0Html = readFileSync(join(outDir, "v0/guide/index.html"), "utf8");
