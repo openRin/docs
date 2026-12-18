@@ -1,10 +1,23 @@
 import type { BrowserMarkdownOptions } from "@openrin/markdown";
 import type { MarkdownDocument } from "../types.ts";
 
+export type DocsNavIconName =
+  | "book"
+  | "blocks"
+  | "cpu"
+  | "activity"
+  | "sparkles"
+  | "wrench"
+  | "layers"
+  | "terminal";
+
 export interface DocsNavItem {
   text: string;
   link: string;
-  activeMatch?: string;
+  activeMatch?: string | string[];
+  icon?: DocsNavIconName;
+  description?: string;
+  badge?: string;
 }
 
 export interface DocsSidebarItem {
@@ -102,6 +115,8 @@ export interface DocsLocaleConfig {
 export interface DocsVersionConfig {
   id: string;
   label: string;
+  badge?: string | Record<string, string>;
+  description?: string | Record<string, string>;
   rootDir: string;
   isLegacy?: boolean;
   legacyNotice?: Record<string, string>;
@@ -154,6 +169,7 @@ export interface ResolvedSidebarGroup {
 
 export interface ResolvedDocSourceRepo {
   repo: string;
+  branch: string;
   label: string;
   repoUrl: string;
   editUrl: string;
@@ -183,6 +199,9 @@ export interface SwitchOption {
   label: string;
   href: string;
   active: boolean;
+  badge?: string;
+  description?: string;
+  isLegacy?: boolean;
 }
 
 export interface LoadedLocaleBundle {

@@ -1,0 +1,213 @@
+.rin-sidebar-switcher-wrap {
+  flex-shrink: 0;
+  padding: 0.75rem 0.75rem 0.65rem;
+  border-bottom: 1px solid var(--rin-border);
+  position: relative;
+  z-index: 5;
+}
+
+.rin-space-switcher {
+  width: 100%;
+}
+
+.rin-space-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--rin-border);
+  background: var(--rin-control-bg);
+  color: var(--rin-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: var(--rin-control-hover);
+    border-color: rgb(var(--rin-border-rgb) / 0.22);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rin-accent);
+    outline-offset: 2px;
+  }
+}
+
+.rin-space-trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: rgb(var(--rin-accent-rgb) / 0.1);
+  color: var(--rin-accent);
+  flex-shrink: 0;
+}
+
+.rin-space-trigger-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.rin-space-trigger-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--rin-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rin-space-trigger-sub {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--rin-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rin-space-trigger-chevron {
+  color: var(--rin-text-muted);
+  flex-shrink: 0;
+}
+
+.rin-space-menu {
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.rin-space-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.625rem;
+  color: var(--rin-text);
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+
+  &:hover {
+    background: var(--rin-control-hover);
+  }
+
+  &.is-active {
+    background: rgb(var(--rin-accent-rgb) / 0.08);
+
+    .rin-space-option-icon {
+      background: rgb(var(--rin-accent-rgb) / 0.14);
+      color: var(--rin-accent);
+    }
+
+    .rin-space-option-title {
+      color: var(--rin-accent);
+    }
+  }
+}
+
+.rin-space-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.1rem;
+  border-radius: 0.5rem;
+  background: var(--rin-control-bg);
+  color: var(--rin-text-muted);
+  flex-shrink: 0;
+}
+
+.rin-space-option-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.rin-space-option-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rin-space-option-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--rin-text);
+}
+
+.rin-space-option-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--rin-control-bg);
+  border: 1px solid var(--rin-border);
+  color: var(--rin-text-muted);
+}
+
+.rin-space-option-desc {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--rin-text-muted);
+}
+
+.rin-legacy-banner {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--rin-amber-border);
+  background: var(--rin-amber-bg);
+  color: var(--rin-text);
+
+  .lucide {
+    color: var(--rin-amber);
+    flex-shrink: 0;
+  }
+}
+
+.rin-legacy-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--rin-amber);
+  background: rgb(245 158 11 / 0.16);
+  border: 1px solid var(--rin-amber-border);
+  white-space: nowrap;
+}
+
+.rin-legacy-text {
+  color: var(--rin-text);
+}
+
+.rin-legacy-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--rin-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--rin-accent);
+  }
+}

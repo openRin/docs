@@ -90,6 +90,16 @@ export async function loadAllLocaleBundles(
   return bundles;
 }
 
+function resolveLocalizedField(
+  value: string | Record<string, string> | undefined,
+  localeId: string,
+): string | undefined {
+  if (!value) return undefined;
+  if (typeof value === "string") return value;
+  const shortLocale = localeId.split("-")[0] ?? localeId;
+  return value[localeId] ?? value[shortLocale] ?? Object.values(value)[0];
+}
+
 export function resolveVersionOptions(
   bundles: LoadedLocaleBundle[],
   current: LoadedLocaleBundle,
@@ -120,6 +130,9 @@ export function resolveVersionOptions(
       label: bundle.version.label,
       href: targetHref,
       active: bundle.version.id === current.version.id,
+      badge: resolveLocalizedField(bundle.version.badge, current.locale.id),
+      description: resolveLocalizedField(bundle.version.description, current.locale.id),
+      isLegacy: bundle.version.isLegacy,
     });
   }
 

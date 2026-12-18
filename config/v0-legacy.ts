@@ -8,8 +8,22 @@ export function createLegacyV0Locales(versionId: string): DocsLocaleConfig[] {
       dir: "zh",
       outlineTitle: "本页大纲",
       nav: [
-        { text: "指南", link: `/${versionId}/guide`, activeMatch: "/guide" },
-        { text: "环境变量", link: `/${versionId}/env`, activeMatch: "/env" },
+        {
+          text: "指南",
+          link: `/${versionId}/guide`,
+          activeMatch: ["guide", "blog"],
+          icon: "book",
+          description: "v0 历史版部署、开发与迁移说明",
+          badge: "openRin/Rin",
+        },
+        {
+          text: "环境变量",
+          link: `/${versionId}/env`,
+          activeMatch: "env",
+          icon: "terminal",
+          description: "v0 环境变量配置参考",
+          badge: "openRin/Rin",
+        },
       ],
       sidebar: [
         {
@@ -41,8 +55,22 @@ export function createLegacyV0Locales(versionId: string): DocsLocaleConfig[] {
       dir: "en",
       outlineTitle: "ON THIS PAGE",
       nav: [
-        { text: "Guide", link: `/${versionId}/en/guide`, activeMatch: "/guide" },
-        { text: "Env", link: `/${versionId}/en/env`, activeMatch: "/env" },
+        {
+          text: "Guide",
+          link: `/${versionId}/en/guide`,
+          activeMatch: ["guide", "blog"],
+          icon: "book",
+          description: "Legacy v0 deploy, dev & migration guide",
+          badge: "openRin/Rin",
+        },
+        {
+          text: "Env",
+          link: `/${versionId}/en/env`,
+          activeMatch: "env",
+          icon: "terminal",
+          description: "Legacy v0 environment variable reference",
+          badge: "openRin/Rin",
+        },
       ],
       sidebar: [
         {

@@ -109,6 +109,10 @@ document.addEventListener("keydown",function(e){
   }else if(e.key==="Escape"){
     if(modal&&!modal.hidden)closeSearch();
     setDrawer(false);
-    document.querySelectorAll("[data-rin-dropdown]").forEach(function(dd){dd.setAttribute("data-open","false");});
+    document.querySelectorAll("[data-rin-dropdown]").forEach(function(dd){
+      dd.setAttribute("data-open","false");
+      var t=dd.querySelector("[data-rin-dropdown-trigger]");
+      if(t)t.setAttribute("aria-expanded","false");
+    });
   }
 });`;

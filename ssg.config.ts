@@ -41,6 +41,11 @@ export default createDocsSite({
       return {
         id: v.version,
         label: "Next",
+        badge: { zh: "最新", en: "Latest" },
+        description: {
+          zh: "多仓库边缘生态：Rin、SDK、Stats 与官方插件",
+          en: "Multi-repo edge ecosystem: Rin, SDK, Stats & plugins",
+        },
         rootDir: join(GENERATED_DIR, v.version),
         landing: true,
         repoSources,
@@ -51,6 +56,11 @@ export default createDocsSite({
     return {
       id: v.version,
       label: "Legacy",
+      badge: { zh: "归档", en: "Archived" },
+      description: {
+        zh: "旧版单仓 Rin 博客文档（仅作历史参考）",
+        en: "Archived single-repo Rin blog docs (reference only)",
+      },
       rootDir: join(GENERATED_DIR, v.version),
       isLegacy: true,
       landing: false,

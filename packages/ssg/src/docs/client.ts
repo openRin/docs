@@ -151,6 +151,7 @@ if(tocLinks.length>0){
       }
     }
   };
+  var headerEl=document.querySelector(".rin-docs-header");
   var updateActiveToc=function(){
     if(tocItems.length===0)return;
     var atBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
@@ -158,9 +159,10 @@ if(tocLinks.length>0){
       setActiveToc(tocItems[tocItems.length-1].link);
       return;
     }
+    var offset=(headerEl?Math.ceil(headerEl.getBoundingClientRect().height):108)+20;
     var current=tocItems[0].link;
     for(var i=0;i<tocItems.length;i++){
-      if(tocItems[i].target.getBoundingClientRect().top<=112){
+      if(tocItems[i].target.getBoundingClientRect().top<=offset){
         current=tocItems[i].link;
       }else{
         break;

@@ -20,15 +20,28 @@
 .rin-docs-sidebar {
   position: sticky;
   top: var(--rin-header-height);
+  z-index: 20;
   max-height: calc(100vh - var(--rin-header-height) - 1.5rem);
-  overflow-y: auto;
-  padding: 1.25rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
   border-radius: 1rem;
   border: 1px solid var(--rin-glass-border);
   background: var(--rin-glass-bg);
   backdrop-filter: var(--rin-glass-blur);
   -webkit-backdrop-filter: var(--rin-glass-blur);
   box-shadow: var(--rin-classic-shadow);
+}
+
+.rin-sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem 0.875rem;
+
+  &.has-switcher {
+    padding: 0.875rem 0.75rem 1.25rem;
+  }
 }
 
 .rin-sidebar-group-title {
@@ -89,27 +102,6 @@
   -webkit-backdrop-filter: var(--rin-glass-blur);
   box-shadow: var(--rin-classic-shadow);
   padding: 2rem 2.25rem;
-}
-
-.rin-legacy-banner {
-  margin-bottom: 1.25rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: var(--rin-surface-muted);
-  color: var(--rin-text-muted);
-
-  .lucide {
-    color: var(--rin-accent);
-    flex-shrink: 0;
-  }
-}
-
-.rin-legacy-link {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--rin-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .rin-mobile-toc {

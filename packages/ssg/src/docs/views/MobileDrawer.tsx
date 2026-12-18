@@ -1,14 +1,16 @@
 /** @jsxImportSource @openrin/jsx */
 import { Column, Icon, type IconNode, Row, Text } from "@openrin/ui/ssr";
 import { Moon, Sun, X } from "lucide";
-import { routeToHref, withBase } from "../../core/paths.ts";
+import { withBase } from "../../core/paths.ts";
 import type { DocsNavItem, ResolvedSidebarGroup, SwitchOption } from "../types.ts";
+import { formatVersionLabel, resolveNavHref, resolveNavIcon } from "./navIcons.ts";
 
 export interface MobileDrawerProps {
   title: string;
   base: string;
   currentSlug?: string;
   nav: DocsNavItem[];
+  activeNavIndex: number;
   sidebar?: ResolvedSidebarGroup[];
   versions: SwitchOption[];
   locales: SwitchOption[];
@@ -53,7 +55,7 @@ export function MobileDrawer(props: MobileDrawerProps) {
                         v.active ? "rin-mobile-switch-pill is-active" : "rin-mobile-switch-pill"
                       }
                     >
-                      {v.label}
+                      {formatVersionLabel(v.id, v.label)}
                     </a>
                   ))}
                 </div>
@@ -76,8 +78,43 @@ export function MobileDrawer(props: MobileDrawerProps) {
             </Column>
           ) : null}
 
+          {props.nav.length > 0 ? (
+            <nav
+              class="rin-mobile-spaces"
+              aria-label={props.isZh ? "文档空间" : "Documentation spaces"}
+            >
+              <div class="rin-sidebar-group-title">
+                {props.isZh ? "文档空间" : "Spaces"}
+              </div>
+              <div class="rin-mobile-space-list">
+                {props.nav.map((item, idx) => {
+                  const isActive = idx === props.activeNavIndex;
+                  return (
+                    <a
+                      href={resolveNavHref(props.base, item.link)}
+                      class={
+                        isActive ? "rin-mobile-space-link is-active" : "rin-mobile-space-link"
+                      }
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      <span class="rin-mobile-space-main">
+                        {item.icon ? (
+                          <Icon icon={resolveNavIcon(item.icon)} size={15} />
+                        ) : null}
+                        <span>{item.text}</span>
+                      </span>
+                      {item.badge ? (
+                        <span class="rin-mobile-space-badge">{item.badge}</span>
+                      ) : null}
+                    </a>
+                  );
+                })}
+              </div>
+            </nav>
+          ) : null}
+
           {props.sidebar && props.sidebar.length > 0 ? (
-            <Column gap={4}>
+            <Column gap={4} class="rin-mobile-sidebar-section">
               {props.sidebar.map((group) => (
                 <div class="rin-sidebar-group">
                   <div class="rin-sidebar-group-title">{group.text}</div>
@@ -99,19 +136,6 @@ export function MobileDrawer(props: MobileDrawerProps) {
                   </ul>
                 </div>
               ))}
-            </Column>
-          ) : props.nav.length > 0 ? (
-            <Column gap={1} as="nav" aria-label={props.isZh ? "主导航" : "Main navigation"}>
-              {props.nav.map((item) => {
-                const href = item.link.startsWith("http")
-                  ? item.link
-                  : routeToHref(props.base, item.link, true);
-                return (
-                  <a href={href} class="rin-sidebar-link">
-                    {item.text}
-                  </a>
-                );
-              })}
             </Column>
           ) : null}
 

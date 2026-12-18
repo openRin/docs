@@ -1,14 +1,28 @@
 /** @jsxImportSource @openrin/jsx */
 import { RawHtml } from "@openrin/jsx";
 import { Column, Icon, Row, Text } from "@openrin/ui/ssr";
-import { AlertTriangle, ChevronLeft, ChevronRight, ExternalLink, GitBranch } from "lucide";
-import type { ResolvedDocPage, ResolvedSidebarGroup } from "../types.ts";
+import {
+  AlertTriangle,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsUpDown,
+  ExternalLink,
+  GitBranch,
+} from "lucide";
+import type { DocsNavItem, ResolvedDocPage, ResolvedSidebarGroup } from "../types.ts";
 import { Footer } from "./Footer.tsx";
+import { formatVersionLabel, resolveNavHref, resolveNavIcon } from "./navIcons.ts";
 
 export interface DocPageProps {
+  base: string;
   page: ResolvedDocPage;
+  nav: DocsNavItem[];
+  activeNavIndex: number;
   sidebar: ResolvedSidebarGroup[];
   outlineTitle: string;
+  versionId?: string;
+  versionLabel?: string;
   legacyNotice?: string;
   latestHomeHref?: string;
   isZh: boolean;
@@ -18,6 +32,8 @@ export interface DocPageProps {
 export function DocPage(props: DocPageProps) {
   const { page, sidebar } = props;
   const toc = page.doc.compiled.toc.filter((h) => h.depth >= 2 && h.depth <= 3);
+  const activeSpace = props.activeNavIndex >= 0 ? props.nav[props.activeNavIndex] : props.nav[0];
+  const showRootToggle = props.nav.length > 1 && Boolean(activeSpace);
 
   return (
     <div class="rin-docs-page-wrap">
@@ -26,29 +42,96 @@ export function DocPage(props: DocPageProps) {
           class="rin-docs-sidebar"
           aria-label={props.isZh ? "文档目录" : "Documentation sidebar"}
         >
-          <Column gap={5}>
-            {sidebar.map((group) => (
-              <div class="rin-sidebar-group">
-                <div class="rin-sidebar-group-title">{group.text}</div>
-                <ul class="rin-sidebar-list">
-                  {group.items.map((item) => {
-                    const active = item.slug === page.slug;
+          {showRootToggle && activeSpace ? (
+            <div class="rin-sidebar-switcher-wrap">
+              <div
+                class="rin-dropdown rin-space-switcher"
+                data-rin-dropdown="true"
+                data-open="false"
+              >
+                <button
+                  type="button"
+                  class="rin-space-trigger"
+                  data-rin-dropdown-trigger="true"
+                  aria-expanded="false"
+                  aria-label={props.isZh ? "切换文档空间" : "Switch documentation space"}
+                >
+                  <span class="rin-space-trigger-icon">
+                    <Icon icon={resolveNavIcon(activeSpace.icon)} size={16} />
+                  </span>
+                  <span class="rin-space-trigger-meta">
+                    <span class="rin-space-trigger-title">{activeSpace.text}</span>
+                    {activeSpace.badge || activeSpace.description ? (
+                      <span class="rin-space-trigger-sub">
+                        {activeSpace.badge ?? activeSpace.description}
+                      </span>
+                    ) : null}
+                  </span>
+                  <Icon icon={ChevronsUpDown} size={14} class="rin-space-trigger-chevron" />
+                </button>
+                <div class="rin-dropdown-menu rin-space-menu" role="menu">
+                  {props.nav.map((item, idx) => {
+                    const isCurrent = idx === props.activeNavIndex;
                     return (
-                      <li>
-                        <a
-                          href={item.href}
-                          class={active ? "rin-sidebar-link is-active" : "rin-sidebar-link"}
-                          aria-current={active ? "page" : undefined}
-                        >
-                          {item.text}
-                        </a>
-                      </li>
+                      <a
+                        href={resolveNavHref(props.base, item.link)}
+                        class={isCurrent ? "rin-space-option is-active" : "rin-space-option"}
+                        role="menuitem"
+                      >
+                        <span class="rin-space-option-icon">
+                          <Icon icon={resolveNavIcon(item.icon)} size={15} />
+                        </span>
+                        <span class="rin-space-option-body">
+                          <span class="rin-space-option-head">
+                            <span class="rin-space-option-title">{item.text}</span>
+                            {item.badge ? (
+                              <span class="rin-space-option-badge">{item.badge}</span>
+                            ) : null}
+                          </span>
+                          {item.description ? (
+                            <span class="rin-space-option-desc">{item.description}</span>
+                          ) : null}
+                        </span>
+                        {isCurrent ? (
+                          <Icon icon={Check} size={14} class="rin-option-check" />
+                        ) : null}
+                      </a>
                     );
                   })}
-                </ul>
+                </div>
               </div>
-            ))}
-          </Column>
+            </div>
+          ) : null}
+
+          <div
+            class={
+              showRootToggle ? "rin-sidebar-scroll has-switcher" : "rin-sidebar-scroll"
+            }
+          >
+            <Column gap={5}>
+              {sidebar.map((group) => (
+                <div class="rin-sidebar-group">
+                  <div class="rin-sidebar-group-title">{group.text}</div>
+                  <ul class="rin-sidebar-list">
+                    {group.items.map((item) => {
+                      const active = item.slug === page.slug;
+                      return (
+                        <li>
+                          <a
+                            href={item.href}
+                            class={active ? "rin-sidebar-link is-active" : "rin-sidebar-link"}
+                            aria-current={active ? "page" : undefined}
+                          >
+                            {item.text}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </Column>
+          </div>
         </aside>
 
         <main class="rin-docs-main">
@@ -57,9 +140,17 @@ export function DocPage(props: DocPageProps) {
               {props.legacyNotice ? (
                 <div class="rin-legacy-banner" role="note">
                   <Row gap={2} align="center" justify="between" wrap={true}>
-                    <Row gap={2} align="center">
+                    <Row gap={2} align="center" wrap={true}>
                       <Icon icon={AlertTriangle} size={16} />
-                      <Text size="sm">{props.legacyNotice}</Text>
+                      <span class="rin-legacy-badge">
+                        {formatVersionLabel(
+                          props.versionId ?? page.version,
+                          props.versionLabel ?? "Legacy",
+                        )}
+                      </span>
+                      <Text size="sm" class="rin-legacy-text">
+                        {props.legacyNotice}
+                      </Text>
                     </Row>
                     {props.latestHomeHref ? (
                       <a href={props.latestHomeHref} class="rin-legacy-link">
@@ -106,7 +197,9 @@ export function DocPage(props: DocPageProps) {
                     rel="noopener noreferrer"
                     class="rin-doc-edit-link"
                   >
-                    <span>{props.isZh ? "在 GitHub 查看或编辑此页" : "Edit this page on GitHub"}</span>
+                    <span>
+                      {props.isZh ? "在 GitHub 查看或编辑此页" : "Edit this page on GitHub"}
+                    </span>
                     <Icon icon={ExternalLink} size={13} />
                   </a>
                 </div>

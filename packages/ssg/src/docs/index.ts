@@ -18,6 +18,7 @@ import {
 
 const DOCS_LESS_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "styles/docs.less");
 
+export { resolveActiveNavIndex } from "./nav.ts";
 export type {
   DocsLandingAction,
   DocsLandingConfig,
@@ -25,6 +26,7 @@ export type {
   DocsLandingProject,
   DocsLocaleConfig,
   DocsMermaidConfig,
+  DocsNavIconName,
   DocsNavItem,
   DocsRepoSourceConfig,
   DocsSearchEntry,
@@ -33,6 +35,8 @@ export type {
   DocsSidebarItem,
   DocsSiteConfig,
   DocsVersionConfig,
+  ResolvedDocSourceRepo,
+  SwitchOption,
 } from "./types.ts";
 
 export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
@@ -146,6 +150,8 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                 page,
                 sidebar: resolveSidebarForSlug(bundle, page.slug),
                 outlineTitle,
+                versionId: bundle.version.id,
+                versionLabel: bundle.version.label,
                 legacyNotice,
                 latestHomeHref: latestSameLocale?.homeHref,
                 footerText,
@@ -182,6 +188,8 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                   page: fallbackPage,
                   sidebar: resolveSidebarForSlug(bundle, fallbackPage.slug),
                   outlineTitle,
+                  versionId: bundle.version.id,
+                  versionLabel: bundle.version.label,
                   legacyNotice,
                   latestHomeHref: latestSameLocale?.homeHref,
                   footerText,

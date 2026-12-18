@@ -1,5 +1,6 @@
 import { routeToHref } from "../core/paths.ts";
 import type { MarkdownDocument } from "../types.ts";
+export { resolveActiveNavIndex } from "./nav.ts";
 import type {
   DocsLocaleConfig,
   DocsRepoSourceConfig,
@@ -153,6 +154,7 @@ export function resolveSourceRepo(
   const fileInRepo = [docsBase, localeDir, relPath].filter(Boolean).join("/");
   return {
     repo: matched.repo,
+    branch: matched.branch,
     label: matched.label ?? matched.repo,
     repoUrl: `https://github.com/${matched.repo}`,
     editUrl: `https://github.com/${matched.repo}/blob/${matched.branch}/${fileInRepo}`,

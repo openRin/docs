@@ -1,6 +1,7 @@
 /** @jsxImportSource @openrin/jsx */
 import { renderHtmlDocument } from "@openrin/jsx";
 import type { RenderContext } from "../../types.ts";
+import { resolveActiveNavIndex } from "../nav.ts";
 import type {
   DocsLandingConfig,
   DocsNavItem,
@@ -38,6 +39,7 @@ export function renderLandingRoute(
     footerText?: string;
   },
 ): string {
+  const activeNavIndex = resolveActiveNavIndex(input.nav, "", input.ctx.route);
   return renderHtmlDocument(
     <DocumentShell
       title={input.title}
@@ -56,6 +58,7 @@ export function renderLandingRoute(
         base={input.ctx.base}
         currentRoute={input.ctx.route}
         nav={input.nav}
+        activeNavIndex={activeNavIndex}
         versions={input.versions}
         locales={input.locales}
         githubUrl={input.githubUrl}
@@ -79,11 +82,14 @@ export function renderDocRoute(
     page: ResolvedDocPage;
     sidebar: ResolvedSidebarGroup[];
     outlineTitle: string;
+    versionId?: string;
+    versionLabel?: string;
     legacyNotice?: string;
     latestHomeHref?: string;
     footerText?: string;
   },
 ): string {
+  const activeNavIndex = resolveActiveNavIndex(input.nav, input.page.slug, input.ctx.route);
   return renderHtmlDocument(
     <DocumentShell
       title={input.title}
@@ -103,6 +109,8 @@ export function renderDocRoute(
         currentRoute={input.ctx.route}
         currentSlug={input.page.slug}
         nav={input.nav}
+        activeNavIndex={activeNavIndex}
+        sourceRepo={input.page.sourceRepo}
         sidebar={input.sidebar}
         versions={input.versions}
         locales={input.locales}
@@ -111,9 +119,14 @@ export function renderDocRoute(
         isZh={input.isZh}
       />
       <DocPage
+        base={input.ctx.base}
         page={input.page}
+        nav={input.nav}
+        activeNavIndex={activeNavIndex}
         sidebar={input.sidebar}
         outlineTitle={input.outlineTitle}
+        versionId={input.versionId}
+        versionLabel={input.versionLabel}
         legacyNotice={input.legacyNotice}
         latestHomeHref={input.latestHomeHref}
         isZh={input.isZh}
@@ -128,6 +141,7 @@ export function renderNotFoundRoute(
     siteTitle: string;
   },
 ): string {
+  const activeNavIndex = resolveActiveNavIndex(input.nav, "", input.ctx.route);
   return renderHtmlDocument(
     <DocumentShell
       title={input.title}
@@ -146,6 +160,7 @@ export function renderNotFoundRoute(
         base={input.ctx.base}
         currentRoute={input.ctx.route}
         nav={input.nav}
+        activeNavIndex={activeNavIndex}
         versions={input.versions}
         locales={input.locales}
         githubUrl={input.githubUrl}

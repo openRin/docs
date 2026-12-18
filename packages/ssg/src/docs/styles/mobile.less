@@ -8,19 +8,8 @@
 }
 
 @media (max-width: 1200px) {
-  .rin-search-label,
-  .rin-hide-sm {
-    display: none;
-  }
-
-  .rin-search-trigger {
-    width: 2.25rem;
-    padding: 0;
-    justify-content: center;
-  }
-
   .rin-nav-link {
-    padding: 0.4rem 0.65rem;
+    padding: 0 0.6rem;
     font-size: 0.84rem;
   }
 }
@@ -35,14 +24,22 @@
   .rin-mobile-toc {
     display: block;
   }
+  .rin-header-repo-dot,
+  .rin-header-repo-branch {
+    display: none;
+  }
 }
 
 @media (max-width: 960px) {
+  :root {
+    --rin-header-height: 68px;
+    --header-scroll-offset: 5rem;
+  }
+
   .rin-desktop-only,
-  .rin-docs-nav-pill,
-  .rin-docs-nav-spacer,
+  .rin-header-center,
+  .rin-header-tabs,
   .rin-docs-sidebar,
-  .rin-search-label,
   .rin-hide-sm {
     display: none;
   }
@@ -51,50 +48,27 @@
     display: inline-flex;
   }
 
-  .rin-docs-header {
-    padding: 0.75rem 1rem 0.25rem;
-  }
-
-  .rin-docs-header-inner {
-    border-radius: 9999px;
-    border: 1px solid var(--rin-glass-border);
-    background: var(--rin-glass-bg);
-    backdrop-filter: var(--rin-glass-blur);
-    -webkit-backdrop-filter: var(--rin-glass-blur);
-    box-shadow: var(--rin-classic-shadow);
-    padding: 0.4rem 0.5rem 0.4rem 0.65rem;
+  .rin-header-top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 1rem;
+    gap: 0.5rem;
   }
 
   .rin-docs-logo {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.625rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
   }
 
   .rin-docs-brand-title {
     font-size: 1rem;
   }
 
-  .rin-docs-controls {
+  .rin-header-right {
     gap: 0.25rem;
-  }
-
-  .rin-search-trigger,
-  .rin-docs-controls .rin-mobile-only {
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    color: var(--rin-text-muted);
-
-    &:hover {
-      background: rgb(var(--rin-border-rgb) / 0.06);
-      color: var(--rin-text);
-    }
   }
 
   .rin-docs-shell {
@@ -110,7 +84,7 @@
     position: fixed;
     inset: 0;
     z-index: 55;
-    background: rgb(0 0 0 / 0.28);
+    background: rgb(0 0 0 / 0.32);
     backdrop-filter: blur(2px);
 
     &[data-open="true"] {
@@ -126,12 +100,10 @@
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(86vw, 320px);
+    width: min(86vw, 332px);
     z-index: 60;
-    background: var(--rin-glass-bg);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border-left: 1px solid var(--rin-glass-border);
+    background: var(--rin-popover-bg);
+    border-left: 1px solid var(--rin-border);
     box-shadow: var(--rin-classic-shadow);
     padding: 1rem 1.125rem 1.5rem;
     overflow-y: auto;
@@ -143,8 +115,8 @@
     }
 
     .rin-sidebar-link {
-      padding: 0.55rem 0.75rem;
-      font-size: 0.9375rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
     }
   }
 
@@ -164,12 +136,13 @@
   .rin-mobile-switch-pill {
     flex: 1 1 0%;
     text-align: center;
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0.65rem;
     border-radius: 9999px;
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--rin-text-muted);
     text-decoration: none;
+    white-space: nowrap;
 
     &.is-active {
       background: var(--rin-surface);
@@ -177,6 +150,61 @@
       font-weight: 600;
       box-shadow: var(--rin-classic-shadow);
     }
+  }
+
+  .rin-mobile-spaces {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .rin-mobile-space-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .rin-mobile-space-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--rin-text);
+    text-decoration: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    &:hover {
+      background: var(--rin-surface-muted);
+    }
+
+    &.is-active {
+      color: var(--rin-accent);
+      font-weight: 600;
+      background: rgb(var(--rin-accent-rgb) / 0.08);
+    }
+  }
+
+  .rin-mobile-space-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .rin-mobile-space-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    color: var(--rin-text-muted);
+    flex-shrink: 0;
+  }
+
+  .rin-mobile-sidebar-section {
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--rin-border);
   }
 
   .rin-mobile-drawer-foot {
@@ -193,8 +221,8 @@
     gap: 0.4rem;
     height: 38px;
     border-radius: 9999px;
-    border: 1px solid var(--rin-glass-border);
-    background: var(--rin-surface);
+    border: 1px solid var(--rin-border);
+    background: var(--rin-surface-muted);
     color: var(--rin-text);
     font-size: 0.8125rem;
     font-weight: 500;
