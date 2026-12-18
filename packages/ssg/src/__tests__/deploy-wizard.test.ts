@@ -12,6 +12,7 @@ import {
   buildGithubWorkflowUrl,
   buildSetupUrl,
   CF_ACCOUNT_ID_URL,
+  CF_WORKERS_DASH_URL,
   MINIMAL_CF_PERMISSIONS,
   normalizeGithubRepo,
   RECOMMENDED_CF_PERMISSIONS,
@@ -111,9 +112,7 @@ describe("wizard URL builders and intro splitter", () => {
     expect(buildSetupUrl("recommended", "https://notes.alice.dev/")).toBe(
       "https://notes.alice.dev/admin/setup",
     );
-    expect(buildSetupUrl("minimal", "", "https://alice-rin.workers.dev/")).toBe(
-      "https://alice-rin.workers.dev/admin/setup",
-    );
+    expect(buildSetupUrl("minimal")).toBeNull();
   });
 
   test("splits H1 + intro paragraph cleanly for wizard insertion", () => {
@@ -203,7 +202,12 @@ describe("wizard URL builders and intro splitter", () => {
       storageKey: "openrin-docs-vars-v1",
       fields: [
         { key: "siteDomain", defaultValue: "blog.example.com", label: "Site Domain", normalize: "host" as const },
-        { key: "workerName", defaultValue: "my-rin-blog", label: "Worker Name", normalize: "identifier" as const },
+        {
+          key: "workerDomain",
+          defaultValue: "<worker>.<subdomain>.workers.dev",
+          label: "Workers Domain",
+          normalize: "host" as const,
+        },
       ],
     };
     const modal = new MockEl({
@@ -212,7 +216,7 @@ describe("wizard URL builders and intro splitter", () => {
     });
     modal.hidden = true;
     const modalSiteInp = new MockEl({ "data-rin-vars-input": "siteDomain" });
-    const modalWorkerInp = new MockEl({ "data-rin-vars-input": "workerName" });
+    const modalWorkerInp = new MockEl({ "data-rin-vars-input": "workerDomain" });
     modal._qs = () => null;
     modal._qsa = (s) => (s === "[data-rin-vars-input]" ? [modalSiteInp, modalWorkerInp] : []);
 
@@ -226,7 +230,6 @@ describe("wizard URL builders and intro splitter", () => {
         wizardStorageKey: "openrin-deploy-wizard-v1",
         varsStorageKey: "openrin-docs-vars-v1",
         defaultSiteDomain: "blog.example.com",
-        defaultWorkerName: "my-rin-blog",
         minimalTokenUrl: buildCloudflareTokenUrl("minimal"),
         recommendedTokenUrl: buildCloudflareTokenUrl("recommended"),
         minimalPermCount: 3,
@@ -234,13 +237,16 @@ describe("wizard URL builders and intro splitter", () => {
       }),
     });
     const wizDomainInp = new MockEl({ "data-rin-wizard-input": "siteDomain" });
-    const wizWorkerInp = new MockEl({ "data-rin-wizard-input": "workerName" });
     const wizRepoInp = new MockEl({ "data-rin-wizard-input": "githubRepo" });
     const repoStatus = new MockEl({ "data-rin-wizard-repo-status": "true" }, "Fill repo");
     const tokenLink = new MockEl({ "data-rin-wizard-token-link": "true" });
     const tokenLabel = new MockEl({ "data-rin-wizard-token-label": "true" });
-    const setupLink = new MockEl({ "data-rin-wizard-setup-link": "true" });
+    const setupLink = new MockEl({ "data-rin-wizard-setup-link": "true", "data-rin-wizard-recommended-only": "true" });
     const setupUrlEl = new MockEl({ "data-rin-wizard-setup-url": "true" });
+    const cfDashLink = new MockEl({ "data-rin-wizard-cf-dash-link": "true", "data-rin-wizard-minimal-only": "true" });
+    cfDashLink.hidden = true;
+    const minimalInfoNote = new MockEl({ "data-rin-wizard-minimal-only": "true" });
+    minimalInfoNote.hidden = true;
     const domainValEl = new MockEl({ "data-rin-wizard-value": "siteDomain" }, "blog.example.com");
     const progressEl = new MockEl({ "data-rin-wizard-progress": "true" });
     const resetBtn = new MockEl({ "data-rin-wizard-reset": "true" });
@@ -255,7 +261,6 @@ describe("wizard URL builders and intro splitter", () => {
 
     wiz._qs = (sel) => {
       if (sel === '[data-rin-wizard-input="siteDomain"]') return wizDomainInp;
-      if (sel === '[data-rin-wizard-input="workerName"]') return wizWorkerInp;
       if (sel === '[data-rin-wizard-input="githubRepo"]') return wizRepoInp;
       if (sel === "[data-rin-wizard-repo-status]") return repoStatus;
       if (sel === "[data-rin-wizard-token-link]") return tokenLink;
@@ -272,7 +277,8 @@ describe("wizard URL builders and intro splitter", () => {
     wiz._qsa = (sel) => {
       if (sel === "[data-rin-wizard-mode]") return [recBtn, minBtn];
       if (sel === "[data-rin-wizard-repo-link]") return [secretsLink, varsLink, workflowLink];
-      if (sel === "[data-rin-wizard-recommended-only]") return [varsBlock];
+      if (sel === "[data-rin-wizard-recommended-only]") return [varsBlock, setupLink];
+      if (sel === "[data-rin-wizard-minimal-only]") return [minimalInfoNote, cfDashLink];
       if (sel === "[data-rin-wizard-step-toggle]") return [step1Toggle];
       return [];
     };
@@ -326,17 +332,23 @@ describe("wizard URL builders and intro splitter", () => {
     expect(varsLink.getAttribute("href")).toBe("https://github.com/alice/my-blog/settings/variables/actions");
     expect(workflowLink.getAttribute("href")).toBe("https://github.com/alice/my-blog/actions/workflows/deploy.yml");
 
-    // 3. Switch to Minimal -> token URL uses 3 perms, hides Variables block, setup URL uses *.workers.dev
+    // 3. Switch to Minimal -> token URL uses 3 perms, hides Variables & direct setup link, reveals Cloudflare Dashboard CTA & info note
     minBtn.dispatch("click");
     expect(tokenLink.getAttribute("href")).toBe(buildCloudflareTokenUrl("minimal"));
     expect(varsBlock.hidden).toBe(true);
-    expect(setupLink.getAttribute("href")).toBe("https://my-rin-blog.workers.dev/admin/setup");
+    expect(setupLink.hidden).toBe(true);
+    expect(minimalInfoNote.hidden).toBe(false);
+    expect(cfDashLink.hidden).toBe(false);
+    expect(setupLink.getAttribute("href")).not.toContain("workers.dev");
 
-    // 4. Header Vars Modal edits Worker Name -> syncs back into Wizard input & Step 5 setup URL
-    modalWorkerInp.value = "alice-rin";
-    modalWorkerInp.dispatch("input");
-    expect(wizWorkerInp.value).toBe("alice-rin");
-    expect(setupLink.getAttribute("href")).toBe("https://alice-rin.workers.dev/admin/setup");
+    // 4. Switch back to Recommended & Header Vars Modal edits Site Domain -> syncs back into Wizard input & Step 5 setup URL
+    recBtn.dispatch("click");
+    expect(setupLink.hidden).toBe(false);
+    expect(cfDashLink.hidden).toBe(true);
+    modalSiteInp.value = "https://blog.alice.dev/";
+    modalSiteInp.dispatch("input");
+    expect(wizDomainInp.value).toBe("blog.alice.dev");
+    expect(setupLink.getAttribute("href")).toBe("https://blog.alice.dev/admin/setup");
 
     // 5. Step completion toggle & reset
     step1Toggle.dispatch("click");
@@ -454,10 +466,15 @@ describe("DeployWizard mounting in createDocsSite", () => {
     expect(zhQuickStart).toContain("快速部署向导");
     expect(zhQuickStart).toContain(TEMPLATE_GENERATE_URL);
     expect(zhQuickStart).toContain(CF_ACCOUNT_ID_URL);
+    expect(zhQuickStart).toContain(CF_WORKERS_DASH_URL);
     expect(zhQuickStart).toContain("CLOUDFLARE_API_TOKEN");
     expect(zhQuickStart).toContain("CLOUDFLARE_ACCOUNT_ID");
     expect(zhQuickStart).toContain("SITE_DOMAIN");
     expect(zhQuickStart).toContain("切勿粘贴到文档站");
+    expect(zhQuickStart).toContain("Cloudflare Workers &amp; Pages 控制台");
+    expect(zhQuickStart).toContain("https://&lt;worker&gt;.&lt;subdomain&gt;.workers.dev");
+    expect(zhQuickStart).not.toContain("my-rin-blog.workers.dev");
+    expect(zhQuickStart).not.toContain(`data-rin-wizard-input="workerName"`);
     const introIdx = zhQuickStart.indexOf(`rin-docs-prose-intro`);
     const wizardIdx = zhQuickStart.indexOf(`data-rin-deploy-wizard="true"`);
     const bodyIdx = zhQuickStart.indexOf(`rin-docs-prose-body`);
@@ -469,6 +486,9 @@ describe("DeployWizard mounting in createDocsSite", () => {
     expect(enQuickStart).toContain("Guided Setup Wizard");
     expect(enQuickStart).toContain(TEMPLATE_GENERATE_URL);
     expect(enQuickStart).toContain("never into this docs site");
+    expect(enQuickStart).toContain("Cloudflare Workers &amp; Pages Dashboard");
+    expect(enQuickStart).toContain("https://&lt;worker&gt;.&lt;subdomain&gt;.workers.dev");
+    expect(enQuickStart).not.toContain("my-rin-blog.workers.dev");
 
     expect(zhDeploy).not.toContain(`data-rin-deploy-wizard="true"`);
     expect(enDeploy).not.toContain(`data-rin-deploy-wizard="true"`);

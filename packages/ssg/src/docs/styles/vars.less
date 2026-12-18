@@ -265,9 +265,10 @@ html[data-color-mode="dark"] .rin-vars-dialog {
 
 .rin-vars-field-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.3rem 0.5rem;
 }
 
 .rin-vars-label {
@@ -284,6 +285,8 @@ html[data-color-mode="dark"] .rin-vars-dialog {
   border: 1px solid var(--rin-border);
   border-radius: 0.35rem;
   padding: 0.1rem 0.4rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .rin-vars-input {

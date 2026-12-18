@@ -13,9 +13,9 @@ export interface CloudflarePermissionMeta extends CloudflarePermissionKey {
 
 export const WIZARD_STORAGE_KEY = "openrin-deploy-wizard-v1";
 export const DEFAULT_SITE_DOMAIN = "blog.example.com";
-export const DEFAULT_WORKER_NAME = "my-rin-blog";
 export const TEMPLATE_GENERATE_URL = "https://github.com/openRin/rin-template/generate";
 export const CF_ACCOUNT_ID_URL = "https://dash.cloudflare.com/?to=/:account/workers-and-pages";
+export const CF_WORKERS_DASH_URL = CF_ACCOUNT_ID_URL;
 
 export const MINIMAL_CF_PERMISSIONS: readonly CloudflarePermissionKey[] = [
   { key: "workers_scripts", type: "edit" },
@@ -133,16 +133,6 @@ export function normalizeSiteDomain(raw: string): string {
   return s.trim();
 }
 
-export function normalizeWorkerName(raw: string): string {
-  let s = String(raw || "").trim();
-  if (!s) return "";
-  s = s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//, "");
-  s = s.replace(/\.workers\.dev(?:\/.*)?$/i, "");
-  s = s.replace(/[/?#].*$/, "");
-  s = s.replace(/^<|>$/g, "");
-  return s.trim();
-}
-
 export function buildGithubSecretsUrl(repo: string): string {
   return `https://github.com/${repo}/settings/secrets/actions`;
 }
@@ -155,14 +145,9 @@ export function buildGithubWorkflowUrl(repo: string): string {
   return `https://github.com/${repo}/actions/workflows/deploy.yml`;
 }
 
-export function buildSetupUrl(
-  mode: DeployWizardMode,
-  siteDomain?: string,
-  workerName?: string,
-): string {
+export function buildSetupUrl(mode: DeployWizardMode, siteDomain?: string): string | null {
   if (mode === "minimal") {
-    const worker = normalizeWorkerName(workerName ?? "") || DEFAULT_WORKER_NAME;
-    return `https://${worker}.workers.dev/admin/setup`;
+    return null;
   }
   const domain = normalizeSiteDomain(siteDomain ?? "") || DEFAULT_SITE_DOMAIN;
   return `https://${domain}/admin/setup`;

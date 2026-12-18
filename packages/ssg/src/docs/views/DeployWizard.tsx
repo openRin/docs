@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  Info,
   Rocket,
   RotateCcw,
   ShieldCheck,
@@ -17,8 +18,8 @@ import {
   buildSetupUrl,
   CF_ACCOUNT_ID_URL,
   CF_PERMISSION_DETAILS,
+  CF_WORKERS_DASH_URL,
   DEFAULT_SITE_DOMAIN,
-  DEFAULT_WORKER_NAME,
   MINIMAL_CF_PERMISSIONS,
   RECOMMENDED_CF_PERMISSIONS,
   TEMPLATE_GENERATE_URL,
@@ -100,14 +101,13 @@ export function DeployWizard(props: DeployWizardProps) {
   const varsStorageKey = props.varsStorageKey || DEFAULT_VARS_STORAGE_KEY;
   const minimalTokenUrl = buildCloudflareTokenUrl("minimal");
   const recommendedTokenUrl = buildCloudflareTokenUrl("recommended");
-  const defaultSetupUrl = buildSetupUrl("recommended", DEFAULT_SITE_DOMAIN, DEFAULT_WORKER_NAME);
+  const defaultSetupUrl = buildSetupUrl("recommended", DEFAULT_SITE_DOMAIN) ?? "";
 
   const clientConfig = JSON.stringify({
     isZh,
     wizardStorageKey: WIZARD_STORAGE_KEY,
     varsStorageKey,
     defaultSiteDomain: DEFAULT_SITE_DOMAIN,
-    defaultWorkerName: DEFAULT_WORKER_NAME,
     minimalTokenUrl,
     recommendedTokenUrl,
     minimalPermCount: MINIMAL_CF_PERMISSIONS.length,
@@ -166,16 +166,20 @@ export function DeployWizard(props: DeployWizardProps) {
             </button>
           </div>
 
+          <div class="rin-wizard-info-note" role="note" data-rin-wizard-minimal-only="true" hidden={true}>
+            <Icon icon={Info} size={15} class="rin-wizard-info-icon" />
+            <span>
+              {t.minimalUrlNoteBefore}
+              <code>{t.minimalUrlNoteCode}</code>
+              {t.minimalUrlNoteAfter}
+            </span>
+          </div>
+
           <div class="rin-wizard-fields">
             <div class="rin-wizard-field" data-rin-wizard-field="siteDomain">
               <label for="rin-wiz-site-domain" class="rin-wizard-label">{t.siteDomainLabel}</label>
               <input id="rin-wiz-site-domain" type="text" class="rin-wizard-input" data-rin-wizard-input="siteDomain" placeholder={DEFAULT_SITE_DOMAIN} autocomplete="off" autocapitalize="off" spellcheck="false" />
               <span class="rin-wizard-hint">{t.siteDomainHint}</span>
-            </div>
-            <div class="rin-wizard-field" data-rin-wizard-field="workerName" hidden={true}>
-              <label for="rin-wiz-worker-name" class="rin-wizard-label">{t.workerNameLabel}</label>
-              <input id="rin-wiz-worker-name" type="text" class="rin-wizard-input" data-rin-wizard-input="workerName" placeholder={DEFAULT_WORKER_NAME} autocomplete="off" autocapitalize="off" spellcheck="false" />
-              <span class="rin-wizard-hint">{t.workerNameHint}</span>
             </div>
             <div class="rin-wizard-field">
               <label for="rin-wiz-github-repo" class="rin-wizard-label">{t.repoLabel}</label>
@@ -255,18 +259,29 @@ export function DeployWizard(props: DeployWizardProps) {
         </WizardStep>
 
         <WizardStep step={5} title={t.step5Title} isZh={isZh} markDoneTitle={t.markDoneTitle} isLast={true}>
-          <p class="rin-wizard-step-desc">{t.step5Desc}</p>
+          <p class="rin-wizard-step-desc" data-rin-wizard-recommended-only="true">{t.step5Desc}</p>
+          <p class="rin-wizard-step-desc" data-rin-wizard-minimal-only="true" hidden={true}>
+            {t.step5DescMinBefore}
+            <code>{t.step5DescMinUrlCode}</code>
+            {t.step5DescMinMiddle}
+            <code>{t.step5DescMinSetupCode}</code>
+            {t.step5DescMinAfter}
+          </p>
           <div class="rin-wizard-actions">
             <a href="#rin-wiz-github-repo" class="rin-wizard-btn is-primary is-needs-repo" data-rin-wizard-repo-link="workflow" aria-disabled="true">
               <span data-rin-wizard-repo-btn-label="workflow">{t.workflowNeedRepo}</span>
               <Icon icon={ExternalLink} size={13} />
             </a>
-            <a href={defaultSetupUrl} target="_blank" rel="noopener noreferrer" class="rin-wizard-btn is-secondary" data-rin-wizard-setup-link="true">
+            <a href={defaultSetupUrl} target="_blank" rel="noopener noreferrer" class="rin-wizard-btn is-secondary" data-rin-wizard-setup-link="true" data-rin-wizard-recommended-only="true">
               <span>{t.setupBtn}</span>
               <Icon icon={ExternalLink} size={13} />
             </a>
+            <a href={CF_WORKERS_DASH_URL} target="_blank" rel="noopener noreferrer" class="rin-wizard-btn is-secondary" data-rin-wizard-cf-dash-link="true" data-rin-wizard-minimal-only="true" hidden={true}>
+              <span>{t.cfWorkersDashBtn}</span>
+              <Icon icon={ExternalLink} size={13} />
+            </a>
           </div>
-          <div class="rin-wizard-setup-preview">
+          <div class="rin-wizard-setup-preview" data-rin-wizard-recommended-only="true">
             <span class="rin-wizard-setup-label">{t.setupUrlLabel}</span>
             <code class="rin-wizard-setup-url" data-rin-wizard-setup-url="true">{defaultSetupUrl}</code>
           </div>

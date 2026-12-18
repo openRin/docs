@@ -31,11 +31,16 @@ const SAMPLE_VARS: DocsVariablesConfig = {
       normalize: "host",
     },
     {
-      key: "workerName",
-      defaultValue: "my-rin-blog",
-      aliases: ["<your-worker>", "&lt;your-worker&gt;"],
-      label: "Worker Name",
-      normalize: "identifier",
+      key: "workerDomain",
+      defaultValue: "<worker>.<subdomain>.workers.dev",
+      aliases: [
+        "my-rin-blog.workers.dev",
+        "rin-blog.workers.dev",
+        "<your-worker>.workers.dev",
+        "&lt;your-worker&gt;.workers.dev",
+      ],
+      label: "Workers Domain",
+      normalize: "host",
     },
     {
       key: "statsDomain",
@@ -58,7 +63,7 @@ describe("transformDocsVariablesHtml", () => {
   test("wraps placeholders in prose, inline code, and pre/code blocks without corrupting tags", () => {
     const input = [
       `<p>Point your domain <code>blog.example.com</code> and media host <code>media.example.com</code>.</p>`,
-      `<p>Open <code>https://&lt;your-worker&gt;.workers.dev/admin/setup</code> or check status.example.com.</p>`,
+      `<p>Open <code>https://&lt;worker&gt;.&lt;subdomain&gt;.workers.dev/admin/setup</code>, <code>https://my-rin-blog.workers.dev/admin/setup</code>, or check status.example.com.</p>`,
       `<pre data-language="bash"><code>SITE_DOMAIN=blog.example.com\ncurl https://your-site.example/api/mcp\ncurl https://status.example.com/api/health</code></pre>`,
     ].join("\n");
 
@@ -71,7 +76,10 @@ describe("transformDocsVariablesHtml", () => {
       `<code><span class="rin-doc-var" data-rin-var="mediaDomain" data-default="media.example.com">media.example.com</span></code>`,
     );
     expect(out).toContain(
-      `<code>https://<span class="rin-doc-var" data-rin-var="workerName" data-default="&lt;your-worker&gt;">&lt;your-worker&gt;</span>.workers.dev/admin/setup</code>`,
+      `<code>https://<span class="rin-doc-var" data-rin-var="workerDomain" data-default="&lt;worker&gt;.&lt;subdomain&gt;.workers.dev">&lt;worker&gt;.&lt;subdomain&gt;.workers.dev</span>/admin/setup</code>`,
+    );
+    expect(out).toContain(
+      `<code>https://<span class="rin-doc-var" data-rin-var="workerDomain" data-default="my-rin-blog.workers.dev">my-rin-blog.workers.dev</span>/admin/setup</code>`,
     );
     expect(out).toContain(
       `check <span class="rin-doc-var" data-rin-var="statsDomain" data-default="status.example.com">status.example.com</span>.`,
@@ -208,7 +216,7 @@ describe("transformDocsVariablesHtml", () => {
     });
     modal.hidden = true;
     const siteInput = new MockEl({ "data-rin-vars-input": "siteDomain" });
-    const workerInput = new MockEl({ "data-rin-vars-input": "workerName" });
+    const workerInput = new MockEl({ "data-rin-vars-input": "workerDomain" });
     const resetBtn = new MockEl({ "data-rin-vars-reset": "true" });
     const countBadge = new MockEl({ "data-rin-vars-count": "true" });
     const siteSpan = new MockEl(
@@ -216,8 +224,8 @@ describe("transformDocsVariablesHtml", () => {
       "blog.example.com",
     );
     const workerSpan = new MockEl(
-      { "data-rin-var": "workerName", "data-default": "<your-worker>" },
-      "<your-worker>",
+      { "data-rin-var": "workerDomain", "data-default": "<worker>.<subdomain>.workers.dev" },
+      "<worker>.<subdomain>.workers.dev",
     );
     const linkEl = new MockEl({
       href: "https://blog.example.com/api/mcp",
@@ -227,7 +235,7 @@ describe("transformDocsVariablesHtml", () => {
     modal._qs = (sel) => {
       if (sel === "[data-rin-vars-reset]") return resetBtn;
       if (sel.includes("siteDomain")) return siteInput;
-      if (sel.includes("workerName")) return workerInput;
+      if (sel.includes("workerDomain")) return workerInput;
       return null;
     };
     modal._qsa = (sel) => (sel === "[data-rin-vars-input]" ? [siteInput, workerInput] : []);
@@ -257,12 +265,12 @@ describe("transformDocsVariablesHtml", () => {
     // 2. Paste full URLs into inputs and fire input + blur
     siteInput.value = "https://notes.alice.dev/posts";
     siteInput.dispatch("input");
-    workerInput.value = "https://alice-blog.workers.dev/admin/setup";
+    workerInput.value = "https://alice-blog.alice-sub.workers.dev/admin/setup";
     workerInput.dispatch("input");
 
     expect(siteSpan.textContent).toBe("notes.alice.dev");
     expect(siteSpan.classes.has("is-customized")).toBe(true);
-    expect(workerSpan.textContent).toBe("alice-blog");
+    expect(workerSpan.textContent).toBe("alice-blog.alice-sub.workers.dev");
     expect(linkEl.getAttribute("href")).toBe("https://notes.alice.dev/api/mcp");
     expect(docEl.getAttribute("data-rin-vars-active")).toBe("true");
     expect(countBadge.textContent).toBe("2");
@@ -270,13 +278,13 @@ describe("transformDocsVariablesHtml", () => {
     expect(resetBtn.disabled).toBe(false);
     expect(JSON.parse(storageMap.get("openrin-docs-vars-v1")!)).toEqual({
       siteDomain: "notes.alice.dev",
-      workerName: "alice-blog",
+      workerDomain: "alice-blog.alice-sub.workers.dev",
     });
 
     siteInput.dispatch("blur");
     workerInput.dispatch("blur");
     expect(siteInput.value).toBe("notes.alice.dev");
-    expect(workerInput.value).toBe("alice-blog");
+    expect(workerInput.value).toBe("alice-blog.alice-sub.workers.dev");
 
     // 3. Simulate fresh reload with zero-FOUC VARS_INIT_SCRIPT
     siteSpan.textContent = "blog.example.com";
@@ -291,7 +299,7 @@ describe("transformDocsVariablesHtml", () => {
     resetBtn.dispatch("click");
     expect(storageMap.has("openrin-docs-vars-v1")).toBe(false);
     expect(siteSpan.textContent).toBe("blog.example.com");
-    expect(workerSpan.textContent).toBe("<your-worker>");
+    expect(workerSpan.textContent).toBe("<worker>.<subdomain>.workers.dev");
     expect(linkEl.getAttribute("href")).toBe("https://blog.example.com/api/mcp");
     expect(docEl.getAttribute("data-rin-vars-active")).toBeNull();
     expect(resetBtn.disabled).toBe(true);
@@ -314,7 +322,7 @@ describe("createDocsSite with variables config", () => {
         "",
         "配置 `SITE_DOMAIN=blog.example.com` 与独立媒体域名 `media.example.com`。",
         "",
-        "初始化请访问 `https://<your-worker>.workers.dev/admin/setup`，状态页位于 `status.example.com`。",
+        "初始化请访问 `https://<worker>.<subdomain>.workers.dev/admin/setup`，状态页位于 `status.example.com`。",
         "",
         "```bash",
         "SITE_DOMAIN=blog.example.com bun run deploy",
@@ -343,7 +351,7 @@ describe("createDocsSite with variables config", () => {
     const html = readFileSync(join(outDir, "r2-mirror/index.html"), "utf8");
     expect(html).toContain(`<span class="rin-doc-var" data-rin-var="siteDomain" data-default="blog.example.com">blog.example.com</span>`);
     expect(html).toContain(`<span class="rin-doc-var" data-rin-var="mediaDomain" data-default="media.example.com">media.example.com</span>`);
-    expect(html).toContain(`<span class="rin-doc-var" data-rin-var="workerName" data-default="&lt;your-worker&gt;">&lt;your-worker&gt;</span>`);
+    expect(html).toContain(`<span class="rin-doc-var" data-rin-var="workerDomain" data-default="&lt;worker&gt;.&lt;subdomain&gt;.workers.dev">&lt;worker&gt;.&lt;subdomain&gt;.workers.dev</span>`);
     expect(html).toContain(`<span class="rin-doc-var" data-rin-var="statsDomain" data-default="status.example.com">status.example.com</span>`);
     expect(html).toContain(`data-rin-vars-trigger="true"`);
     expect(html).toContain(`data-rin-vars-modal="true"`);

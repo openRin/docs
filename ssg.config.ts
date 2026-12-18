@@ -32,7 +32,7 @@ export default createDocsSite({
       buttonLabel: "配置域名",
       title: "自定义文档配置",
       description:
-        "输入你的真实域名与 Worker 名称后，文档正文、代码块与一键复制命令都会实时替换为你的实际地址，仅保存在本地浏览器。",
+        "输入你的真实域名与 Workers 域名后，文档正文、代码块与一键复制命令都会实时替换为你的实际地址，仅保存在本地浏览器。",
       resetLabel: "恢复默认",
       saveLabel: "完成",
       fields: [
@@ -54,13 +54,20 @@ export default createDocsSite({
           normalize: "host",
         },
         {
-          key: "workerName",
-          defaultValue: "my-rin-blog",
-          aliases: ["<your-worker>", "&lt;your-worker&gt;"],
-          label: "Worker 名称",
-          placeholder: "my-rin-blog",
-          hint: "Cloudflare Worker 名称（用于 *.workers.dev 初始化与后台访问地址）。",
-          normalize: "identifier",
+          key: "workerDomain",
+          defaultValue: "<worker>.<subdomain>.workers.dev",
+          aliases: [
+            "my-rin-blog.workers.dev",
+            "rin-blog.workers.dev",
+            "<your-worker>.workers.dev",
+            "&lt;your-worker&gt;.workers.dev",
+            "<worker>.<your-subdomain>.workers.dev",
+            "<your-worker>.<your-subdomain>.workers.dev",
+          ],
+          label: "Workers 域名",
+          placeholder: "<worker>.<subdomain>.workers.dev",
+          hint: "部署后可在 Actions 日志或 Cloudflare Workers 控制台查看完整 *.workers.dev 域名",
+          normalize: "host",
         },
         {
           key: "statsDomain",
@@ -77,7 +84,7 @@ export default createDocsSite({
       buttonLabel: "My Domain",
       title: "Customize Docs Variables",
       description:
-        "Enter your real domains and Worker name once. Prose, code blocks, and one-click copy buttons update live and stay strictly local in your browser.",
+        "Enter your real domains and workers.dev host once. Prose, code blocks, and one-click copy buttons update live and stay strictly local in your browser.",
       resetLabel: "Reset to defaults",
       saveLabel: "Done",
       fields: [
@@ -99,13 +106,20 @@ export default createDocsSite({
           normalize: "host",
         },
         {
-          key: "workerName",
-          defaultValue: "my-rin-blog",
-          aliases: ["<your-worker>", "&lt;your-worker&gt;"],
-          label: "Worker Name",
-          placeholder: "my-rin-blog",
-          hint: "Your Cloudflare Worker name (used in *.workers.dev setup & admin URLs).",
-          normalize: "identifier",
+          key: "workerDomain",
+          defaultValue: "<worker>.<subdomain>.workers.dev",
+          aliases: [
+            "my-rin-blog.workers.dev",
+            "rin-blog.workers.dev",
+            "<your-worker>.workers.dev",
+            "&lt;your-worker&gt;.workers.dev",
+            "<worker>.<your-subdomain>.workers.dev",
+            "<your-worker>.<your-subdomain>.workers.dev",
+          ],
+          label: "Workers Domain",
+          placeholder: "<worker>.<subdomain>.workers.dev",
+          hint: "Copy your real <worker>.<subdomain>.workers.dev host from deploy logs or Cloudflare Dashboard",
+          normalize: "host",
         },
         {
           key: "statsDomain",

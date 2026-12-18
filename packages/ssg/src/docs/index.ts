@@ -26,6 +26,7 @@ export {
   buildGithubWorkflowUrl,
   buildSetupUrl,
   CF_ACCOUNT_ID_URL,
+  CF_WORKERS_DASH_URL,
   MINIMAL_CF_PERMISSIONS,
   normalizeGithubRepo,
   RECOMMENDED_CF_PERMISSIONS,

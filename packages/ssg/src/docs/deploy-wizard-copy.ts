@@ -19,8 +19,9 @@ export interface DeployWizardCopy {
   minDesc: string;
   siteDomainLabel: string;
   siteDomainHint: string;
-  workerNameLabel: string;
-  workerNameHint: string;
+  minimalUrlNoteBefore: string;
+  minimalUrlNoteCode: string;
+  minimalUrlNoteAfter: string;
   repoLabel: string;
   repoHint: string;
   step2Title: string;
@@ -39,8 +40,14 @@ export interface DeployWizardCopy {
   varValueLabel: string;
   step5Title: string;
   step5Desc: string;
+  step5DescMinBefore: string;
+  step5DescMinUrlCode: string;
+  step5DescMinMiddle: string;
+  step5DescMinSetupCode: string;
+  step5DescMinAfter: string;
   workflowNeedRepo: string;
   setupBtn: string;
+  cfWorkersDashBtn: string;
   setupUrlLabel: string;
 }
 
@@ -69,8 +76,9 @@ export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
       minDesc: "仅 Worker + D1 + Queue，使用免费 *.workers.dev 立即上线",
       siteDomainLabel: "站点域名 (SITE_DOMAIN)",
       siteDomainHint: "支持粘贴完整 https:// 链接，自动提取主机名并同步全站文档",
-      workerNameLabel: "Worker 名称",
-      workerNameHint: "用于 *.workers.dev 初始化地址，自动同步全站文档变量",
+      minimalUrlNoteBefore: "首次部署时，Cloudflare 会为你的账号自动分配唯一的 ",
+      minimalUrlNoteCode: "https://<worker>.<your-subdomain>.workers.dev",
+      minimalUrlNoteAfter: " 地址，无需提前猜测或填写。",
       repoLabel: "你的 GitHub 仓库",
       repoHint: "建好仓库后随时可填，支持粘贴完整 GitHub 仓库链接",
       step2Title: "从官方模板一键创建仓库",
@@ -90,8 +98,14 @@ export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
       step5Title: "一键触发首次部署 & 进入站点初始化",
       step5Desc:
         "在工作流页点击 Run workflow，等待约 30 秒自动完成建库、迁移与上线，随后打开初始化向导创建管理员。",
+      step5DescMinBefore: "部署完成后，在 GitHub Actions 日志底部查看分配的 ",
+      step5DescMinUrlCode: "https://<worker>.<subdomain>.workers.dev",
+      step5DescMinMiddle: " 地址，访问 ",
+      step5DescMinSetupCode: "<该地址>/admin/setup",
+      step5DescMinAfter: " 完成初始化。",
       workflowNeedRepo: "先在第 1 步填写仓库，直达 deploy.yml",
       setupBtn: "打开站点初始化向导",
+      cfWorkersDashBtn: "Cloudflare Workers & Pages 控制台",
       setupUrlLabel: "初始化地址",
     };
   }
@@ -115,8 +129,9 @@ export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
     minDesc: "Worker + D1 + Queue only, live on free *.workers.dev",
     siteDomainLabel: "Site Domain (SITE_DOMAIN)",
     siteDomainHint: "Paste a full https:// URL — host is extracted and synced across docs",
-    workerNameLabel: "Worker Name",
-    workerNameHint: "Used in your *.workers.dev setup URL and synced across docs",
+    minimalUrlNoteBefore: "On your first deploy, Cloudflare automatically assigns a unique ",
+    minimalUrlNoteCode: "https://<worker>.<your-subdomain>.workers.dev",
+    minimalUrlNoteAfter: " URL for your account — no need to guess it beforehand.",
     repoLabel: "Your GitHub Repository",
     repoHint: "Fill anytime after Step 2; full GitHub URLs normalize automatically",
     step2Title: "Create Repository from Official Template",
@@ -138,8 +153,15 @@ export function getDeployWizardCopy(isZh: boolean): DeployWizardCopy {
     step5Title: "Run First Deploy & Open Setup",
     step5Desc:
       "Click Run workflow and wait ~30s for automatic provisioning and migration, then open Admin Setup.",
+    step5DescMinBefore:
+      "After deployment completes, check the bottom of the GitHub Actions log for your assigned ",
+    step5DescMinUrlCode: "https://<worker>.<subdomain>.workers.dev",
+    step5DescMinMiddle: " URL, then open ",
+    step5DescMinSetupCode: "<that-url>/admin/setup",
+    step5DescMinAfter: " to finish initialization.",
     workflowNeedRepo: "Fill repo in Step 1 to open deploy.yml",
     setupBtn: "Open Admin Setup",
+    cfWorkersDashBtn: "Cloudflare Workers & Pages Dashboard",
     setupUrlLabel: "Setup URL",
   };
 }

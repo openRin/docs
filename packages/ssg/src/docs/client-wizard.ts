@@ -7,15 +7,10 @@ var isZh=Boolean(cfg.isZh);
 var wizKey=cfg.wizardStorageKey||"openrin-deploy-wizard-v1";
 var varsKey=cfg.varsStorageKey||"openrin-docs-vars-v1";
 var defDomain=cfg.defaultSiteDomain||"blog.example.com";
-var defWorker=cfg.defaultWorkerName||"my-rin-blog";
 
 function normHost(raw){
   var s=String(raw||"").trim();
   return s?s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\//,"").replace(/[/?#].*$/,"").replace(/\\/+$/,"").trim():"";
-}
-function normWorker(raw){
-  var s=String(raw||"").trim();
-  return s?s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\//,"").replace(/\\.workers\\.dev(?:\\/.*)?$/i,"").replace(/[/?#].*$/,"").replace(/^<|>$/g,"").trim():"";
 }
 function normRepo(raw){
   var s=String(raw||"").trim();
@@ -72,7 +67,6 @@ var q=function(sel){return wiz.querySelector(sel);};
 var qa=function(sel){return Array.prototype.slice.call(wiz.querySelectorAll(sel));};
 var state=readState();
 var domainInp=q('[data-rin-wizard-input="siteDomain"]');
-var workerInp=q('[data-rin-wizard-input="workerName"]');
 var repoInp=q('[data-rin-wizard-input="githubRepo"]');
 var repoStatus=q("[data-rin-wizard-repo-status]");
 var focusRepoBtn=q("[data-rin-wizard-focus-repo]");
@@ -87,8 +81,8 @@ var resetBtn=q("[data-rin-wizard-reset]");
 var modeBtns=qa("[data-rin-wizard-mode]");
 var repoLinks=qa("[data-rin-wizard-repo-link]");
 var recOnlyEls=qa("[data-rin-wizard-recommended-only]");
+var minOnlyEls=qa("[data-rin-wizard-minimal-only]");
 var domainField=q('[data-rin-wizard-field="siteDomain"]');
-var workerField=q('[data-rin-wizard-field="workerName"]');
 var defaultRepoHint=repoStatus?repoStatus.textContent||"":"";
 
 function focusRepoInput(){
@@ -112,7 +106,6 @@ var REPO_META={
 function render(syncInputs){
   var vars=readVarsObj();
   var siteDomain=normHost(vars.siteDomain||"");
-  var workerName=normWorker(vars.workerName||"");
   var isMin=state.mode==="minimal";
 
   wiz.setAttribute("data-mode",state.mode);
@@ -122,12 +115,11 @@ function render(syncInputs){
     b.setAttribute("aria-checked",active?"true":"false");
   });
   if(domainField)domainField.hidden=isMin;
-  if(workerField)workerField.hidden=!isMin;
   recOnlyEls.forEach(function(el){el.hidden=isMin;});
+  minOnlyEls.forEach(function(el){el.hidden=!isMin;});
 
   if(syncInputs){
     if(domainInp)domainInp.value=siteDomain&&siteDomain!==defDomain?siteDomain:"";
-    if(workerInp)workerInp.value=workerName&&workerName!==defWorker?workerName:"";
     if(repoInp)repoInp.value=state.githubRepo||"";
   }
 
@@ -174,15 +166,14 @@ function render(syncInputs){
   });
 
   var effDomain=siteDomain||defDomain;
-  var effWorker=workerName||defWorker;
+  var isCustomDomain=Boolean(siteDomain&&siteDomain!==defDomain);
   if(domainValEl){
     domainValEl.textContent=effDomain;
-    domainValEl.classList.toggle("is-customized",Boolean(siteDomain&&siteDomain!==defDomain));
+    domainValEl.classList.toggle("is-customized",isCustomDomain);
   }
-  var setupUrl=isMin?"https://"+effWorker+".workers.dev/admin/setup":"https://"+effDomain+"/admin/setup";
-  var isCustomTarget=isMin?Boolean(workerName&&workerName!==defWorker):Boolean(siteDomain&&siteDomain!==defDomain);
+  var setupUrl="https://"+effDomain+"/admin/setup";
   if(setupLink)setupLink.setAttribute("href",setupUrl);
-  if(setupUrlEl){setupUrlEl.textContent=setupUrl;setupUrlEl.classList.toggle("is-customized",isCustomTarget);}
+  if(setupUrlEl){setupUrlEl.textContent=setupUrl;setupUrlEl.classList.toggle("is-customized",isCustomDomain);}
 
   var doneCount=0;
   for(var i=1;i<=5;i++){
@@ -213,7 +204,6 @@ function bindVarInput(inp,key,normFn,defVal){
   inp.addEventListener("blur",function(){var n=normFn(inp.value);inp.value=n&&n!==defVal?n:"";writeVarField(key,n,defVal);render(false);});
 }
 bindVarInput(domainInp,"siteDomain",normHost,defDomain);
-bindVarInput(workerInp,"workerName",normWorker,defWorker);
 
 if(repoInp){
   repoInp.addEventListener("input",function(){
