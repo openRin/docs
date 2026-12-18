@@ -23,7 +23,7 @@ export function DocumentShell(props: DocumentShellProps) {
     ? "搜索文档、章节或关键字..."
     : "Search docs, sections, keywords...";
   const emptyText = props.isZh ? "输入关键字开始搜索" : "Type a keyword to search";
-  const escHint = props.isZh ? "ESC 关闭" : "ESC to close";
+  const escHint = props.isZh ? "关闭" : "Close";
 
   return (
     <html lang={props.lang}>

@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgb(0 0 0 / 0.35);
+  background: rgb(0 0 0 / 0.28);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-start;
@@ -19,12 +19,18 @@
   width: 100%;
   max-width: 600px;
   border-radius: 1rem;
-  border: 1px solid var(--rin-glass-border);
-  background: var(--rin-glass-bg);
-  backdrop-filter: var(--rin-glass-blur);
-  -webkit-backdrop-filter: var(--rin-glass-blur);
-  box-shadow: var(--rin-classic-shadow);
+  border: 1px solid var(--rin-border);
+  background: var(--rin-surface);
+  box-shadow:
+    0 24px 48px -12px rgb(0 0 0 / 0.18),
+    0 4px 12px -2px rgb(0 0 0 / 0.08);
   overflow: hidden;
+}
+
+:root.dark .rin-search-dialog,
+html[data-color-mode="dark"] .rin-search-dialog {
+  background: #242428;
+  border-color: rgb(255 255 255 / 0.12);
 }
 
 .rin-search-head {
