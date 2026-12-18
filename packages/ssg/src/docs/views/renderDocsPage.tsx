@@ -90,6 +90,7 @@ export function renderDocRoute(
     versionLabel?: string;
     legacyNotice?: string;
     latestHomeHref?: string;
+    showDeployWizard?: boolean;
     footerText?: string;
   },
 ): string {
@@ -135,6 +136,7 @@ export function renderDocRoute(
         legacyNotice={input.legacyNotice}
         latestHomeHref={input.latestHomeHref}
         variables={input.variables}
+        showDeployWizard={input.showDeployWizard}
         isZh={input.isZh}
         footerText={input.footerText}
       />

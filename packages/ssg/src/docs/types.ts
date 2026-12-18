@@ -174,6 +174,7 @@ export interface DocsSiteConfig {
   markdown?: BrowserMarkdownOptions;
   mermaid?: boolean | DocsMermaidConfig;
   readonly variables?: DocsVariablesConfig | Record<string, DocsVariablesConfig>;
+  readonly deployWizardSlugs?: readonly string[];
   footer?: Record<string, string>;
 }
 

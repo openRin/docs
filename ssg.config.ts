@@ -25,6 +25,7 @@ export default createDocsSite({
   publicDir: join(GENERATED_DIR, "public"),
   defaultVersion: manifest.defaultVersion,
   defaultLocale: "zh",
+  deployWizardSlugs: ["guide/quick-start"],
   variables: {
     zh: {
       storageKey: "openrin-docs-vars-v1",

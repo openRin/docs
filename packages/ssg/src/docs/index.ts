@@ -19,6 +19,20 @@ import {
 
 const DOCS_LESS_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "styles/docs.less");
 
+export {
+  buildCloudflareTokenUrl,
+  buildGithubSecretsUrl,
+  buildGithubVariablesUrl,
+  buildGithubWorkflowUrl,
+  buildSetupUrl,
+  CF_ACCOUNT_ID_URL,
+  MINIMAL_CF_PERMISSIONS,
+  normalizeGithubRepo,
+  RECOMMENDED_CF_PERMISSIONS,
+  splitArticleIntro,
+  TEMPLATE_GENERATE_URL,
+  WIZARD_STORAGE_KEY,
+} from "./deploy-wizard.ts";
 export { resolveActiveNavIndex } from "./nav.ts";
 export { resolveDocsVariablesConfig, transformDocsVariablesHtml } from "./vars-transform.ts";
 export type {
@@ -134,6 +148,10 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
             continue;
           }
 
+          const showDeployWizard = Boolean(
+            !bundle.version.isLegacy && config.deployWizardSlugs?.includes(page.slug),
+          );
+
           routes.push({
             path: page.routePath,
             render: (ctx) =>
@@ -161,6 +179,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                 versionLabel: bundle.version.label,
                 legacyNotice,
                 latestHomeHref: latestSameLocale?.homeHref,
+                showDeployWizard,
                 footerText,
               }),
           });

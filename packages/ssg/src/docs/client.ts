@@ -3,6 +3,7 @@ import { withBase } from "../core/paths.ts";
 import { buildMermaidClientSnippet, resolveMermaidClientConfig } from "./client-mermaid.ts";
 import { DOCS_SEARCH_CLIENT_SNIPPET } from "./client-search.ts";
 import { DOCS_VARS_CLIENT_SNIPPET } from "./client-vars.ts";
+import { DOCS_WIZARD_CLIENT_SNIPPET } from "./client-wizard.ts";
 import type { DocsMermaidConfig } from "./types.ts";
 
 export const THEME_INIT_SCRIPT = `(function(){try{var m=localStorage.getItem("rin-docs-theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia("(prefers-color-scheme:dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.dataset.colorMode=d?"dark":"light";r.dataset.themeMode=m}catch(e){}})();`;
@@ -190,6 +191,8 @@ ${mermaidSnippet}
 ${DOCS_SEARCH_CLIENT_SNIPPET}
 
 ${DOCS_VARS_CLIENT_SNIPPET}
+
+${DOCS_WIZARD_CLIENT_SNIPPET}
 })();`;
 }
 

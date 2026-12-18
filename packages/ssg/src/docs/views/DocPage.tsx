@@ -16,7 +16,9 @@ import type {
   ResolvedDocPage,
   ResolvedSidebarGroup,
 } from "../types.ts";
+import { splitArticleIntro } from "../deploy-wizard.ts";
 import { transformDocsVariablesHtml } from "../vars-transform.ts";
+import { DeployWizard } from "./DeployWizard.tsx";
 import { Footer } from "./Footer.tsx";
 import { formatVersionLabel, resolveNavHref, resolveNavIcon } from "./navIcons.ts";
 
@@ -32,6 +34,7 @@ export interface DocPageProps {
   legacyNotice?: string;
   latestHomeHref?: string;
   variables?: DocsVariablesConfig;
+  showDeployWizard?: boolean;
   isZh: boolean;
   footerText?: string;
 }
@@ -44,6 +47,7 @@ export function DocPage(props: DocPageProps) {
   const articleHtml = props.variables
     ? transformDocsVariablesHtml(page.doc.compiled.renderedHtml, props.variables)
     : page.doc.compiled.renderedHtml;
+  const splitIntro = props.showDeployWizard ? splitArticleIntro(articleHtml) : null;
 
   return (
     <div class="rin-docs-page-wrap">
@@ -186,9 +190,28 @@ export function DocPage(props: DocPageProps) {
                 </details>
               ) : null}
 
-              <article class="rin-prose rin-docs-prose">
-                <RawHtml html={articleHtml} />
-              </article>
+              {props.showDeployWizard && splitIntro ? (
+                <>
+                  {splitIntro.introHtml ? (
+                    <article class="rin-prose rin-docs-prose rin-docs-prose-intro">
+                      <RawHtml html={splitIntro.introHtml} />
+                    </article>
+                  ) : null}
+                  <DeployWizard
+                    isZh={props.isZh}
+                    varsStorageKey={props.variables?.storageKey}
+                  />
+                  {splitIntro.bodyHtml.trim() ? (
+                    <article class="rin-prose rin-docs-prose rin-docs-prose-body">
+                      <RawHtml html={splitIntro.bodyHtml} />
+                    </article>
+                  ) : null}
+                </>
+              ) : (
+                <article class="rin-prose rin-docs-prose">
+                  <RawHtml html={articleHtml} />
+                </article>
+              )}
 
               {page.sourceRepo ? (
                 <div class="rin-doc-source-bar">

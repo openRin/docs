@@ -93,6 +93,7 @@ function writeStoredVars(vals){
     if(count>0)localStorage.setItem(storageKey,JSON.stringify(clean));
     else localStorage.removeItem(storageKey);
   }catch(e){}
+  try{window.dispatchEvent(new CustomEvent("rin-docs-vars-updated",{detail:{source:"modal"}}));}catch(e){}
 }
 
 function replaceHrefVars(origHref,vals){
@@ -262,6 +263,11 @@ if(resetBtn){
     if(inputs[0])inputs[0].focus();
   });
 }
+
+window.addEventListener("rin-docs-vars-updated",function(e){
+  if(e&&e.detail&&e.detail.source==="modal")return;
+  applyVars(readStoredVars(),!varsModal.hidden);
+});
 
 window.addEventListener("storage",function(e){
   if(e.key===storageKey)applyVars(readStoredVars(),!varsModal.hidden);
