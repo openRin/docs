@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, extname, resolve } from "node:path";
 import less, { type LessPlugin } from "less";
 import { withBase } from "./paths.ts";
-import type { CompiledStyleAsset } from "./types.ts";
+import type { CompiledStyleAsset } from "../types.ts";
 
 function createNodeResolvePlugin(entryDir: string): LessPlugin {
   const req = createRequire(resolve(entryDir, "package.json"));

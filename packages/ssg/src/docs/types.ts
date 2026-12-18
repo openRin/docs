@@ -48,6 +48,28 @@ export interface DocsLandingShowcase {
   href?: string;
 }
 
+export interface DocsLandingProject {
+  badge?: string;
+  title: string;
+  description: string;
+  href: string;
+  repoUrl?: string;
+  repoLabel?: string;
+}
+
+export interface DocsRepoSourceConfig {
+  /** Slug prefix inside the merged docs tree, e.g. "" for root, "sdk" for sdk/*, "stats" for stats/* */
+  prefix: string;
+  /** GitHub owner/repo, e.g. "openRin/sdk" */
+  repo: string;
+  /** Git branch or ref for "Edit on GitHub" links */
+  branch: string;
+  /** Path to the docs directory inside the repo (e.g. "docs") */
+  docsPath?: string;
+  /** Optional display badge label (defaults to repo) */
+  label?: string;
+}
+
 export interface DocsLandingConfig {
   badge?: string;
   title: string;
@@ -57,9 +79,13 @@ export interface DocsLandingConfig {
   showcase?: DocsLandingShowcase;
   quickStartCommand?: string;
   quickStartLabel?: string;
+  projectsTitle?: string;
+  projects?: DocsLandingProject[];
   featuresTitle?: string;
   features: DocsLandingFeature[];
 }
+
+export type DocsSidebarConfig = DocsSidebarGroup[] | Record<string, DocsSidebarGroup[]>;
 
 export interface DocsLocaleConfig {
   id: string;
@@ -69,7 +95,7 @@ export interface DocsLocaleConfig {
   description?: string;
   outlineTitle?: string;
   nav?: DocsNavItem[];
-  sidebar?: DocsSidebarGroup[];
+  sidebar?: DocsSidebarConfig;
   landing?: DocsLandingConfig;
 }
 
@@ -80,6 +106,7 @@ export interface DocsVersionConfig {
   isLegacy?: boolean;
   legacyNotice?: Record<string, string>;
   landing?: boolean;
+  repoSources?: DocsRepoSourceConfig[];
   locales: DocsLocaleConfig[];
 }
 
@@ -125,6 +152,13 @@ export interface ResolvedSidebarGroup {
   items: ResolvedSidebarItem[];
 }
 
+export interface ResolvedDocSourceRepo {
+  repo: string;
+  label: string;
+  repoUrl: string;
+  editUrl: string;
+}
+
 export interface ResolvedDocPage {
   version: string;
   locale: string;
@@ -134,6 +168,7 @@ export interface ResolvedDocPage {
   doc: MarkdownDocument;
   prev?: ResolvedSidebarItem;
   next?: ResolvedSidebarItem;
+  sourceRepo?: ResolvedDocSourceRepo;
 }
 
 export interface DocsSearchEntry {
@@ -158,6 +193,7 @@ export interface LoadedLocaleBundle {
   homeHref: string;
   pages: ResolvedDocPage[];
   sidebar: ResolvedSidebarGroup[];
+  sidebarSections?: Record<string, ResolvedSidebarGroup[]>;
   searchAssetPath: string;
   searchAssetHref: string;
   searchJson: string;

@@ -1,9 +1,14 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeBase, withBase } from "../paths.ts";
+import { normalizeBase, withBase } from "../core/paths.ts";
 import type { ExtraFile, StaticRoute, StaticSiteConfig } from "../types.ts";
 import { buildDocsClientAsset } from "./client.ts";
-import { loadAllLocaleBundles, resolveLocaleOptions, resolveVersionOptions } from "./discovery.ts";
+import {
+  loadAllLocaleBundles,
+  resolveLocaleOptions,
+  resolveSidebarForSlug,
+  resolveVersionOptions,
+} from "./discovery.ts";
 import type { DocsSiteConfig } from "./types.ts";
 import {
   renderDocRoute,
@@ -17,10 +22,13 @@ export type {
   DocsLandingAction,
   DocsLandingConfig,
   DocsLandingFeature,
+  DocsLandingProject,
   DocsLocaleConfig,
   DocsMermaidConfig,
   DocsNavItem,
+  DocsRepoSourceConfig,
   DocsSearchEntry,
+  DocsSidebarConfig,
   DocsSidebarGroup,
   DocsSidebarItem,
   DocsSiteConfig,
@@ -136,7 +144,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                 githubUrl: config.githubUrl,
                 isZh,
                 page,
-                sidebar: bundle.sidebar,
+                sidebar: resolveSidebarForSlug(bundle, page.slug),
                 outlineTitle,
                 legacyNotice,
                 latestHomeHref: latestSameLocale?.homeHref,
@@ -172,7 +180,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                   githubUrl: config.githubUrl,
                   isZh,
                   page: fallbackPage,
-                  sidebar: bundle.sidebar,
+                  sidebar: resolveSidebarForSlug(bundle, fallbackPage.slug),
                   outlineTitle,
                   legacyNotice,
                   latestHomeHref: latestSameLocale?.homeHref,

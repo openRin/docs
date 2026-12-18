@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { withBase } from "../paths.ts";
+import { withBase } from "../core/paths.ts";
 import type { DocsSearchEntry, ResolvedDocPage } from "./types.ts";
 
 function truncateExcerpt(text: string, maxLen = 180): string {
@@ -32,8 +32,10 @@ export function buildSearchIndex(
     const bodyText = page.doc.compiled.plainText;
     if (!bodyText && page.doc.compiled.toc.length === 0) continue;
 
+    const repoTag = page.sourceRepo?.label;
     entries.push({
       title: page.doc.title,
+      ...(repoTag ? { section: repoTag } : {}),
       url: page.href,
       excerpt: truncateExcerpt(bodyText || page.doc.description),
     });
@@ -42,7 +44,7 @@ export function buildSearchIndex(
       if (heading.depth < 2 || heading.depth > 3) continue;
       entries.push({
         title: page.doc.title,
-        section: heading.text,
+        section: repoTag ? `${repoTag} · ${heading.text}` : heading.text,
         url: `${page.href}#${heading.id}`,
         excerpt: sliceSectionExcerpt(bodyText, heading.text),
       });

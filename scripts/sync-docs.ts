@@ -2,14 +2,35 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-interface VersionEntry {
-  version: string;
-  commit: string;
+export interface RepoSourceEntry {
+  /** GitHub owner/repo, e.g. "openRin/sdk" */
+  repo: string;
+  /** Commit SHA or branch name to fetch from GitHub */
+  ref: string;
+  /** Path to docs directory inside the repo (e.g. "docs") */
   docsPath: string;
-  layout: "locale-bcp47" | "legacy-rspress";
+  /** Target subdir prefix inside each locale dir ("" for root, "sdk", "stats", "ecosystem/plugin-mailbox") */
+  targetPrefix: string;
+  /** Optional local directory name under OPENRIN_LOCAL_REPOS (e.g. "rin", "sdk", "stats") */
+  localDir?: string;
+  /** Optional display label for badges & search */
+  label?: string;
+  /** Branch name for GitHub "Edit this page" links */
+  editBranch?: string;
 }
 
-interface VersionsManifest {
+export interface VersionEntry {
+  version: string;
+  layout: "locale-bcp47" | "legacy-rspress";
+  /** Multi-repo sources for this version */
+  sources?: RepoSourceEntry[];
+  /** Legacy single-repo fields */
+  repo?: string;
+  commit?: string;
+  docsPath?: string;
+}
+
+export interface VersionsManifest {
   repo: string;
   defaultVersion: string;
   versions: VersionEntry[];
@@ -20,15 +41,12 @@ const GENERATED_DIR = join(ROOT, ".generated-docs");
 const TMP_DIR = join(ROOT, ".tmp-sync");
 const PUBLIC_SRC = join(ROOT, "public");
 
-function rewriteRepoRelativeLinks(
-  dir: string,
-  repo: string,
-  commit: string,
-): void {
+function rewriteRepoRelativeLinks(dir: string, repo: string, ref: string): void {
+  if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
-      rewriteRepoRelativeLinks(full, repo, commit);
+      rewriteRepoRelativeLinks(full, repo, ref);
       continue;
     }
     if (!/\.(md|mdx)$/i.test(entry.name)) continue;
@@ -38,13 +56,14 @@ function rewriteRepoRelativeLinks(
       /\]\(((?:\.\.\/)+)([^)#\s]+)(#[^)\s]*)?\)/g,
       (match, dots: string, target: string, hash = "") => {
         const upLevels = dots.split("../").length - 1;
-        // Files under docs/<locale>/ are 2+ levels below repo root; docs/<locale>/guide/ are 3+ levels.
         const isRepoRootLink =
           (upLevels >= 2 &&
-            /^(README|CONTRIBUTING|AGENTS|LICENSE|apps\/|packages\/|scripts\/)/.test(target)) ||
+            /^(README|CONTRIBUTING|AGENTS|LICENSE|packages\/|plugins\/|scripts\/|src\/)/.test(
+              target,
+            )) ||
           upLevels >= 3;
         if (!isRepoRootLink) return match;
-        return `](https://github.com/${repo}/blob/${commit}/${target}${hash})`;
+        return `](https://github.com/${repo}/blob/${ref}/${target}${hash})`;
       },
     );
     if (updated !== raw) {
@@ -67,8 +86,8 @@ function mergeDirNoOverwrite(srcDir: string, destDir: string): void {
   }
 }
 
-async function fetchAndExtractCommit(repo: string, commit: string, destDir: string): Promise<string> {
-  const url = `https://codeload.github.com/${repo}/tar.gz/${commit}`;
+async function fetchAndExtractRef(repo: string, ref: string, destDir: string): Promise<string> {
+  const url = `https://codeload.github.com/${repo}/tar.gz/${ref}`;
   const headers: Record<string, string> = { "User-Agent": "openrin-docs-sync" };
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (token) {
@@ -80,7 +99,8 @@ async function fetchAndExtractCommit(repo: string, commit: string, destDir: stri
     throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
   }
 
-  const tarPath = join(TMP_DIR, `${commit}.tar.gz`);
+  const safeName = `${repo.replace(/[^a-zA-Z0-9_-]/g, "_")}-${ref.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+  const tarPath = join(TMP_DIR, `${safeName}.tar.gz`);
   writeFileSync(tarPath, new Uint8Array(await res.arrayBuffer()));
 
   mkdirSync(destDir, { recursive: true });
@@ -88,15 +108,32 @@ async function fetchAndExtractCommit(repo: string, commit: string, destDir: stri
     encoding: "utf8",
   });
   if (proc.status !== 0) {
-    throw new Error(`tar extract failed for ${commit}: ${proc.stderr}`);
+    throw new Error(`tar extract failed for ${repo}@${ref}: ${proc.stderr}`);
   }
   return destDir;
+}
+
+async function resolveSourceRepoDir(
+  source: RepoSourceEntry,
+  tmpSubdir: string,
+  localReposRoot?: string,
+): Promise<string> {
+  if (localReposRoot && source.localDir) {
+    const candidate = resolve(localReposRoot, source.localDir);
+    if (existsSync(join(candidate, source.docsPath))) {
+      console.log(`  [local] ${source.repo} <- ${candidate}/${source.docsPath}`);
+      return candidate;
+    }
+  }
+  console.log(`  [github] ${source.repo}@${source.ref.slice(0, 12)} (${source.docsPath})`);
+  return fetchAndExtractRef(source.repo, source.ref, join(TMP_DIR, tmpSubdir));
 }
 
 async function main() {
   const manifest = JSON.parse(
     readFileSync(join(ROOT, "versions.json"), "utf8"),
   ) as VersionsManifest;
+  const localReposRoot = process.env.OPENRIN_LOCAL_REPOS?.trim() || undefined;
 
   rmSync(GENERATED_DIR, { recursive: true, force: true });
   rmSync(TMP_DIR, { recursive: true, force: true });
@@ -109,38 +146,56 @@ async function main() {
 
   try {
     for (const item of manifest.versions) {
-      console.log(`Syncing ${item.version} from ${manifest.repo}@${item.commit.slice(0, 8)}...`);
-      const repoDir = await fetchAndExtractCommit(
-        manifest.repo,
-        item.commit,
-        join(TMP_DIR, item.version),
-      );
-      const srcDocsRoot = join(repoDir, item.docsPath);
       const versionOut = join(GENERATED_DIR, item.version);
       mkdirSync(versionOut, { recursive: true });
 
       if (item.layout === "locale-bcp47") {
-        const zhSrc = join(srcDocsRoot, "zh_CN");
-        const enSrc = join(srcDocsRoot, "en_US");
-        const zhDest = join(versionOut, "zh_CN");
-        const enDest = join(versionOut, "en_US");
+        const sources: RepoSourceEntry[] = item.sources ?? [
+          {
+            repo: item.repo ?? manifest.repo,
+            ref: item.commit ?? "main",
+            docsPath: item.docsPath ?? "docs",
+            targetPrefix: "",
+          },
+        ];
 
-        if (!existsSync(zhSrc) || !existsSync(enSrc)) {
-          throw new Error(`Missing zh_CN or en_US in ${item.version} (${srcDocsRoot})`);
+        console.log(`Syncing ${item.version} (${sources.length} repo source(s))...`);
+        const zhRoot = join(versionOut, "zh_CN");
+        const enRoot = join(versionOut, "en_US");
+        mkdirSync(zhRoot, { recursive: true });
+        mkdirSync(enRoot, { recursive: true });
+
+        for (let idx = 0; idx < sources.length; idx++) {
+          const src = sources[idx]!;
+          const repoDir = await resolveSourceRepoDir(src, `${item.version}-${idx}`, localReposRoot);
+          const docsRoot = join(repoDir, src.docsPath);
+          const prefix = src.targetPrefix.replace(/^\/+|\/+$/g, "");
+          const zhSrc = join(docsRoot, "zh_CN");
+          const enSrc = join(docsRoot, "en_US");
+          const zhDest = prefix ? join(zhRoot, prefix) : zhRoot;
+          const enDest = prefix ? join(enRoot, prefix) : enRoot;
+
+          if (!existsSync(zhSrc) || !existsSync(enSrc)) {
+            throw new Error(`Missing zh_CN or en_US in ${src.repo} (${docsRoot})`);
+          }
+
+          mkdirSync(zhDest, { recursive: true });
+          mkdirSync(enDest, { recursive: true });
+          cpSync(zhSrc, zhDest, { recursive: true });
+          cpSync(enSrc, enDest, { recursive: true });
+          rewriteRepoRelativeLinks(zhDest, src.repo, src.editBranch ?? src.ref);
+          rewriteRepoRelativeLinks(enDest, src.repo, src.editBranch ?? src.ref);
+          mergeDirNoOverwrite(join(docsRoot, "public"), join(GENERATED_DIR, "public"));
         }
-
-        cpSync(zhSrc, zhDest, { recursive: true });
-        cpSync(enSrc, enDest, { recursive: true });
-        rewriteRepoRelativeLinks(zhDest, manifest.repo, item.commit);
-        rewriteRepoRelativeLinks(enDest, manifest.repo, item.commit);
       } else {
-        const zhSrc = join(srcDocsRoot, "zh");
-        const enSrc = join(srcDocsRoot, "en");
-        const zhDest = join(versionOut, "zh");
-        const enDest = join(versionOut, "en");
-
-        cpSync(zhSrc, zhDest, { recursive: true });
-        cpSync(enSrc, enDest, { recursive: true });
+        const repo = item.repo ?? manifest.repo;
+        const commit = item.commit ?? "main";
+        const docsPath = item.docsPath ?? "docs/docs";
+        console.log(`Syncing legacy ${item.version} from ${repo}@${commit.slice(0, 8)}...`);
+        const repoDir = await fetchAndExtractRef(repo, commit, join(TMP_DIR, item.version));
+        const srcDocsRoot = join(repoDir, docsPath);
+        cpSync(join(srcDocsRoot, "zh"), join(versionOut, "zh"), { recursive: true });
+        cpSync(join(srcDocsRoot, "en"), join(versionOut, "en"), { recursive: true });
         mergeDirNoOverwrite(join(srcDocsRoot, "public"), join(GENERATED_DIR, "public"));
       }
     }

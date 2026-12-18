@@ -7,6 +7,24 @@
   display: none;
 }
 
+@media (max-width: 1200px) {
+  .rin-search-label,
+  .rin-hide-sm {
+    display: none;
+  }
+
+  .rin-search-trigger {
+    width: 2.25rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .rin-nav-link {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.84rem;
+  }
+}
+
 @media (max-width: 1120px) {
   .rin-docs-main {
     grid-template-columns: minmax(0, 1fr);
@@ -19,7 +37,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .rin-desktop-only,
   .rin-docs-nav-pill,
   .rin-docs-nav-spacer,
@@ -38,7 +56,6 @@
   }
 
   .rin-docs-header-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
     border-radius: 9999px;
     border: 1px solid var(--rin-glass-border);
     background: var(--rin-glass-bg);

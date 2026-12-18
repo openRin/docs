@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { withBase } from "../paths.ts";
+import { withBase } from "../core/paths.ts";
 import { buildMermaidClientSnippet, resolveMermaidClientConfig } from "./client-mermaid.ts";
 import { DOCS_SEARCH_CLIENT_SNIPPET } from "./client-search.ts";
 import type { DocsMermaidConfig } from "./types.ts";

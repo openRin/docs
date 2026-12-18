@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildStaticSite } from "../builder.ts";
+import { buildStaticSite } from "../core/builder.ts";
 import { createDocsSite } from "../docs/index.ts";
 
 const tempDirs: string[] = [];
@@ -214,5 +214,74 @@ describe("createDocsSite + buildStaticSite", () => {
     expect(customJs).toContain("https://example.com/mermaid.mjs");
     expect(customJs).toContain("https://example.com/mermaid.css");
     expect(() => new Function(customJs)).not.toThrow();
+  });
+
+  test("supports section-scoped multi-repo sidebars, repo source edit links, and landing projects", async () => {
+    const root = mkdtempSync(join(tmpdir(), "openrin-ssg-multirepo-"));
+    tempDirs.push(root);
+
+    mkdirSync(join(root, "content/v1/en_US/guide"), { recursive: true });
+    mkdirSync(join(root, "content/v1/en_US/sdk"), { recursive: true });
+    writeFileSync(join(root, "content/v1/en_US/guide/intro.md"), "# Intro\n\nRin blog intro.\n");
+    writeFileSync(join(root, "content/v1/en_US/sdk/overview.md"), "# SDK Overview\n\nCore SDK.\n");
+
+    const outDir = join(root, "dist");
+    await buildStaticSite(
+      createDocsSite({
+        title: "OpenRin",
+        outDir,
+        defaultVersion: "v1",
+        defaultLocale: "en",
+        versions: [
+          {
+            id: "v1",
+            label: "Next",
+            rootDir: join(root, "content/v1"),
+            landing: true,
+            repoSources: [
+              { prefix: "", repo: "openRin/Rin", branch: "next", docsPath: "docs", label: "openRin/Rin" },
+              { prefix: "sdk", repo: "openRin/sdk", branch: "main", docsPath: "docs", label: "openRin/sdk" },
+            ],
+            locales: [
+              {
+                id: "en",
+                label: "English",
+                dir: "en_US",
+                sidebar: {
+                  "": [{ text: "Guide", items: [{ text: "Intro", slug: "guide/intro" }] }],
+                  sdk: [{ text: "SDK", items: [{ text: "SDK Overview", slug: "sdk/overview" }] }],
+                },
+                landing: {
+                  title: "OpenRin",
+                  tagline: "Multi-repo docs",
+                  actions: [],
+                  projectsTitle: "Repos",
+                  projects: [
+                    {
+                      badge: "Core",
+                      title: "@openrin/* SDK",
+                      description: "25 packages",
+                      href: "/sdk/overview",
+                      repoUrl: "https://github.com/openRin/sdk",
+                      repoLabel: "openRin/sdk",
+                    },
+                  ],
+                  features: [],
+                },
+              },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const landingHtml = readFileSync(join(outDir, "index.html"), "utf8");
+    expect(landingHtml).toContain("rin-projects-grid");
+    expect(landingHtml).toContain("@openrin/* SDK");
+
+    const sdkHtml = readFileSync(join(outDir, "sdk/overview/index.html"), "utf8");
+    expect(sdkHtml).toContain("SDK Overview");
+    expect(sdkHtml).toContain("https://github.com/openRin/sdk/blob/main/docs/en_US/overview.md");
+    expect(sdkHtml).not.toContain('href="/guide/intro/"');
   });
 });

@@ -1,7 +1,7 @@
 /** @jsxImportSource @openrin/jsx */
 import { RawHtml } from "@openrin/jsx";
 import { Column, Icon, Row, Text } from "@openrin/ui/ssr";
-import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide";
+import { AlertTriangle, ChevronLeft, ChevronRight, ExternalLink, GitBranch } from "lucide";
 import type { ResolvedDocPage, ResolvedSidebarGroup } from "../types.ts";
 import { Footer } from "./Footer.tsx";
 
@@ -88,6 +88,29 @@ export function DocPage(props: DocPageProps) {
               <article class="rin-prose rin-docs-prose">
                 <RawHtml html={page.doc.compiled.renderedHtml} />
               </article>
+
+              {page.sourceRepo ? (
+                <div class="rin-doc-source-bar">
+                  <a
+                    href={page.sourceRepo.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rin-doc-repo-badge"
+                  >
+                    <Icon icon={GitBranch} size={13} />
+                    <span>{page.sourceRepo.label}</span>
+                  </a>
+                  <a
+                    href={page.sourceRepo.editUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rin-doc-edit-link"
+                  >
+                    <span>{props.isZh ? "在 GitHub 查看或编辑此页" : "Edit this page on GitHub"}</span>
+                    <Icon icon={ExternalLink} size={13} />
+                  </a>
+                </div>
+              ) : null}
             </div>
 
             {page.prev || page.next ? (

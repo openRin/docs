@@ -1,0 +1,121 @@
+.rin-projects-section {
+  padding: 0.25rem 1.25rem 2.25rem;
+
+  @media (min-width: 768px) {
+    padding: 0.5rem 1.5rem 2.75rem;
+  }
+}
+
+.rin-projects-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.rin-projects-heading {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rin-text-muted);
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.rin-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rin-project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.375rem;
+  border-radius: 1rem;
+  border: 1px solid var(--rin-glass-border);
+  background: var(--rin-glass-bg);
+  backdrop-filter: var(--rin-glass-blur);
+  -webkit-backdrop-filter: var(--rin-glass-blur);
+  box-shadow: var(--rin-classic-shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--rin-accent-rgb) / 0.28);
+
+    .rin-project-title,
+    .rin-project-cta {
+      color: var(--rin-accent);
+    }
+  }
+}
+
+.rin-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.rin-project-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rin-accent);
+  background: rgb(var(--rin-accent-rgb) / 0.1);
+}
+
+.rin-project-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--rin-text-muted);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--rin-accent);
+  }
+}
+
+.rin-project-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  text-decoration: none;
+  color: inherit;
+}
+
+.rin-project-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--rin-text);
+  transition: color 0.15s ease;
+}
+
+.rin-project-desc {
+  margin: 0.4rem 0 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--rin-text-muted);
+  flex: 1 1 auto;
+}
+
+.rin-project-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--rin-text);
+  transition: color 0.15s ease;
+}

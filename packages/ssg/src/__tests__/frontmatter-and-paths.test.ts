@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import { parseFrontmatter } from "../frontmatter.ts";
+import { parseFrontmatter } from "../core/frontmatter.ts";
 import {
   normalizeBase,
   rewriteMarkdownLinks,
   routeToHref,
   routeToOutputFile,
   withBase,
-} from "../paths.ts";
+} from "../core/paths.ts";
 
 describe("parseFrontmatter", () => {
   test("parses YAML scalars and arrays at file start", () => {

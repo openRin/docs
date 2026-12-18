@@ -3,7 +3,7 @@ import { createServer, type ServerResponse } from "node:http";
 import { extname, join, resolve } from "node:path";
 import { buildStaticSite } from "./builder.ts";
 import { normalizeBase } from "./paths.ts";
-import type { DevServer, StaticSiteConfig } from "./types.ts";
+import type { DevServer, StaticSiteConfig } from "../types.ts";
 
 const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

@@ -1,7 +1,7 @@
 /** @jsxImportSource @openrin/jsx */
 import { Column, Container, Icon, Row } from "@openrin/ui/ssr";
 import { ArrowRight, Cloud, ExternalLink } from "lucide";
-import { routeToHref, withBase } from "../../paths.ts";
+import { routeToHref, withBase } from "../../core/paths.ts";
 import type { DocsLandingConfig } from "../types.ts";
 import { Footer } from "./Footer.tsx";
 
@@ -150,6 +150,49 @@ export function LandingPage(props: LandingPageProps) {
           ) : (
             showcaseInner
           )}
+        </section>
+      ) : null}
+
+      {landing.projects && landing.projects.length > 0 ? (
+        <section class="rin-projects-section">
+          <div class="rin-projects-wrap">
+            {landing.projectsTitle ? (
+              <h2 class="rin-projects-heading">{landing.projectsTitle}</h2>
+            ) : null}
+            <div class="rin-projects-grid">
+              {landing.projects.map((proj) => {
+                const href = proj.href.startsWith("http")
+                  ? proj.href
+                  : routeToHref(base, proj.href, true);
+                return (
+                  <div class="rin-project-card">
+                    <div class="rin-project-top">
+                      {proj.badge ? <span class="rin-project-badge">{proj.badge}</span> : null}
+                      {proj.repoUrl ? (
+                        <a
+                          href={proj.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="rin-project-repo"
+                        >
+                          <span>{proj.repoLabel ?? "GitHub"}</span>
+                          <Icon icon={ExternalLink} size={12} />
+                        </a>
+                      ) : null}
+                    </div>
+                    <a href={href} class="rin-project-main">
+                      <h3 class="rin-project-title">{proj.title}</h3>
+                      <p class="rin-project-desc">{proj.description}</p>
+                      <span class="rin-project-cta">
+                        <span>{props.isZh ? "阅读文档" : "Read docs"}</span>
+                        <Icon icon={ArrowRight} size={14} />
+                      </span>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </section>
       ) : null}
 

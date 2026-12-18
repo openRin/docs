@@ -4,12 +4,67 @@
   "versions": [
     {
       "version": "v1",
-      "commit": "5559dd8ecdeec01df5917bb10eed48a43ab594d4",
-      "docsPath": "docs",
-      "layout": "locale-bcp47"
+      "layout": "locale-bcp47",
+      "sources": [
+        {
+          "repo": "openRin/Rin",
+          "ref": "next",
+          "editBranch": "next",
+          "docsPath": "docs",
+          "targetPrefix": "",
+          "localDir": "rin",
+          "label": "openRin/Rin"
+        },
+        {
+          "repo": "openRin/sdk",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "sdk",
+          "localDir": "sdk",
+          "label": "openRin/sdk"
+        },
+        {
+          "repo": "openRin/stats",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "stats",
+          "localDir": "stats",
+          "label": "openRin/stats"
+        },
+        {
+          "repo": "openRin/plugin-mailbox",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-mailbox",
+          "localDir": "plugin-mailbox",
+          "label": "openRin/plugin-mailbox"
+        },
+        {
+          "repo": "openRin/plugin-demo-mode",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-demo-mode",
+          "localDir": "plugin-demo-mode",
+          "label": "openRin/plugin-demo-mode"
+        },
+        {
+          "repo": "openRin/theme-shiue",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/theme-shiue",
+          "localDir": "theme-shiue",
+          "label": "openRin/theme-shiue"
+        }
+      ]
     },
     {
       "version": "v0",
+      "repo": "openRin/Rin",
       "commit": "1c4b21626c2214e18b24bb75db285e7baf30c34b",
       "docsPath": "docs/docs",
       "layout": "legacy-rspress"

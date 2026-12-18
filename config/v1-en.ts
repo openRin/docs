@@ -1,0 +1,214 @@
+import type { DocsLocaleConfig } from "@openrin/ssg/docs";
+
+export const v1EnLocale: DocsLocaleConfig = {
+  id: "en",
+  label: "English",
+  dir: "en_US",
+  title: "OpenRin",
+  description:
+    "Unified documentation hub for the OpenRin edge plugin SDK, Rin blogging platform, OpenRin Stats, and ecosystem plugins",
+  outlineTitle: "ON THIS PAGE",
+  nav: [
+    { text: "Rin Blog", link: "/en/guide/quick-start", activeMatch: "/guide/" },
+    { text: "Blog Plugins", link: "/en/catalog", activeMatch: "/catalog" },
+    { text: "SDK & Core", link: "/en/sdk/overview", activeMatch: "/sdk/" },
+    { text: "Stats", link: "/en/stats/overview", activeMatch: "/stats/" },
+    { text: "Ecosystem", link: "/en/ecosystem/plugin-mailbox", activeMatch: "/ecosystem/" },
+    { text: "Plugin Dev", link: "/en/plugins/overview", activeMatch: "/plugins/" },
+  ],
+  sidebar: {
+    "": [
+      {
+        text: "Guide",
+        items: [
+          { text: "Quick Start", slug: "guide/quick-start" },
+          { text: "Deploy Guide", slug: "guide/deploy" },
+          { text: "User Handbook", slug: "guide/user-handbook" },
+          { text: "Best Practices", slug: "guide/best-practices" },
+          { text: "Install & Manage Plugins", slug: "guide/plugins" },
+          { text: "API & MCP", slug: "guide/api-and-mcp" },
+        ],
+      },
+      {
+        text: "Deep Dive",
+        items: [
+          { text: "Core Features", slug: "features" },
+          { text: "Edge Core", slug: "edge-kernel" },
+          { text: "R2 Write-Through Mirror", slug: "r2-mirror" },
+          { text: "Architecture", slug: "architecture" },
+        ],
+      },
+    ],
+    plugins: [
+      {
+        text: "Plugin Development",
+        items: [
+          { text: "Architecture & Manifest", slug: "plugins/overview" },
+          { text: "Theme Development", slug: "plugins/theme-development" },
+          { text: "Feature Modules & Server", slug: "plugins/module-development" },
+          { text: "Admin UI Extensions", slug: "plugins/admin-extensions" },
+          { text: "Plugin Examples", slug: "plugins/examples" },
+          { text: "Best Practices & Pitfalls", slug: "plugins/best-practices" },
+          { text: "Testing & Publishing", slug: "plugins/testing-and-publishing" },
+        ],
+      },
+    ],
+    catalog: [
+      {
+        text: "Overview",
+        items: [{ text: "Blog Plugins & Themes", slug: "catalog" }],
+      },
+      {
+        text: "Content & Interaction",
+        items: [
+          { text: "Entries & Pages", slug: "catalog/entries" },
+          { text: "Media Library", slug: "catalog/media" },
+          { text: "Tags", slug: "catalog/tags" },
+          { text: "Comments", slug: "catalog/comments" },
+          { text: "Full-Text Search", slug: "catalog/search" },
+          { text: "Moments", slug: "catalog/moments" },
+          { text: "Friends", slug: "catalog/friends" },
+        ],
+      },
+      {
+        text: "Analytics, AI & Ops",
+        items: [
+          { text: "Analytics", slug: "catalog/analytics" },
+          { text: "Analytics Insights", slug: "catalog/analytics-insights" },
+          { text: "AI Summary", slug: "catalog/ai-summary" },
+          { text: "Importer & Backup", slug: "catalog/importer" },
+          { text: "R2 Static Mirror", slug: "catalog/r2-mirror" },
+          { text: "D1 Region Migrator", slug: "catalog/db-migrator" },
+        ],
+      },
+      {
+        text: "Built-in Theme",
+        items: [{ text: "Rin Classic Theme", slug: "catalog/theme-classic" }],
+      },
+    ],
+    sdk: [
+      {
+        text: "OpenRin SDK",
+        items: [
+          { text: "SDK & Architecture Overview", slug: "sdk/overview" },
+          { text: "OpenRin CLI Guide", slug: "sdk/cli" },
+          { text: "Platform Core Plugins", slug: "sdk/plugins" },
+        ],
+      },
+      {
+        text: "Platform Core Plugins (9)",
+        items: [
+          { text: "Admin Console", slug: "sdk/plugins/admin-console" },
+          { text: "Auth & Users", slug: "sdk/plugins/auth" },
+          { text: "GitHub OAuth", slug: "sdk/plugins/oauth-github" },
+          { text: "Cloudflare Turnstile", slug: "sdk/plugins/turnstile" },
+          { text: "JSX SSR Renderer", slug: "sdk/plugins/renderer-jsx" },
+          { text: "Themes Manager", slug: "sdk/plugins/themes" },
+          { text: "Notifications", slug: "sdk/plugins/notifications" },
+          { text: "Modules & Deploy", slug: "sdk/plugins/modules" },
+          { text: "MCP Server", slug: "sdk/plugins/mcp" },
+        ],
+      },
+    ],
+    stats: [
+      {
+        text: "OpenRin Stats",
+        items: [
+          { text: "OpenRin Stats Overview", slug: "stats/overview" },
+          { text: "Service Monitors", slug: "stats/monitors" },
+          { text: "Incident Desk", slug: "stats/incidents" },
+          { text: "Status Page & Badges", slug: "stats/status-page" },
+          { text: "Status Theme", slug: "stats/theme-status" },
+        ],
+      },
+    ],
+    ecosystem: [
+      {
+        text: "Official Standalone Plugins & Themes",
+        items: [
+          { text: "Mailbox Plugin", slug: "ecosystem/plugin-mailbox" },
+          { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
+          { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
+        ],
+      },
+    ],
+  },
+  landing: {
+    badge: "OpenRin Multi-Repo Documentation Hub",
+    title: "OpenRin",
+    tagline:
+      "Modular edge-first ecosystem on Cloudflare Workers & D1: core SDK, Rin blog, OpenRin Stats, and official plugins.",
+    actions: [
+      { text: "Explore SDK", link: "/en/sdk/overview", variant: "secondary" },
+      { text: "Live Demo", link: "https://demo.openrin.org/en/", variant: "secondary" },
+    ],
+    deployCard: {
+      label: "Deploy Rin",
+      href: "/en/guide/deploy",
+      buttonText: "Deploy to Cloudflare",
+    },
+    projectsTitle: "OpenRin Ecosystem Repositories",
+    projects: [
+      {
+        badge: "Blog App · 13 Plugins",
+        title: "Rin Blog",
+        description:
+          "Edge-first open-source blogging platform with posts, media, comments, FTS5 search, analytics, AI summaries, and R2 static mirror.",
+        href: "/en/guide/quick-start",
+        repoUrl: "https://github.com/openRin/Rin",
+        repoLabel: "openRin/Rin",
+      },
+      {
+        badge: "Core SDK · 25 Packages",
+        title: "@openrin/* SDK",
+        description:
+          "Domain-agnostic plugin kernel, declarative resources, CLI toolchain, and 9 platform core plugins with zero apps/ boilerplate.",
+        href: "/en/sdk/overview",
+        repoUrl: "https://github.com/openRin/sdk",
+        repoLabel: "openRin/sdk",
+      },
+      {
+        badge: "Monitoring · 4 Plugins",
+        title: "OpenRin Stats",
+        description:
+          "Edge uptime probes, email/webhook incident desk, and public status pages with crisp SVG badges built on the exact same SDK.",
+        href: "/en/stats/overview",
+        repoUrl: "https://github.com/openRin/stats",
+        repoLabel: "openRin/stats",
+      },
+      {
+        badge: "Official Extensions",
+        title: "Ecosystem Plugins & Themes",
+        description:
+          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, and Shiue masonry theme — installable directly from Admin.",
+        href: "/en/ecosystem/plugin-mailbox",
+        repoUrl: "https://github.com/openRin",
+        repoLabel: "github.com/openRin",
+      },
+    ],
+    showcase: {
+      iframeUrl: "https://demo.openrin.org/en/",
+      alt: "Rin Live Demo (demo.openrin.org)",
+      caption: "demo.openrin.org",
+      href: "https://demo.openrin.org/en/",
+    },
+    features: [
+      {
+        title: "Zero-Server Edge Stack",
+        description: "Runs on Cloudflare Workers + D1 + Queue free tier with zero external servers.",
+      },
+      {
+        title: "Domain-Agnostic SDK",
+        description: "25 cleanly layered @openrin/* packages powering blogs, status pages, and custom apps.",
+      },
+      {
+        title: "Rich Plugin Ecosystem",
+        description: "9 platform plugins, 13 blog plugins, 4 monitoring plugins, and standalone official repos.",
+      },
+      {
+        title: "Unified Search & Source Links",
+        description: "Search across every OpenRin repo from one bar, with direct GitHub edit links on every page.",
+      },
+    ],
+  },
+};

@@ -1,7 +1,7 @@
-export { buildStaticSite, defineStaticSite } from "./builder.ts";
-export { type LoadMarkdownOptions, loadMarkdownDirectory } from "./content.ts";
-export { devStaticSite, previewStaticSite } from "./dev-server.ts";
-export { type ParsedFrontmatter, parseFrontmatter } from "./frontmatter.ts";
+export { buildStaticSite, defineStaticSite } from "./core/builder.ts";
+export { type LoadMarkdownOptions, loadMarkdownDirectory } from "./core/content.ts";
+export { devStaticSite, previewStaticSite } from "./core/dev-server.ts";
+export { type ParsedFrontmatter, parseFrontmatter } from "./core/frontmatter.ts";
 export {
   normalizeBase,
   normalizeRoutePath,
@@ -9,8 +9,8 @@ export {
   routeToHref,
   routeToOutputFile,
   withBase,
-} from "./paths.ts";
-export { compileLessFiles } from "./styles.ts";
+} from "./core/paths.ts";
+export { compileLessFiles } from "./core/styles.ts";
 export type {
   BuildReport,
   CompiledStyleAsset,

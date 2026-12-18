@@ -5,7 +5,7 @@ import { renderMarkdownBrowser } from "@openrin/markdown/browser";
 import { renderMarkdownEdgeFallback } from "@openrin/markdown/edge";
 import { parseFrontmatter } from "./frontmatter.ts";
 import { normalizeRoutePath, rewriteMarkdownLinks } from "./paths.ts";
-import type { MarkdownDocument } from "./types.ts";
+import type { MarkdownDocument } from "../types.ts";
 
 export interface LoadMarkdownOptions {
   routePrefix?: string;
