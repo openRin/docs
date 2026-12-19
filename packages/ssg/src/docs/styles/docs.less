@@ -186,6 +186,7 @@ html[data-color-mode="dark"] .rin-docs-glow {
 
   details {
     margin: 1rem 0;
+    padding: 0 1rem;
     border: 1px solid rgb(var(--rin-border-rgb) / 0.12);
     border-radius: 0.75rem;
     background-color: var(--rin-surface, #ffffff);
@@ -196,6 +197,7 @@ html[data-color-mode="dark"] .rin-docs-glow {
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      margin: 0 -1rem;
       padding: 0.7rem 1rem;
       cursor: pointer;
       font-weight: 550;
@@ -228,27 +230,26 @@ html[data-color-mode="dark"] .rin-docs-glow {
       }
     }
 
-    &[open] > summary {
-      border-bottom: 1px solid rgb(var(--rin-border-rgb) / 0.08);
-      background-color: rgb(var(--rin-border-rgb) / 0.025);
+    &[open] {
+      padding-bottom: 0.875rem;
 
-      &::before {
-        transform: rotate(45deg);
-        opacity: 0.9;
+      > summary {
+        border-bottom: 1px solid rgb(var(--rin-border-rgb) / 0.08);
+        background-color: rgb(var(--rin-border-rgb) / 0.025);
+
+        &::before {
+          transform: rotate(45deg);
+          opacity: 0.9;
+        }
       }
-    }
-
-    > :not(summary) {
-      margin-left: 1rem;
-      margin-right: 1rem;
     }
 
     > :nth-child(2) {
       margin-top: 0.875rem;
     }
 
-    > :last-child {
-      margin-bottom: 0.875rem;
+    > :last-child:not(summary) {
+      margin-bottom: 0;
     }
   }
 

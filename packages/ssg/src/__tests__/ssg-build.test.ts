@@ -117,6 +117,8 @@ describe("createDocsSite + buildStaticSite", () => {
       /\.rin-docs-toc\{[^}]*position:\s*sticky;[^}]*top:\s*var\(--rin-header-height\)/,
     );
     expect(cssFile.css).toContain(".rin-code-block");
+    expect(cssFile.css).toMatch(/\.rin-docs-prose details\{[^}]*padding:\s*0 1rem/);
+    expect(cssFile.css).toMatch(/\.rin-docs-prose details>summary\{[^}]*margin:\s*0 -1rem/);
     expect(cssFile.css).toContain(".rin-mermaid");
     expect(cssFile.css).toMatch(/filter:\s*none\s*!important/);
     expect(cssFile.css).toMatch(/box-shadow:\s*none\s*!important/);
