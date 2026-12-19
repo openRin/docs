@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { withBase } from "../core/paths.ts";
+import { buildLightboxClientSnippet } from "./client-lightbox.ts";
 import { buildMermaidClientSnippet, resolveMermaidClientConfig } from "./client-mermaid.ts";
 import { DOCS_SEARCH_CLIENT_SNIPPET } from "./client-search.ts";
 import { DOCS_VARS_CLIENT_SNIPPET } from "./client-vars.ts";
@@ -8,7 +9,7 @@ import type { DocsMermaidConfig } from "./types.ts";
 
 export const THEME_INIT_SCRIPT = `(function(){try{var m=localStorage.getItem("rin-docs-theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia("(prefers-color-scheme:dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.dataset.colorMode=d?"dark":"light";r.dataset.themeMode=m}catch(e){}})();`;
 
-function buildClientScriptBody(mermaidSnippet: string): string {
+function buildClientScriptBody(mermaidSnippet: string, lightboxSnippet: string): string {
   return `(function(){
 var root=document.documentElement;
 var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
@@ -193,19 +194,23 @@ ${DOCS_SEARCH_CLIENT_SNIPPET}
 ${DOCS_VARS_CLIENT_SNIPPET}
 
 ${DOCS_WIZARD_CLIENT_SNIPPET}
+
+${lightboxSnippet}
 })();`;
 }
 
 export function buildDocsClientAsset(
   base: string,
   mermaid?: boolean | DocsMermaidConfig,
+  lightboxHref?: string,
 ): {
   path: string;
   href: string;
   content: string;
 } {
   const snippet = buildMermaidClientSnippet(resolveMermaidClientConfig(mermaid));
-  const body = buildClientScriptBody(snippet);
+  const lightboxSnippet = buildLightboxClientSnippet(lightboxHref);
+  const body = buildClientScriptBody(snippet, lightboxSnippet);
   const hash = createHash("sha256").update(body).digest("hex").slice(0, 8);
   const relPath = `assets/docs.${hash}.js`;
   return {
