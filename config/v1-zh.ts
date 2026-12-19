@@ -10,10 +10,10 @@ export const v1ZhLocale: DocsLocaleConfig = {
   nav: [
     {
       text: "Rin 博客",
-      link: "/guide/quick-start",
+      link: "/features",
       activeMatch: ["guide", "features", "edge-kernel", "r2-mirror", "architecture"],
       icon: "book",
-      description: "部署、使用手册与边缘架构",
+      description: "产品特性、快速部署、使用手册与边缘架构",
       badge: "openRin/Rin",
     },
     {
@@ -21,7 +21,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/catalog",
       activeMatch: "catalog",
       icon: "blocks",
-      description: "13 个内置博客插件与经典主题",
+      description: "14 个内置博客插件与经典主题",
       badge: "openRin/Rin",
     },
     {
@@ -60,24 +60,29 @@ export const v1ZhLocale: DocsLocaleConfig = {
   sidebar: {
     "": [
       {
-        text: "使用指南",
+        text: "开始使用",
         items: [
+          { text: "核心特性", slug: "features" },
           { text: "快速开始", slug: "guide/quick-start" },
           { text: "部署指南", slug: "guide/deploy" },
-          { text: "从 Rin v0.3.x 迁移", slug: "guide/migration-v0" },
+        ],
+      },
+      {
+        text: "日常与运维",
+        items: [
           { text: "用户手册", slug: "guide/user-handbook" },
-          { text: "运维最佳实践", slug: "guide/best-practices" },
           { text: "安装与管理插件", slug: "guide/plugins" },
+          { text: "运维最佳实践", slug: "guide/best-practices" },
           { text: "API 与 MCP", slug: "guide/api-and-mcp" },
+          { text: "从 Rin v0.3.x 迁移", slug: "guide/migration-v0" },
         ],
       },
       {
         text: "深入理解",
         items: [
-          { text: "核心特性", slug: "features" },
-          { text: "边缘内核", slug: "edge-kernel" },
           { text: "静态页面加速", slug: "r2-mirror" },
           { text: "架构说明", slug: "architecture" },
+          { text: "边缘内核", slug: "edge-kernel" },
         ],
       },
     ],
@@ -104,6 +109,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
         text: "内容与交互",
         items: [
           { text: "文章与页面", slug: "catalog/entries" },
+          { text: "历史版本", slug: "catalog/revisions" },
           { text: "媒体库与对象存储", slug: "catalog/media" },
           { text: "标签系统", slug: "catalog/tags" },
           { text: "文章分类", slug: "catalog/categories" },
@@ -191,7 +197,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
     ],
     deployCard: {
       label: "快速部署 Rin",
-      href: "/guide/deploy",
+      href: "/guide/quick-start",
       buttonText: "部署到 Cloudflare",
     },
     projectsTitle: "OpenRin 生态仓库",
@@ -199,7 +205,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       {
         title: "Rin 边缘博客",
         description: "零服务器、模块化开源博客系统，内置文章、媒体、评论、搜索、统计、AI 摘要与静态页面加速。",
-        href: "/guide/quick-start",
+        href: "/features",
         repoUrl: "https://github.com/openRin/Rin",
         repoLabel: "openRin/Rin",
       },
@@ -242,7 +248,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "完整插件生态",
-        description: "9 个平台插件 + 13 个博客插件 + 4 个监控插件 + 官方独立仓库扩展。",
+        description: "9 个平台插件 + 14 个博客插件 + 3 个监控插件 + 官方主题与独立扩展。",
       },
       {
         title: "统一搜索与源码直达",

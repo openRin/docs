@@ -11,10 +11,10 @@ export const v1EnLocale: DocsLocaleConfig = {
   nav: [
     {
       text: "Rin Blog",
-      link: "/en/guide/quick-start",
+      link: "/en/features",
       activeMatch: ["guide", "features", "edge-kernel", "r2-mirror", "architecture"],
       icon: "book",
-      description: "Deploy, handbook & edge architecture",
+      description: "Features, quick deploy, handbook & architecture",
       badge: "openRin/Rin",
     },
     {
@@ -22,7 +22,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/catalog",
       activeMatch: "catalog",
       icon: "blocks",
-      description: "13 built-in blog plugins & classic theme",
+      description: "14 built-in blog plugins & classic theme",
       badge: "openRin/Rin",
     },
     {
@@ -61,24 +61,29 @@ export const v1EnLocale: DocsLocaleConfig = {
   sidebar: {
     "": [
       {
-        text: "Guide",
+        text: "Getting Started",
         items: [
+          { text: "Core Features", slug: "features" },
           { text: "Quick Start", slug: "guide/quick-start" },
           { text: "Deploy Guide", slug: "guide/deploy" },
-          { text: "Migrating from Rin v0.3.x", slug: "guide/migration-v0" },
+        ],
+      },
+      {
+        text: "Daily Use & Ops",
+        items: [
           { text: "User Handbook", slug: "guide/user-handbook" },
-          { text: "Best Practices", slug: "guide/best-practices" },
           { text: "Install & Manage Plugins", slug: "guide/plugins" },
+          { text: "Best Practices", slug: "guide/best-practices" },
           { text: "API & MCP", slug: "guide/api-and-mcp" },
+          { text: "Migrating from Rin v0.3.x", slug: "guide/migration-v0" },
         ],
       },
       {
         text: "Deep Dive",
         items: [
-          { text: "Core Features", slug: "features" },
-          { text: "Edge Core", slug: "edge-kernel" },
           { text: "Static Page Cache", slug: "r2-mirror" },
           { text: "Architecture", slug: "architecture" },
+          { text: "Edge Core", slug: "edge-kernel" },
         ],
       },
     ],
@@ -105,6 +110,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         text: "Content & Interaction",
         items: [
           { text: "Entries & Pages", slug: "catalog/entries" },
+          { text: "Post Revisions", slug: "catalog/revisions" },
           { text: "Media Library", slug: "catalog/media" },
           { text: "Tags", slug: "catalog/tags" },
           { text: "Categories", slug: "catalog/categories" },
@@ -193,7 +199,7 @@ export const v1EnLocale: DocsLocaleConfig = {
     ],
     deployCard: {
       label: "Deploy Rin",
-      href: "/en/guide/deploy",
+      href: "/en/guide/quick-start",
       buttonText: "Deploy to Cloudflare",
     },
     projectsTitle: "OpenRin Ecosystem Repositories",
@@ -202,7 +208,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         title: "Rin Blog",
         description:
           "Edge-first open-source blogging platform with posts, media, comments, FTS5 search, analytics, AI summaries, and Static Page Cache.",
-        href: "/en/guide/quick-start",
+        href: "/en/features",
         repoUrl: "https://github.com/openRin/Rin",
         repoLabel: "openRin/Rin",
       },
@@ -248,7 +254,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       },
       {
         title: "Rich Plugin Ecosystem",
-        description: "9 platform plugins, 13 blog plugins, 4 monitoring plugins, and standalone official repos.",
+        description: "9 platform plugins, 14 blog plugins, 3 monitoring plugins, official themes & standalone repos.",
       },
       {
         title: "Unified Search & Source Links",

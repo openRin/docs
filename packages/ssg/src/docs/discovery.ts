@@ -69,7 +69,11 @@ export async function loadAllLocaleBundles(
       });
 
       const homeRoute = normalizeRoutePath(routePrefix);
-      const search = buildSearchIndex(pages, version.id, locale.id, base);
+      const searchPages =
+        version.landing && locale.landing
+          ? pages.filter((page) => page.routePath !== homeRoute)
+          : pages;
+      const search = buildSearchIndex(searchPages, version.id, locale.id, base);
 
       bundles.push({
         version,
