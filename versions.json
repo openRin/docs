@@ -106,6 +106,42 @@
           "label": "openRin/plugin-media-shelf"
         },
         {
+          "repo": "openRin/plugin-guestbook",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-guestbook",
+          "localDir": "plugin-guestbook",
+          "label": "openRin/plugin-guestbook"
+        },
+        {
+          "repo": "openRin/plugin-now",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-now",
+          "localDir": "plugin-now",
+          "label": "openRin/plugin-now"
+        },
+        {
+          "repo": "openRin/plugin-blog-cards",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-blog-cards",
+          "localDir": "plugin-blog-cards",
+          "label": "openRin/plugin-blog-cards"
+        },
+        {
+          "repo": "openRin/plugin-polls",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-polls",
+          "localDir": "plugin-polls",
+          "label": "openRin/plugin-polls"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",
