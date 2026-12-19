@@ -70,6 +70,42 @@
           "label": "openRin/plugin-entry-notice"
         },
         {
+          "repo": "openRin/plugin-shortlinks",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-shortlinks",
+          "localDir": "plugin-shortlinks",
+          "label": "openRin/plugin-shortlinks"
+        },
+        {
+          "repo": "openRin/plugin-reactions",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-reactions",
+          "localDir": "plugin-reactions",
+          "label": "openRin/plugin-reactions"
+        },
+        {
+          "repo": "openRin/plugin-friend-circle",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-friend-circle",
+          "localDir": "plugin-friend-circle",
+          "label": "openRin/plugin-friend-circle"
+        },
+        {
+          "repo": "openRin/plugin-media-shelf",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-media-shelf",
+          "localDir": "plugin-media-shelf",
+          "label": "openRin/plugin-media-shelf"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",

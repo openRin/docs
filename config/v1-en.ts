@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Demo Mode, DB Migrator, Entry Notice, OAuth2/OIDC & Shiue",
+      description: "Mailbox, Short Links, Reactions, Friend Circle, Media Shelf, Demo Mode, DB Migrator, Entry Notice & Shiue",
       badge: "openRin/*",
     },
     {
@@ -173,6 +173,10 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 Region Migrator", slug: "ecosystem/plugin-db-migrator" },
           { text: "Entry Notice", slug: "ecosystem/plugin-entry-notice" },
+          { text: "Edge Short Links", slug: "ecosystem/plugin-shortlinks" },
+          { text: "Post Reactions", slug: "ecosystem/plugin-reactions" },
+          { text: "Friend Circle", slug: "ecosystem/plugin-friend-circle" },
+          { text: "Media Shelf", slug: "ecosystem/plugin-media-shelf" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -221,7 +225,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, Entry Notice, Generic OAuth2 / OIDC Login, and Shiue masonry theme — installable directly from Admin.",
+          "Standalone Mailbox inbox, Edge Short Links, Post Reactions, Friend Circle RSS aggregator, Media Shelf, Demo Mode sandbox, DB Migrator, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
