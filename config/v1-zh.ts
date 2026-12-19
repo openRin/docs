@@ -142,7 +142,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
         items: [
           { text: "Admin Console", slug: "sdk/plugins/admin-console" },
           { text: "认证与用户权限", slug: "sdk/plugins/auth" },
-          { text: "GitHub OAuth", slug: "sdk/plugins/oauth-github" },
+          { text: "通用 OAuth2 / OIDC 登录", slug: "sdk/plugins/oauth-oidc" },
           { text: "Turnstile 人机验证", slug: "sdk/plugins/turnstile" },
           { text: "JSX 服务端渲染", slug: "sdk/plugins/renderer-jsx" },
           { text: "主题管理", slug: "sdk/plugins/themes" },
@@ -172,7 +172,6 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "Demo Mode 演示沙箱", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 跨区域迁移", slug: "ecosystem/plugin-db-migrator" },
           { text: "文章内容声明", slug: "ecosystem/plugin-entry-notice" },
-          { text: "通用 OAuth2 / OIDC 登录", slug: "ecosystem/plugin-oauth-oidc" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },

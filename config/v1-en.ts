@@ -143,7 +143,7 @@ export const v1EnLocale: DocsLocaleConfig = {
         items: [
           { text: "Admin Console", slug: "sdk/plugins/admin-console" },
           { text: "Auth & Users", slug: "sdk/plugins/auth" },
-          { text: "GitHub OAuth", slug: "sdk/plugins/oauth-github" },
+          { text: "Generic OAuth2 / OIDC Login", slug: "sdk/plugins/oauth-oidc" },
           { text: "Cloudflare Turnstile", slug: "sdk/plugins/turnstile" },
           { text: "JSX SSR Renderer", slug: "sdk/plugins/renderer-jsx" },
           { text: "Themes Manager", slug: "sdk/plugins/themes" },
@@ -173,7 +173,6 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 Region Migrator", slug: "ecosystem/plugin-db-migrator" },
           { text: "Entry Notice", slug: "ecosystem/plugin-entry-notice" },
-          { text: "Generic OAuth2 / OIDC Login", slug: "ecosystem/plugin-oauth-oidc" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },
