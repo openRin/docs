@@ -45,7 +45,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox、Demo Mode、DB Migrator、文章内容声明、OAuth2 / OIDC 与 Shiue 官方扩展",
+      description: "Mailbox、边缘短链、表情互动、友链朋友圈、书影音墙、Demo Mode、DB Migrator、文章内容声明与 Shiue 扩展",
       badge: "openRin/*",
     },
     {
@@ -172,6 +172,10 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "Demo Mode 演示沙箱", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 跨区域迁移", slug: "ecosystem/plugin-db-migrator" },
           { text: "文章内容声明", slug: "ecosystem/plugin-entry-notice" },
+          { text: "边缘短链", slug: "ecosystem/plugin-shortlinks" },
+          { text: "文章表情互动", slug: "ecosystem/plugin-reactions" },
+          { text: "友链朋友圈", slug: "ecosystem/plugin-friend-circle" },
+          { text: "书影音与追番墙", slug: "ecosystem/plugin-media-shelf" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -215,7 +219,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "官方插件与主题生态",
-        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移、文章内容声明、通用 OAuth2 / OIDC 登录与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "独立维护的 Mailbox 边缘收件箱、边缘短链、文章表情互动、友链朋友圈、书影音与追番墙、Demo Mode 沙箱、DB Migrator、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
