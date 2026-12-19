@@ -1,6 +1,7 @@
 /** @jsxImportSource @openrin/jsx */
 import { renderHtmlDocument } from "@openrin/jsx";
 import type { RenderContext } from "../../types.ts";
+import type { DocsImageManifest } from "../media-transform.ts";
 import { resolveActiveNavIndex } from "../nav.ts";
 import type {
   DocsLandingConfig,
@@ -90,6 +91,7 @@ export function renderDocRoute(
     versionLabel?: string;
     legacyNotice?: string;
     latestHomeHref?: string;
+    imageManifest?: DocsImageManifest;
     showDeployWizard?: boolean;
     footerText?: string;
   },
@@ -136,6 +138,7 @@ export function renderDocRoute(
         legacyNotice={input.legacyNotice}
         latestHomeHref={input.latestHomeHref}
         variables={input.variables}
+        imageManifest={input.imageManifest}
         showDeployWizard={input.showDeployWizard}
         isZh={input.isZh}
         footerText={input.footerText}

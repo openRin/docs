@@ -9,6 +9,8 @@ import {
   resolveSidebarForSlug,
   resolveVersionOptions,
 } from "./discovery.ts";
+import { buildDocsLightboxAsset } from "./lightbox-asset.ts";
+import { loadDocsImageManifest } from "./media-transform.ts";
 import type { DocsSiteConfig } from "./types.ts";
 import { resolveDocsVariablesConfig } from "./vars-transform.ts";
 import {
@@ -39,6 +41,13 @@ export {
   WIZARD_STORAGE_KEY,
 } from "./deploy-wizard.ts";
 export { resolveActiveNavIndex } from "./nav.ts";
+export {
+  type DocsImageManifest,
+  type DocsImageManifestEntry,
+  type DocsImageVariant,
+  loadDocsImageManifest,
+  transformDocsImagesHtml,
+} from "./media-transform.ts";
 export { resolveDocsVariablesConfig, transformDocsVariablesHtml } from "./vars-transform.ts";
 export type {
   DocsLandingAction,
@@ -64,7 +73,19 @@ export type {
 
 export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
   const base = normalizeBase(config.base);
-  const clientAsset = buildDocsClientAsset(base, config.mermaid);
+  let assetsPromise: Promise<{
+    clientAsset: { path: string; href: string; content: string };
+    lightboxAsset: { path: string; href: string; content: string };
+  }> | null = null;
+  const getAssets = () => {
+    if (!assetsPromise) {
+      assetsPromise = buildDocsLightboxAsset(base).then((lightboxAsset) => ({
+        lightboxAsset,
+        clientAsset: buildDocsClientAsset(base, config.mermaid, lightboxAsset.href),
+      }));
+    }
+    return assetsPromise;
+  };
 
   const getBundles = () => loadAllLocaleBundles(config, base);
 
@@ -80,14 +101,19 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
     markdown: config.markdown,
     cleanUrls: true,
     extraFiles: async (): Promise<ExtraFile[]> => {
-      const bundles = await getBundles();
+      const [{ clientAsset, lightboxAsset }, bundles] = await Promise.all([
+        getAssets(),
+        getBundles(),
+      ]);
       return [
         { path: clientAsset.path, content: clientAsset.content },
+        { path: lightboxAsset.path, content: lightboxAsset.content },
         ...bundles.map((b) => ({ path: b.searchAssetPath, content: b.searchJson })),
       ];
     },
     routes: async (): Promise<StaticRoute[]> => {
-      const bundles = await getBundles();
+      const [{ clientAsset }, bundles] = await Promise.all([getAssets(), getBundles()]);
+      const imageManifest = loadDocsImageManifest(config.publicDir);
       const routes: StaticRoute[] = [];
       const defaultBundle =
         bundles.find(
@@ -184,6 +210,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                 versionLabel: bundle.version.label,
                 legacyNotice,
                 latestHomeHref: latestSameLocale?.homeHref,
+                imageManifest,
                 showDeployWizard,
                 footerText,
               }),
@@ -224,6 +251,7 @@ export function createDocsSite(config: DocsSiteConfig): StaticSiteConfig {
                   versionLabel: bundle.version.label,
                   legacyNotice,
                   latestHomeHref: latestSameLocale?.homeHref,
+                  imageManifest,
                   footerText,
                 }),
             });

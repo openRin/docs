@@ -17,6 +17,7 @@ import type {
   ResolvedSidebarGroup,
 } from "../types.ts";
 import { splitArticleIntro } from "../deploy-wizard.ts";
+import { type DocsImageManifest, transformDocsImagesHtml } from "../media-transform.ts";
 import { transformDocsVariablesHtml } from "../vars-transform.ts";
 import { DeployWizard } from "./DeployWizard.tsx";
 import { Footer } from "./Footer.tsx";
@@ -34,6 +35,7 @@ export interface DocPageProps {
   legacyNotice?: string;
   latestHomeHref?: string;
   variables?: DocsVariablesConfig;
+  imageManifest?: DocsImageManifest;
   showDeployWizard?: boolean;
   isZh: boolean;
   footerText?: string;
@@ -44,9 +46,10 @@ export function DocPage(props: DocPageProps) {
   const toc = page.doc.compiled.toc.filter((h) => h.depth >= 2 && h.depth <= 3);
   const activeSpace = props.activeNavIndex >= 0 ? props.nav[props.activeNavIndex] : props.nav[0];
   const showRootToggle = props.nav.length > 1 && Boolean(activeSpace);
-  const articleHtml = props.variables
+  const rawArticleHtml = props.variables
     ? transformDocsVariablesHtml(page.doc.compiled.renderedHtml, props.variables)
     : page.doc.compiled.renderedHtml;
+  const articleHtml = transformDocsImagesHtml(rawArticleHtml, props.imageManifest, props.base);
   const splitIntro = props.showDeployWizard ? splitArticleIntro(articleHtml) : null;
 
   return (
