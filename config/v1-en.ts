@@ -22,7 +22,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/catalog",
       activeMatch: "catalog",
       icon: "blocks",
-      description: "12 built-in blog plugins & classic theme",
+      description: "13 built-in blog plugins & classic theme",
       badge: "openRin/Rin",
     },
     {
@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Demo Mode, DB Migrator, Entry Notice & Shiue",
+      description: "Mailbox, Demo Mode, DB Migrator, Entry Notice, OAuth2/OIDC & Shiue",
       badge: "openRin/*",
     },
     {
@@ -107,6 +107,7 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Entries & Pages", slug: "catalog/entries" },
           { text: "Media Library", slug: "catalog/media" },
           { text: "Tags", slug: "catalog/tags" },
+          { text: "Categories", slug: "catalog/categories" },
           { text: "Comments", slug: "catalog/comments" },
           { text: "Full-Text Search", slug: "catalog/search" },
           { text: "Moments", slug: "catalog/moments" },
@@ -172,6 +173,7 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 Region Migrator", slug: "ecosystem/plugin-db-migrator" },
           { text: "Entry Notice", slug: "ecosystem/plugin-entry-notice" },
+          { text: "Generic OAuth2 / OIDC Login", slug: "ecosystem/plugin-oauth-oidc" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -220,7 +222,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
+          "Standalone Mailbox inbox, Demo Mode auto-reset sandbox, DB Migrator for cross-region D1 migration, Entry Notice, Generic OAuth2 / OIDC Login, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
@@ -243,7 +245,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       },
       {
         title: "Rich Plugin Ecosystem",
-        description: "9 platform plugins, 12 blog plugins, 4 monitoring plugins, and standalone official repos.",
+        description: "9 platform plugins, 13 blog plugins, 4 monitoring plugins, and standalone official repos.",
       },
       {
         title: "Unified Search & Source Links",

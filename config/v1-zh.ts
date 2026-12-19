@@ -21,7 +21,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/catalog",
       activeMatch: "catalog",
       icon: "blocks",
-      description: "12 个内置博客插件与经典主题",
+      description: "13 个内置博客插件与经典主题",
       badge: "openRin/Rin",
     },
     {
@@ -45,7 +45,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox、Demo Mode、DB Migrator、文章内容声明与 Shiue 官方扩展",
+      description: "Mailbox、Demo Mode、DB Migrator、文章内容声明、OAuth2 / OIDC 与 Shiue 官方扩展",
       badge: "openRin/*",
     },
     {
@@ -106,6 +106,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "文章与页面", slug: "catalog/entries" },
           { text: "媒体库与对象存储", slug: "catalog/media" },
           { text: "标签系统", slug: "catalog/tags" },
+          { text: "文章分类", slug: "catalog/categories" },
           { text: "评论系统", slug: "catalog/comments" },
           { text: "全文搜索", slug: "catalog/search" },
           { text: "随笔动态", slug: "catalog/moments" },
@@ -171,6 +172,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "Demo Mode 演示沙箱", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 跨区域迁移", slug: "ecosystem/plugin-db-migrator" },
           { text: "文章内容声明", slug: "ecosystem/plugin-entry-notice" },
+          { text: "通用 OAuth2 / OIDC 登录", slug: "ecosystem/plugin-oauth-oidc" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -214,7 +216,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "官方插件与主题生态",
-        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "独立维护的 Mailbox 边缘收件箱、Demo Mode 自动重置沙箱、DB Migrator D1 跨区迁移、文章内容声明、通用 OAuth2 / OIDC 登录与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
@@ -237,7 +239,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "完整插件生态",
-        description: "9 个平台插件 + 12 个博客插件 + 4 个监控插件 + 官方独立仓库扩展。",
+        description: "9 个平台插件 + 13 个博客插件 + 4 个监控插件 + 官方独立仓库扩展。",
       },
       {
         title: "统一搜索与源码直达",

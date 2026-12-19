@@ -70,6 +70,15 @@
           "label": "openRin/plugin-entry-notice"
         },
         {
+          "repo": "openRin/plugin-oauth-oidc",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-oauth-oidc",
+          "localDir": "plugin-oauth-oidc",
+          "label": "openRin/plugin-oauth-oidc"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",
