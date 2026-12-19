@@ -222,6 +222,7 @@ describe("createDocsSite + buildStaticSite", () => {
 
     mkdirSync(join(root, "content/v1/en_US/guide"), { recursive: true });
     mkdirSync(join(root, "content/v1/en_US/sdk"), { recursive: true });
+    writeFileSync(join(root, "content/v1/en_US/index.md"), "# Landing Hidden Index\n\n## Hidden TOC\n\nShould not appear in search.\n");
     writeFileSync(join(root, "content/v1/en_US/guide/intro.md"), "# Intro\n\nRin blog intro.\n");
     writeFileSync(join(root, "content/v1/en_US/sdk/overview.md"), "# SDK Overview\n\nCore SDK.\n");
 
@@ -292,5 +293,13 @@ describe("createDocsSite + buildStaticSite", () => {
     expect(sdkHtml).toContain("SDK Overview");
     expect(sdkHtml).toContain("https://github.com/openRin/sdk/blob/main/docs/en_US/overview.md");
     expect(sdkHtml).not.toContain('href="/guide/intro/"');
+
+    const { readdirSync } = await import("node:fs");
+    const searchFile = readdirSync(join(outDir, "assets")).find((f) => f.startsWith("search.v1.en."));
+    expect(searchFile).toBeDefined();
+    const searchJson = readFileSync(join(outDir, "assets", searchFile!), "utf8");
+    expect(searchJson).toContain("SDK Overview");
+    expect(searchJson).not.toContain("Landing Hidden Index");
+    expect(searchJson).not.toContain("Hidden TOC");
   });
 });

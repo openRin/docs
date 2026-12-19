@@ -150,6 +150,107 @@ html[data-color-mode="dark"] .rin-docs-glow {
     padding: 0.75rem 1rem;
   }
 
+  .rin-callout {
+    border-width: 1px;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    background-color: rgb(var(--rin-border-rgb) / 0.04);
+    border-color: rgb(var(--rin-border-rgb) / 0.14);
+
+    &[data-callout="note"] {
+      background-color: rgb(59 130 246 / 0.07);
+      border-color: rgb(59 130 246 / 0.22);
+    }
+
+    &[data-callout="tip"] {
+      background-color: rgb(16 185 129 / 0.07);
+      border-color: rgb(16 185 129 / 0.22);
+    }
+
+    &[data-callout="important"] {
+      background-color: rgb(139 92 246 / 0.07);
+      border-color: rgb(139 92 246 / 0.22);
+    }
+
+    &[data-callout="warning"] {
+      background-color: rgb(245 158 11 / 0.08);
+      border-color: rgb(245 158 11 / 0.26);
+    }
+
+    &[data-callout="caution"] {
+      background-color: rgb(239 68 68 / 0.07);
+      border-color: rgb(239 68 68 / 0.24);
+    }
+  }
+
+  details {
+    margin: 1rem 0;
+    border: 1px solid rgb(var(--rin-border-rgb) / 0.12);
+    border-radius: 0.75rem;
+    background-color: var(--rin-surface, #ffffff);
+    overflow: hidden;
+
+    > summary {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      font-weight: 550;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--rin-text);
+      list-style: none;
+      user-select: none;
+      transition: background-color 0.15s ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        flex-shrink: 0;
+        border-right: 1.75px solid currentColor;
+        border-bottom: 1.75px solid currentColor;
+        opacity: 0.65;
+        transform: rotate(-45deg);
+        transition: transform 0.16s ease, opacity 0.16s ease;
+        margin-right: 0.15rem;
+      }
+
+      &:hover {
+        background-color: rgb(var(--rin-border-rgb) / 0.04);
+      }
+    }
+
+    &[open] > summary {
+      border-bottom: 1px solid rgb(var(--rin-border-rgb) / 0.08);
+      background-color: rgb(var(--rin-border-rgb) / 0.025);
+
+      &::before {
+        transform: rotate(45deg);
+        opacity: 0.9;
+      }
+    }
+
+    > :not(summary) {
+      margin-left: 1rem;
+      margin-right: 1rem;
+    }
+
+    > :nth-child(2) {
+      margin-top: 0.875rem;
+    }
+
+    > :last-child {
+      margin-bottom: 0.875rem;
+    }
+  }
+
   pre {
     border-radius: 0.75rem;
     border-color: rgb(var(--rin-border-rgb) / 0.08);
