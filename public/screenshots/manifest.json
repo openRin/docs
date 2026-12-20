@@ -132,6 +132,462 @@
       }
     ]
   },
+  "/screenshots/plugin-blog-cards-studio.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-blog-cards-studio-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-blog-cards-studio-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-blog-cards-studio-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-blog-cards-studio-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-db-migrator-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-db-migrator-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-db-migrator-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-db-migrator-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-db-migrator-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-demo-mode-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-demo-mode-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-demo-mode-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-demo-mode-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-demo-mode-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-downloads-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-downloads-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-downloads-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-downloads-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-downloads-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-downloads-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-downloads-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-downloads-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-downloads-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-downloads-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-entry-notice-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-entry-notice-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-entry-notice-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-entry-notice-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-entry-notice-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-entry-notice-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-entry-notice-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-entry-notice-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-entry-notice-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-entry-notice-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-friend-circle-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-friend-circle-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-friend-circle-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-friend-circle-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-friend-circle-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-friend-circle-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-friend-circle-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-friend-circle-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-friend-circle-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-friend-circle-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-guestbook-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-guestbook-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-guestbook-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-guestbook-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-guestbook-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-guestbook-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-guestbook-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-guestbook-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-guestbook-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-guestbook-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-mailbox-inbox.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-mailbox-inbox-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-mailbox-inbox-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-mailbox-inbox-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-mailbox-inbox-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-media-shelf-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-media-shelf-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-media-shelf-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-media-shelf-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-media-shelf-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-media-shelf-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-media-shelf-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-media-shelf-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-media-shelf-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-media-shelf-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-now-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-now-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-now-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-now-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-now-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-now-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-now-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-now-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-now-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-now-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-now-uses.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-now-uses-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-now-uses-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-now-uses-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-now-uses-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-polls-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-polls-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-polls-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-polls-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-polls-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-polls-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-polls-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-polls-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-polls-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-polls-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-reactions-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-reactions-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-reactions-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-reactions-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-reactions-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-reactions-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-reactions-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-reactions-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-reactions-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-reactions-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-shortlinks-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-shortlinks-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-shortlinks-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-shortlinks-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-shortlinks-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/theme-shiue-dark.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/theme-shiue-dark-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/theme-shiue-dark-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/theme-shiue-dark-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/theme-shiue-dark-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/theme-shiue-entry.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/theme-shiue-entry-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/theme-shiue-entry-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/theme-shiue-entry-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/theme-shiue-entry-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/theme-shiue.webp": {
     "width": 2880,
     "height": 1800,
