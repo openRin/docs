@@ -151,6 +151,15 @@
           "label": "openRin/plugin-downloads"
         },
         {
+          "repo": "openRin/plugin-showcase",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-showcase",
+          "localDir": "plugin-showcase",
+          "label": "openRin/plugin-showcase"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",

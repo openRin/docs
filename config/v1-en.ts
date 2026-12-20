@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Short Links, Reactions, Friend Circle, Media Shelf, Demo Mode, DB Migrator, Entry Notice & Shiue",
+      description: "Mailbox, Short Links, Reactions, Friend Circle, Media Shelf, Product Showcase, Demo Mode, DB Migrator, Entry Notice & Shiue",
       badge: "openRin/*",
     },
     {
@@ -189,6 +189,7 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Edge Blog Cards & Badges", slug: "ecosystem/plugin-blog-cards" },
           { text: "Post Polls", slug: "ecosystem/plugin-polls" },
           { text: "Download Panels", slug: "ecosystem/plugin-downloads" },
+          { text: "Product Showcase & Landing Pages", slug: "ecosystem/plugin-showcase" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },

@@ -45,7 +45,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox、边缘短链、表情互动、友链朋友圈、书影音墙、Demo Mode、DB Migrator、文章内容声明与 Shiue 扩展",
+      description: "Mailbox、边缘短链、表情互动、友链朋友圈、书影音墙、产品展示与落地页、Demo Mode、DB Migrator、文章内容声明与 Shiue 扩展",
       badge: "openRin/*",
     },
     {
@@ -188,6 +188,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "边缘动态博客名片", slug: "ecosystem/plugin-blog-cards" },
           { text: "文章互动投票", slug: "ecosystem/plugin-polls" },
           { text: "资源下载面板", slug: "ecosystem/plugin-downloads" },
+          { text: "产品展示与落地页", slug: "ecosystem/plugin-showcase" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
