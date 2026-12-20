@@ -132,6 +132,63 @@
       }
     ]
   },
+  "/screenshots/plugin-ai-summary-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-ai-summary-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-ai-summary-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-ai-summary-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-ai-summary-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-analytics-insights-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-analytics-insights-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-analytics-insights-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-analytics-insights-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-analytics-insights-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-auth-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-auth-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-auth-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-auth-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-auth-admin-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/plugin-blog-cards-studio.webp": {
     "width": 2880,
     "height": 1800,
@@ -148,6 +205,63 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-blog-cards-studio-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-categories-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-categories-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-categories-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-categories-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-categories-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-comments-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-comments-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-comments-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-comments-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-comments-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-comments-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-comments-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-comments-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-comments-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-comments-public-1440w.webp"
       }
     ]
   },
@@ -284,6 +398,25 @@
       }
     ]
   },
+  "/screenshots/plugin-friend-circle-products.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-friend-circle-products-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-friend-circle-products-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-friend-circle-products-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-friend-circle-products-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/plugin-friend-circle-public.webp": {
     "width": 2880,
     "height": 1800,
@@ -300,6 +433,44 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-friend-circle-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-friends-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-friends-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-friends-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-friends-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-friends-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-friends-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-friends-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-friends-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-friends-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-friends-public-1440w.webp"
       }
     ]
   },
@@ -341,6 +512,25 @@
       }
     ]
   },
+  "/screenshots/plugin-importer-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-importer-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-importer-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-importer-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-importer-admin-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/plugin-mailbox-inbox.webp": {
     "width": 2880,
     "height": 1800,
@@ -357,6 +547,25 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-mailbox-inbox-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-mcp-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-mcp-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-mcp-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-mcp-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-mcp-admin-1440w.webp"
       }
     ]
   },
@@ -395,6 +604,63 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-media-shelf-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-moments-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-moments-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-moments-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-moments-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-moments-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-moments-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-moments-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-moments-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-moments-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-moments-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-notifications-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-notifications-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-notifications-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-notifications-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-notifications-admin-1440w.webp"
       }
     ]
   },
@@ -455,6 +721,25 @@
       }
     ]
   },
+  "/screenshots/plugin-oauth-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-oauth-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-oauth-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-oauth-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-oauth-admin-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/plugin-polls-admin.webp": {
     "width": 2880,
     "height": 1800,
@@ -490,6 +775,25 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-polls-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-r2-mirror-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-r2-mirror-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-r2-mirror-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-r2-mirror-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-r2-mirror-admin-1440w.webp"
       }
     ]
   },
@@ -531,6 +835,25 @@
       }
     ]
   },
+  "/screenshots/plugin-search-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-search-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-search-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-search-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-search-public-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/plugin-shortlinks-admin.webp": {
     "width": 2880,
     "height": 1800,
@@ -547,6 +870,101 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-shortlinks-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-showcase-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-showcase-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-showcase-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-showcase-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-showcase-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-showcase-gallery.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-showcase-gallery-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-showcase-gallery-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-showcase-gallery-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-showcase-gallery-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-showcase-landing.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-showcase-landing-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-showcase-landing-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-showcase-landing-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-showcase-landing-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-tags-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-tags-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-tags-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-tags-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-tags-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-turnstile-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-turnstile-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-turnstile-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-turnstile-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-turnstile-admin-1440w.webp"
       }
     ]
   },

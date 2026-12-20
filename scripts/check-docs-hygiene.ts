@@ -16,6 +16,16 @@ interface Violation {
 
 const ROOT = resolve(import.meta.dir, "..");
 const V1_DOCS_DIR = join(ROOT, ".generated-docs", "v1");
+const SCREENSHOTS_DIR = join(ROOT, "public", "screenshots");
+const SCREENSHOT_MANIFEST_PATH = join(SCREENSHOTS_DIR, "manifest.json");
+
+const PLUGIN_DOC_PATTERNS: RegExp[] = [
+  /^(?:zh_CN|en_US)\/ecosystem\/[^/]+\/index\.md$/,
+  /^(?:zh_CN|en_US)\/catalog\/(?!index\.md$)[^/]+\.md$/,
+  /^(?:zh_CN|en_US)\/sdk\/plugins\/(?!index\.md$)[^/]+\.md$/,
+];
+
+const SCREENSHOT_REF_RE = /!\[[^\]]*\]\((\/screenshots\/[a-z0-9-]+\.webp)\)/gi;
 
 const RULES: HygieneRule[] = [
   {
@@ -67,6 +77,70 @@ function scanFile(filePath: string): Violation[] {
   return violations;
 }
 
+function loadScreenshotManifestKeys(): Set<string> {
+  if (!existsSync(SCREENSHOT_MANIFEST_PATH)) return new Set();
+  try {
+    const parsed = JSON.parse(readFileSync(SCREENSHOT_MANIFEST_PATH, "utf8")) as Record<
+      string,
+      unknown
+    >;
+    return new Set(Object.keys(parsed));
+  } catch {
+    return new Set();
+  }
+}
+
+function checkPluginScreenshots(files: string[]): Violation[] {
+  const violations: Violation[] = [];
+  const manifestKeys = loadScreenshotManifestKeys();
+
+  for (const filePath of files) {
+    const relFromV1 = relative(V1_DOCS_DIR, filePath).replaceAll("\\", "/");
+    const relPath = relative(ROOT, filePath);
+    const content = readFileSync(filePath, "utf8");
+    const refs: string[] = [];
+
+    SCREENSHOT_REF_RE.lastIndex = 0;
+    let match = SCREENSHOT_REF_RE.exec(content);
+    while (match !== null) {
+      if (match[1]) refs.push(match[1]);
+      match = SCREENSHOT_REF_RE.exec(content);
+    }
+
+    const isPluginDoc = PLUGIN_DOC_PATTERNS.some((re) => re.test(relFromV1));
+    if (isPluginDoc && refs.length === 0) {
+      violations.push({
+        file: relPath,
+        line: 1,
+        ruleId: "missing-plugin-screenshot",
+        match: "Plugin doc must include at least one /screenshots/<name>.webp image",
+      });
+    }
+
+    for (const ref of new Set(refs)) {
+      const diskPath = join(ROOT, "public", ref.replace(/^\/+/, ""));
+      if (!existsSync(diskPath)) {
+        violations.push({
+          file: relPath,
+          line: 1,
+          ruleId: "missing-screenshot-file",
+          match: ref,
+        });
+      }
+      if (!manifestKeys.has(ref)) {
+        violations.push({
+          file: relPath,
+          line: 1,
+          ruleId: "unregistered-screenshot",
+          match: `${ref} is missing from public/screenshots/manifest.json`,
+        });
+      }
+    }
+  }
+
+  return violations;
+}
+
 function main(): void {
   if (!existsSync(V1_DOCS_DIR)) {
     console.error(
@@ -81,7 +155,10 @@ function main(): void {
     process.exit(1);
   }
 
-  const violations = files.flatMap((file) => scanFile(file));
+  const violations = [
+    ...files.flatMap((file) => scanFile(file)),
+    ...checkPluginScreenshots(files),
+  ];
   if (violations.length > 0) {
     console.error(`Docs hygiene check failed with ${violations.length} violation(s):`);
     for (const v of violations) {

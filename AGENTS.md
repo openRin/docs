@@ -17,13 +17,21 @@ Multi-repo bilingual documentation hub for the `openRin/*` ecosystem (`https://d
 - **Exact H1 Parity (Mandatory)**: Every sidebar entry title in `config/v1-zh.ts` and `config/v1-en.ts` MUST match its corresponding Markdown page's `# H1` character-for-character in both `zh_CN` and `en_US`.
 - **No Unreleased/Next Labels**: Keep v1 switcher label clean (`"v1"`, badge `最新`/`Latest`); do not reintroduce `"Next"` or `next` branch refs.
 
+## Mandatory Plugin Screenshots
+
+- Every plugin and theme documentation page across `ecosystem/*/index.md`, `catalog/*.md` (excluding `catalog/index.md`), and `sdk/plugins/*.md` (excluding `sdk/plugins/index.md`) MUST include real 2K screenshots (`2880x1800`, captured at `1440x900 @ 2x` DPR from live rendered UI) covering the public view and/or admin UI.
+- Process all screenshots with `bun scripts/optimize-screenshots.ts <name>=<path.png>` to generate `public/screenshots/<name>.webp` plus responsive `480w`/`960w`/`1440w` WebP variants and register them in `public/screenshots/manifest.json` (enabling automatic `srcset` and lightbox in `@openrin/ssg`).
+- Embed screenshots in both `zh_CN` and `en_US` Markdown docs under a `## 界面预览` / `## Screenshots` (or equivalent) section using `/screenshots/<name>.webp`.
+
 ## CI Doc Hygiene Guard
 
 - `scripts/check-docs-hygiene.ts` scans all synced `.md`/`.mdx` files in `.generated-docs/v1/` on every `bun run build` and `bun run check` (including GitHub Actions `.github/workflows/deploy.yml`).
-- Fails the build on any occurrence of:
+- Fails the build on:
   - Internal dev/prerelease version strings matching `/\b1\.0\.1-(?:alpha\d*|dev\.[0-9a-zA-Z.]+)/`.
   - Legacy private repo name matching `/\bpeace\b/i`.
-- Never bypass or loosen the hygiene guard; fix leaked references in the upstream source repository instead.
+  - Any plugin/theme doc (`ecosystem/*/index.md`, `catalog/*.md` except `index.md`, `sdk/plugins/*.md` except `index.md`) missing a `![...](/screenshots/<name>.webp)` screenshot.
+  - Any `/screenshots/<name>.webp` reference missing from `public/screenshots/` or `public/screenshots/manifest.json`.
+- Never bypass or loosen the hygiene guard; fix leaked references or missing screenshots in the upstream source repository instead.
 
 ## Branch Governance & Deployment
 
