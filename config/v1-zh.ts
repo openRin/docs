@@ -187,6 +187,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "近况与装备清单", slug: "ecosystem/plugin-now" },
           { text: "边缘动态博客名片", slug: "ecosystem/plugin-blog-cards" },
           { text: "文章互动投票", slug: "ecosystem/plugin-polls" },
+          { text: "资源下载面板", slug: "ecosystem/plugin-downloads" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
@@ -230,7 +231,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "官方插件与主题生态",
-        description: "独立维护的 Mailbox 边缘收件箱、边缘短链、文章表情互动、友链朋友圈、书影音与追番墙、留言板与弹幕墙、近况与装备清单、边缘动态博客名片、文章互动投票、Demo Mode 沙箱、DB Migrator、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "独立维护的 Mailbox 边缘收件箱、边缘短链、文章表情互动、友链朋友圈、书影音与追番墙、留言板与弹幕墙、近况与装备清单、边缘动态博客名片、文章互动投票、资源下载面板、Demo Mode 沙箱、DB Migrator、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",

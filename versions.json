@@ -142,6 +142,15 @@
           "label": "openRin/plugin-polls"
         },
         {
+          "repo": "openRin/plugin-downloads",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-downloads",
+          "localDir": "plugin-downloads",
+          "label": "openRin/plugin-downloads"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",
