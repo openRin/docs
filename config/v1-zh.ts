@@ -65,6 +65,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "核心特性", slug: "features" },
           { text: "快速开始", slug: "guide/quick-start" },
           { text: "部署指南", slug: "guide/deploy" },
+          { text: "自托管与 Docker 部署", slug: "guide/self-host" },
         ],
       },
       {

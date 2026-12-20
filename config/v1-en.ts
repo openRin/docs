@@ -66,6 +66,7 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Core Features", slug: "features" },
           { text: "Quick Start", slug: "guide/quick-start" },
           { text: "Deploy Guide", slug: "guide/deploy" },
+          { text: "Self-Hosting & Docker", slug: "guide/self-host" },
         ],
       },
       {
