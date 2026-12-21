@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Demo Mode, DB Migrator, Entry Notice, Short Links, Reactions, Friend Circle, Media Shelf, Guestbook, Now & Uses, Blog Cards, Polls, Downloads, Product Showcase & Shiue",
+      description: "OAuth2 / OIDC Login, Cloudflare Turnstile, Mailbox, Demo Mode, DB Migrator, Entry Notice, Short Links, Reactions, Friend Circle, Media Shelf, Guestbook, Now & Uses, Blog Cards, Polls, Downloads, Product Showcase & Shiue",
       badge: "openRin/*",
     },
     {
@@ -146,12 +146,10 @@ export const v1EnLocale: DocsLocaleConfig = {
         ],
       },
       {
-        text: "Platform Core Plugins (9)",
+        text: "Platform Core Plugins (7)",
         items: [
           { text: "Admin Console", slug: "sdk/plugins/admin-console" },
           { text: "Auth & Users", slug: "sdk/plugins/auth" },
-          { text: "Generic OAuth2 / OIDC Login", slug: "sdk/plugins/oauth-oidc" },
-          { text: "Cloudflare Turnstile", slug: "sdk/plugins/turnstile" },
           { text: "JSX SSR Renderer", slug: "sdk/plugins/renderer-jsx" },
           { text: "Themes Manager", slug: "sdk/plugins/themes" },
           { text: "Notifications", slug: "sdk/plugins/notifications" },
@@ -177,6 +175,8 @@ export const v1EnLocale: DocsLocaleConfig = {
         text: "Official Standalone Plugins & Themes",
         items: [
           { text: "Mailbox Plugin", slug: "ecosystem/plugin-mailbox" },
+          { text: "Generic OAuth2 / OIDC Login", slug: "ecosystem/plugin-oauth-oidc" },
+          { text: "Cloudflare Turnstile", slug: "ecosystem/plugin-turnstile" },
           { text: "Demo Mode Plugin", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 Region Migrator", slug: "ecosystem/plugin-db-migrator" },
           { text: "Entry Notice", slug: "ecosystem/plugin-entry-notice" },
@@ -222,7 +222,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "@openrin/* SDK",
         description:
-          "Domain-agnostic plugin kernel, declarative resources, CLI toolchain, and 9 platform core plugins with zero apps/ boilerplate.",
+          "Domain-agnostic plugin kernel, declarative resources, CLI toolchain, and 7 platform core plugins with zero apps/ boilerplate.",
         href: "/en/sdk/overview",
         repoUrl: "https://github.com/openRin/sdk",
         repoLabel: "openRin/sdk",
@@ -238,7 +238,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone Mailbox inbox, Edge Short Links, Post Reactions, Friend Circle RSS aggregator, Media Shelf, Guestbook & Danmaku Wall, Now & Uses pages, Edge Blog Cards & Badges, Post Polls, Download Panels, Product Showcase, Demo Mode sandbox, DB Migrator, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
+          "Standalone OAuth2 / OIDC Login, Cloudflare Turnstile, Mailbox inbox, Edge Short Links, Post Reactions, Friend Circle RSS aggregator, Media Shelf, Guestbook & Danmaku Wall, Now & Uses pages, Edge Blog Cards & Badges, Post Polls, Download Panels, Product Showcase, Demo Mode sandbox, DB Migrator, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
@@ -257,11 +257,11 @@ export const v1EnLocale: DocsLocaleConfig = {
       },
       {
         title: "Domain-Agnostic SDK",
-        description: "25 cleanly layered @openrin/* packages powering blogs, status pages, and custom apps.",
+        description: "23 cleanly layered @openrin/* packages powering blogs, status pages, and custom apps.",
       },
       {
         title: "Rich Plugin Ecosystem",
-        description: "9 platform plugins, 14 blog plugins, 3 monitoring plugins, official themes & standalone repos.",
+        description: "7 platform plugins, 14 blog plugins, 3 monitoring plugins, official themes & standalone repos.",
       },
       {
         title: "Unified Search & Source Links",
