@@ -43,6 +43,24 @@
           "label": "openRin/plugin-mailbox"
         },
         {
+          "repo": "openRin/plugin-oauth-oidc",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-oauth-oidc",
+          "localDir": "plugin-oauth-oidc",
+          "label": "openRin/plugin-oauth-oidc"
+        },
+        {
+          "repo": "openRin/plugin-turnstile",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-turnstile",
+          "localDir": "plugin-turnstile",
+          "label": "openRin/plugin-turnstile"
+        },
+        {
           "repo": "openRin/plugin-demo-mode",
           "ref": "main",
           "editBranch": "main",

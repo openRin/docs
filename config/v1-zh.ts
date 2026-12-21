@@ -45,7 +45,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       link: "/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox、Demo Mode、DB Migrator、文章内容声明、边缘短链、表情互动、友链朋友圈、书影音墙、留言板与弹幕墙、近况与装备清单、动态博客名片、文章投票、资源下载、产品展示与 Shiue 主题",
+      description: "OAuth2 / OIDC 登录、Turnstile 人机验证、Mailbox、Demo Mode、DB Migrator、文章内容声明、边缘短链、表情互动、友链朋友圈、书影音墙、留言板与弹幕墙、近况与装备清单、动态博客名片、文章投票、资源下载、产品展示与 Shiue 主题",
       badge: "openRin/*",
     },
     {
@@ -145,12 +145,10 @@ export const v1ZhLocale: DocsLocaleConfig = {
         ],
       },
       {
-        text: "平台核心插件（9 个）",
+        text: "平台核心插件（7 个）",
         items: [
           { text: "Admin Console", slug: "sdk/plugins/admin-console" },
           { text: "认证与用户权限", slug: "sdk/plugins/auth" },
-          { text: "通用 OAuth2 / OIDC 登录", slug: "sdk/plugins/oauth-oidc" },
-          { text: "Turnstile 人机验证", slug: "sdk/plugins/turnstile" },
           { text: "JSX 服务端渲染", slug: "sdk/plugins/renderer-jsx" },
           { text: "主题管理", slug: "sdk/plugins/themes" },
           { text: "通知中心", slug: "sdk/plugins/notifications" },
@@ -176,6 +174,8 @@ export const v1ZhLocale: DocsLocaleConfig = {
         text: "官方扩展插件与主题",
         items: [
           { text: "Mailbox 收件箱插件", slug: "ecosystem/plugin-mailbox" },
+          { text: "通用 OAuth2 / OIDC 登录", slug: "ecosystem/plugin-oauth-oidc" },
+          { text: "Turnstile 人机验证", slug: "ecosystem/plugin-turnstile" },
           { text: "Demo Mode 演示沙箱", slug: "ecosystem/plugin-demo-mode" },
           { text: "D1 跨区域迁移", slug: "ecosystem/plugin-db-migrator" },
           { text: "文章内容声明", slug: "ecosystem/plugin-entry-notice" },
@@ -218,7 +218,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "@openrin/* SDK",
-        description: "完全领域无关的边缘插件内核、声明式资源、CLI 构建工具与 9 个通用平台插件，零 apps/ 目录即可启动新应用。",
+        description: "完全领域无关的边缘插件内核、声明式资源、CLI 构建工具与 7 个通用平台插件，零 apps/ 目录即可启动新应用。",
         href: "/sdk/overview",
         repoUrl: "https://github.com/openRin/sdk",
         repoLabel: "openRin/sdk",
@@ -232,7 +232,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "官方插件与主题生态",
-        description: "独立维护的 Mailbox 边缘收件箱、边缘短链、文章表情互动、友链朋友圈、书影音与追番墙、留言板与弹幕墙、近况与装备清单、边缘动态博客名片、文章互动投票、资源下载面板、产品展示与落地页、Demo Mode 沙箱、DB Migrator、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "独立维护的 OAuth2 / OIDC 登录、Turnstile 人机验证、Mailbox 边缘收件箱、边缘短链、文章表情互动、友链朋友圈、书影音与追番墙、留言板与弹幕墙、近况与装备清单、边缘动态博客名片、文章互动投票、资源下载面板、产品展示与落地页、Demo Mode 沙箱、DB Migrator、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",
@@ -251,11 +251,11 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "领域无关 SDK",
-        description: "25 个分层解耦的 @openrin/* 包，一套内核支撑博客、监控与任意边缘应用。",
+        description: "23 个分层解耦的 @openrin/* 包，一套内核支撑博客、监控与任意边缘应用。",
       },
       {
         title: "完整插件生态",
-        description: "9 个平台插件 + 14 个博客插件 + 3 个监控插件 + 官方主题与独立扩展。",
+        description: "7 个平台插件 + 14 个博客插件 + 3 个监控插件 + 官方主题与独立扩展。",
       },
       {
         title: "统一搜索与源码直达",
