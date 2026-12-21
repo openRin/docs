@@ -1,13 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
-interface HygieneRule {
+export interface HygieneRule {
   id: string;
   description: string;
   pattern: RegExp;
 }
 
-interface Violation {
+export interface Violation {
   file: string;
   line: number;
   ruleId: string;
@@ -19,15 +19,19 @@ const V1_DOCS_DIR = join(ROOT, ".generated-docs", "v1");
 const SCREENSHOTS_DIR = join(ROOT, "public", "screenshots");
 const SCREENSHOT_MANIFEST_PATH = join(SCREENSHOTS_DIR, "manifest.json");
 
-const PLUGIN_DOC_PATTERNS: RegExp[] = [
+export const PLUGIN_DOC_PATTERNS: RegExp[] = [
   /^(?:zh_CN|en_US)\/ecosystem\/[^/]+\/index\.md$/,
   /^(?:zh_CN|en_US)\/catalog\/(?!index\.md$)[^/]+\.md$/,
   /^(?:zh_CN|en_US)\/sdk\/plugins\/(?!index\.md$)[^/]+\.md$/,
 ];
 
-const SCREENSHOT_REF_RE = /!\[[^\]]*\]\((\/screenshots\/[a-z0-9-]+\.webp)\)/gi;
+const MARKDOWN_SCREENSHOT_RE =
+  /!\[[^\]]*\]\(\s*(\/screenshots\/[a-z0-9-]+\.webp)(?:[?#][^)\s]*)?(?:\s+["'][^"']*["'])?\s*\)/gi;
+const HTML_IMG_TAG_RE = /<img\b[^>]*>/gi;
+const HTML_IMG_SRC_RE =
+  /\bsrc\s*=\s*(?:"(\/screenshots\/[a-z0-9-]+\.webp)(?:[?#][^"]*)?"|'(\/screenshots\/[a-z0-9-]+\.webp)(?:[?#][^']*)?'|(\/screenshots\/[a-z0-9-]+\.webp)(?:[?#][^\s>]*)?(?=[\s/>]))/i;
 
-const RULES: HygieneRule[] = [
+export const RULES: HygieneRule[] = [
   {
     id: "internal-dev-version",
     description: "Internal prerelease/dev version leak (1.0.1-alpha* or 1.0.1-dev.*)",
@@ -40,21 +44,74 @@ const RULES: HygieneRule[] = [
   },
 ];
 
-function collectMarkdownFiles(dir: string, out: string[] = []): string[] {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      collectMarkdownFiles(full, out);
-    } else if (/\.(md|mdx)$/i.test(entry.name)) {
-      out.push(full);
-    }
-  }
-  return out;
+const FENCE_OPEN_RE = /^ {0,3}(`{3,}|~{3,})/;
+
+/**
+ * Replaces fenced code block lines (backtick or tilde fences) with empty strings
+ * while preserving original line numbering for accurate diagnostics.
+ */
+export function stripFencedCodeBlocks(content: string): string {
+  const lines = content.split(/\r?\n/);
+  let activeChar: string | null = null;
+  let activeLen = 0;
+
+  return lines
+    .map((line) => {
+      if (activeChar === null) {
+        const open = FENCE_OPEN_RE.exec(line);
+        if (open?.[1]) {
+          const fence = open[1];
+          // Per CommonMark, backtick fence info strings cannot contain backticks.
+          if (fence[0] === "`" && line.slice(open[0].length).includes("`")) {
+            return line;
+          }
+          activeChar = fence[0] ?? null;
+          activeLen = fence.length;
+          return "";
+        }
+        return line;
+      }
+
+      const closeRe = new RegExp(`^ {0,3}${activeChar}{${activeLen},}[ \\t]*$`);
+      if (closeRe.test(line)) {
+        activeChar = null;
+        activeLen = 0;
+      }
+      return "";
+    })
+    .join("\n");
 }
 
-function scanFile(filePath: string): Violation[] {
-  const relPath = relative(ROOT, filePath);
-  const lines = readFileSync(filePath, "utf8").split(/\r?\n/);
+/**
+ * Extracts `/screenshots/<name>.webp` references (case-insensitive) from Markdown
+ * image syntax and HTML `<img>` elements outside fenced code blocks.
+ */
+export function extractScreenshotRefs(content: string): string[] {
+  const stripped = stripFencedCodeBlocks(content);
+  const refs: string[] = [];
+
+  MARKDOWN_SCREENSHOT_RE.lastIndex = 0;
+  let mdMatch = MARKDOWN_SCREENSHOT_RE.exec(stripped);
+  while (mdMatch !== null) {
+    if (mdMatch[1]) refs.push(mdMatch[1]);
+    mdMatch = MARKDOWN_SCREENSHOT_RE.exec(stripped);
+  }
+
+  HTML_IMG_TAG_RE.lastIndex = 0;
+  let imgMatch = HTML_IMG_TAG_RE.exec(stripped);
+  while (imgMatch !== null) {
+    const tag = imgMatch[0];
+    const srcMatch = HTML_IMG_SRC_RE.exec(tag);
+    const src = srcMatch?.[1] ?? srcMatch?.[2] ?? srcMatch?.[3];
+    if (src) refs.push(src);
+    imgMatch = HTML_IMG_TAG_RE.exec(stripped);
+  }
+
+  return refs;
+}
+
+export function scanMarkdownContent(relPath: string, content: string): Violation[] {
+  const lines = stripFencedCodeBlocks(content).split("\n");
   const violations: Violation[] = [];
 
   for (let i = 0; i < lines.length; i++) {
@@ -75,6 +132,24 @@ function scanFile(filePath: string): Violation[] {
   }
 
   return violations;
+}
+
+function collectMarkdownFiles(dir: string, out: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectMarkdownFiles(full, out);
+    } else if (/\.(md|mdx)$/i.test(entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function scanFile(filePath: string): Violation[] {
+  const relPath = relative(ROOT, filePath);
+  const content = readFileSync(filePath, "utf8");
+  return scanMarkdownContent(relPath, content);
 }
 
 function loadScreenshotManifestKeys(): Set<string> {
@@ -98,14 +173,7 @@ function checkPluginScreenshots(files: string[]): Violation[] {
     const relFromV1 = relative(V1_DOCS_DIR, filePath).replaceAll("\\", "/");
     const relPath = relative(ROOT, filePath);
     const content = readFileSync(filePath, "utf8");
-    const refs: string[] = [];
-
-    SCREENSHOT_REF_RE.lastIndex = 0;
-    let match = SCREENSHOT_REF_RE.exec(content);
-    while (match !== null) {
-      if (match[1]) refs.push(match[1]);
-      match = SCREENSHOT_REF_RE.exec(content);
-    }
+    const refs = extractScreenshotRefs(content);
 
     const isPluginDoc = PLUGIN_DOC_PATTERNS.some((re) => re.test(relFromV1));
     if (isPluginDoc && refs.length === 0) {
@@ -172,4 +240,6 @@ function main(): void {
   );
 }
 
-main();
+if (import.meta.main) {
+  main();
+}

@@ -134,9 +134,14 @@
 
     &.is-active {
       background: var(--rin-surface);
-      color: var(--rin-accent);
+      color: var(--rin-accent-text);
       font-weight: 600;
       box-shadow: var(--rin-classic-shadow);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--rin-accent-text);
+      outline-offset: 2px;
     }
   }
 
@@ -169,8 +174,13 @@
       background: var(--rin-surface-muted);
     }
 
+    &:focus-visible {
+      outline: 2px solid var(--rin-accent-text);
+      outline-offset: 2px;
+    }
+
     &.is-active {
-      color: var(--rin-accent);
+      color: var(--rin-accent-text);
       font-weight: 600;
       background: rgb(var(--rin-accent-rgb) / 0.08);
     }
@@ -216,6 +226,11 @@
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--rin-accent-text);
+      outline-offset: 2px;
+    }
   }
 }
 

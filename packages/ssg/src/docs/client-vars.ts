@@ -112,6 +112,7 @@ function replaceHrefVars(origHref,vals){
 
 var resetBtn=varsModal.querySelector("[data-rin-vars-reset]");
 var inputs=Array.prototype.slice.call(varsModal.querySelectorAll("[data-rin-vars-input]"));
+var lastVarsFocus=null;
 
 function applyVars(vals,syncInputs){
   var activeCount=0;
@@ -182,6 +183,9 @@ function normalizeInputsDisplay(){
 
 function openVarsModal(focusKey){
   if(typeof setDrawer==="function")setDrawer(false);
+  if(varsModal.hidden){
+    lastVarsFocus=document.activeElement&&typeof document.activeElement.focus==="function"?document.activeElement:null;
+  }
   var vals=readStoredVars();
   applyVars(vals,true);
   varsModal.hidden=false;
@@ -198,6 +202,9 @@ function closeVarsModal(){
   applyVars(vals,false);
   varsModal.hidden=true;
   document.body.style.overflow="";
+  var ret=lastVarsFocus;
+  lastVarsFocus=null;
+  if(ret&&ret.isConnected&&typeof ret.focus==="function"){ret.focus();}
 }
 
 document.querySelectorAll("[data-rin-vars-trigger]").forEach(function(btn){
@@ -215,9 +222,17 @@ document.addEventListener("click",function(e){
 });
 
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&!varsModal.hidden){
-    closeVarsModal();
-    return;
+  if(!varsModal.hidden){
+    if(e.key==="Tab"){
+      trapFocus(e,varsModal);
+      return;
+    }
+    if(e.key==="Escape"){
+      e.preventDefault();
+      closeVarsModal();
+      if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      return;
+    }
   }
   if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("rin-doc-var")){
     e.preventDefault();

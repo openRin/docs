@@ -187,6 +187,31 @@ if(tocLinks.length>0){
   updateActiveToc();
 }
 
+function getFocusable(container){
+  if(!container)return [];
+  return Array.prototype.slice.call(container.querySelectorAll(
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+  )).filter(function(el){
+    return !el.hidden&&el.offsetParent!==null;
+  });
+}
+
+function trapFocus(e,container){
+  if(e.key!=="Tab"||!container)return;
+  var focusable=getFocusable(container);
+  if(focusable.length===0){e.preventDefault();return;}
+  var first=focusable[0],last=focusable[focusable.length-1];
+  if(e.shiftKey){
+    if(document.activeElement===first||!container.contains(document.activeElement)){
+      e.preventDefault();last.focus();
+    }
+  }else{
+    if(document.activeElement===last||!container.contains(document.activeElement)){
+      e.preventDefault();first.focus();
+    }
+  }
+}
+
 ${mermaidSnippet}
 
 ${DOCS_SEARCH_CLIENT_SNIPPET}

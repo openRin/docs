@@ -50,6 +50,12 @@ html[data-color-mode="dark"] .rin-search-dialog {
   background: transparent;
   color: var(--rin-text);
   font-size: 0.9375rem;
+
+  &:focus-visible {
+    outline: 2px solid var(--rin-accent-text);
+    outline-offset: 2px;
+    border-radius: 0.35rem;
+  }
 }
 
 .rin-search-body {
@@ -74,9 +80,14 @@ html[data-color-mode="dark"] .rin-search-dialog {
   &.is-selected {
     background: rgb(var(--rin-accent-rgb) / 0.08);
   }
+  &:focus-visible {
+    outline: 2px solid var(--rin-accent-text);
+    outline-offset: -2px;
+    background: rgb(var(--rin-accent-rgb) / 0.08);
+  }
   mark {
     background: rgb(var(--rin-accent-rgb) / 0.2);
-    color: var(--rin-accent);
+    color: var(--rin-accent-text);
     border-radius: 3px;
     padding: 0 2px;
   }
@@ -128,5 +139,5 @@ html[data-color-mode="dark"] .rin-search-dialog {
   font-size: 3.5rem;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: var(--rin-accent);
+  color: var(--rin-accent-text);
 }

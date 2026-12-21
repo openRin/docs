@@ -32,7 +32,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--rin-accent);
+    outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
   }
 }
@@ -90,8 +90,12 @@
   &:hover {
     background: var(--rin-control-hover);
   }
+  &:focus-visible {
+    outline: 2px solid var(--rin-accent-text);
+    outline-offset: -2px;
+  }
   &.is-active {
-    color: var(--rin-accent);
+    color: var(--rin-accent-text);
     font-weight: 600;
     background: rgb(var(--rin-accent-rgb) / 0.08);
   }
@@ -109,6 +113,10 @@
 
   &:hover {
     background: var(--rin-control-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--rin-accent-text);
+    outline-offset: -2px;
   }
   &.is-active {
     background: rgb(var(--rin-accent-rgb) / 0.08);
@@ -128,7 +136,7 @@
 }
 
 .rin-version-option.is-active .rin-version-option-label {
-  color: var(--rin-accent);
+  color: var(--rin-accent-text);
 }
 
 .rin-version-badge {
@@ -141,7 +149,7 @@
   line-height: 1.3;
 
   &.is-latest {
-    color: var(--rin-accent);
+    color: var(--rin-accent-text);
     background: rgb(var(--rin-accent-rgb) / 0.12);
   }
 
@@ -160,6 +168,6 @@
 
 .rin-option-check {
   margin-left: auto;
-  color: var(--rin-accent);
+  color: var(--rin-accent-text);
   flex-shrink: 0;
 }

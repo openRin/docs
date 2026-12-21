@@ -37,7 +37,13 @@
   flex-shrink: 0;
 
   &:hover .rin-docs-brand-title {
-    color: var(--rin-accent);
+    color: var(--rin-accent-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rin-accent-text);
+    outline-offset: 3px;
+    border-radius: 0.45rem;
   }
 }
 
@@ -105,7 +111,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--rin-accent);
+    outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
   }
 }
@@ -170,7 +176,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--rin-accent);
+    outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
   }
 }

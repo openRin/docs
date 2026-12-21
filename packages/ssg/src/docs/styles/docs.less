@@ -71,8 +71,12 @@
   --rin-border: rgb(24 24 27 / 0.1);
   --rin-accent: #fc466b;
   --rin-accent-rgb: 252 70 107;
-  --rin-accent-hover: #b0314b;
-  --rin-accent-active: #972a40;
+  --rin-accent-text: #be184c;
+  --rin-accent-solid: #c81e51;
+  --rin-accent-solid-hover: #a81944;
+  --rin-accent-solid-active: #8f1439;
+  --rin-accent-hover: #972a40;
+  --rin-accent-active: #8f1439;
   --rin-accent-foreground: #ffffff;
   --rin-radius-sm: 0.5rem;
   --rin-radius-md: 0.75rem;
@@ -105,8 +109,12 @@ html[data-color-mode="dark"] {
   --rin-border: rgb(255 255 255 / 0.12);
   --rin-accent: #fc466b;
   --rin-accent-rgb: 252 70 107;
-  --rin-accent-hover: #b0314b;
-  --rin-accent-active: #972a40;
+  --rin-accent-text: #ff7592;
+  --rin-accent-solid: #c81e51;
+  --rin-accent-solid-hover: #b01846;
+  --rin-accent-solid-active: #97143b;
+  --rin-accent-hover: #ff94ab;
+  --rin-accent-active: #ffa8bc;
   --rin-accent-foreground: #ffffff;
   --rin-glass-bg: rgb(32 32 36 / 0.8);
   --rin-glass-border: rgb(255 255 255 / 0.09);
@@ -126,6 +134,15 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -175,20 +192,31 @@ html[data-color-mode="dark"] .rin-docs-glow {
   }
 }
 
+.rin-text[data-tone="accent"] {
+  color: var(--rin-accent-text);
+}
+
 .rin-docs-prose {
   a {
-    color: var(--rin-accent);
+    color: var(--rin-accent-text);
 
     &:hover {
       color: var(--rin-accent-hover);
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--rin-accent-text);
+      outline-offset: 2px;
+      border-radius: 0.2rem;
+    }
   }
 
   blockquote {
-    border-left-color: var(--rin-accent);
-    background-color: rgb(var(--rin-accent-rgb) / 0.05);
-    border-radius: 0 0.5rem 0.5rem 0;
-    padding: 0.75rem 1rem;
+    border: 1px solid rgb(var(--rin-accent-rgb) / 0.18);
+    background-color: rgb(var(--rin-accent-rgb) / 0.045);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    color: var(--rin-text-muted);
   }
 
   .rin-callout {
@@ -268,6 +296,12 @@ html[data-color-mode="dark"] .rin-docs-glow {
       &:hover {
         background-color: rgb(var(--rin-border-rgb) / 0.04);
       }
+
+      &:focus-visible {
+        outline: 2px solid var(--rin-accent-text);
+        outline-offset: -2px;
+        border-radius: 0.5rem;
+      }
     }
 
     &[open] {
@@ -335,7 +369,7 @@ html[data-color-mode="dark"] .rin-docs-glow {
     }
 
     &:focus-visible {
-      outline: 2px solid var(--rin-accent);
+      outline: 2px solid var(--rin-accent-text);
       outline-offset: 3px;
     }
   }

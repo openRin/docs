@@ -25,7 +25,7 @@
   }
 }
 
-.rin-wizard-info-icon { color: var(--rin-accent); flex-shrink: 0; margin-top: 2px; }
+.rin-wizard-info-icon { color: var(--rin-accent-text); flex-shrink: 0; margin-top: 2px; }
 :root.dark .rin-wizard-info-note,
 html[data-color-mode="dark"] .rin-wizard-info-note {
   background: rgb(var(--rin-accent-rgb) / 0.11);
@@ -132,6 +132,7 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
     user-select: none;
     font-weight: 500;
     &:hover { color: var(--rin-text); }
+    &:focus-visible { outline: 2px solid var(--rin-accent-text); outline-offset: 2px; border-radius: 0.2rem; }
   }
 }
 
