@@ -5,6 +5,7 @@ var searchEmpty=document.querySelector("[data-rin-search-empty]");
 var searchIndexUrl=modal?modal.getAttribute("data-search-index"):"";
 var cachedEntries=null;
 var activeIdx=-1;
+var lastSearchFocus=null;
 
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -58,6 +59,9 @@ function renderResults(q){
 
 function openSearch(){
   if(!modal)return;
+  if(modal.hidden){
+    lastSearchFocus=document.activeElement&&typeof document.activeElement.focus==="function"?document.activeElement:null;
+  }
   modal.hidden=false;
   document.body.style.overflow="hidden";
   if(searchInput){searchInput.focus();searchInput.select();}
@@ -70,9 +74,12 @@ function openSearch(){
 }
 
 function closeSearch(){
-  if(!modal)return;
+  if(!modal||modal.hidden)return;
   modal.hidden=true;
   document.body.style.overflow="";
+  var ret=lastSearchFocus;
+  lastSearchFocus=null;
+  if(ret&&ret.isConnected&&typeof ret.focus==="function"){ret.focus();}
 }
 
 document.querySelectorAll("[data-rin-search-trigger]").forEach(function(btn){
@@ -106,8 +113,21 @@ document.addEventListener("keydown",function(e){
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){
     e.preventDefault();
     if(modal&&!modal.hidden)closeSearch();else openSearch();
-  }else if(e.key==="Escape"){
-    if(modal&&!modal.hidden)closeSearch();
+    return;
+  }
+  if(modal&&!modal.hidden){
+    if(e.key==="Tab"){
+      trapFocus(e,modal);
+      return;
+    }
+    if(e.key==="Escape"){
+      e.preventDefault();
+      closeSearch();
+      if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      return;
+    }
+  }
+  if(e.key==="Escape"){
     setDrawer(false);
     document.querySelectorAll("[data-rin-dropdown]").forEach(function(dd){
       dd.setAttribute("data-open","false");

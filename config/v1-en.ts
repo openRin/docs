@@ -46,7 +46,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       link: "/en/ecosystem/plugin-mailbox",
       activeMatch: "ecosystem",
       icon: "sparkles",
-      description: "Mailbox, Short Links, Reactions, Friend Circle, Media Shelf, Product Showcase, Demo Mode, DB Migrator, Entry Notice & Shiue",
+      description: "Mailbox, Demo Mode, DB Migrator, Entry Notice, Short Links, Reactions, Friend Circle, Media Shelf, Guestbook, Now & Uses, Blog Cards, Polls, Downloads, Product Showcase & Shiue",
       badge: "openRin/*",
     },
     {
@@ -238,7 +238,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone Mailbox inbox, Edge Short Links, Post Reactions, Friend Circle RSS aggregator, Media Shelf, Guestbook & Danmaku Wall, Now & Uses pages, Edge Blog Cards & Badges, Post Polls, Download Panels, Demo Mode sandbox, DB Migrator, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
+          "Standalone Mailbox inbox, Edge Short Links, Post Reactions, Friend Circle RSS aggregator, Media Shelf, Guestbook & Danmaku Wall, Now & Uses pages, Edge Blog Cards & Badges, Post Polls, Download Panels, Product Showcase, Demo Mode sandbox, DB Migrator, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",

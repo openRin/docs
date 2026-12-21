@@ -27,7 +27,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--rin-accent);
+    outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
   }
 }
@@ -54,7 +54,7 @@
   height: 1.05rem;
   padding: 0 0.28rem;
   border-radius: 9999px;
-  background: var(--rin-accent);
+  background: var(--rin-accent-solid);
   color: var(--rin-accent-foreground);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -133,7 +133,7 @@ html[data-rin-vars-active="true"] {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--rin-accent);
+    outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
     border-radius: 3px;
   }
@@ -230,7 +230,7 @@ html[data-color-mode="dark"] .rin-vars-dialog {
   height: 28px;
   border-radius: 0.5rem;
   background: rgb(var(--rin-accent-rgb) / 0.1);
-  color: var(--rin-accent);
+  color: var(--rin-accent-text);
   flex-shrink: 0;
 }
 
@@ -368,7 +368,7 @@ html[data-color-mode="dark"] .rin-vars-foot {
     opacity 0.15s ease;
 
   &:focus-visible {
-    outline: 2px solid var(--rin-accent);
+    outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
   }
 }
@@ -397,16 +397,16 @@ html[data-color-mode="dark"] .rin-vars-reset-btn {
 
 .rin-vars-done-btn {
   border: 1px solid transparent;
-  background: var(--rin-accent);
+  background: var(--rin-accent-solid);
   color: var(--rin-accent-foreground);
   font-weight: 600;
 
   &:hover {
-    background: var(--rin-accent-hover);
+    background: var(--rin-accent-solid-hover);
   }
 
   &:active {
-    background: var(--rin-accent-active);
+    background: var(--rin-accent-solid-active);
   }
 }
 
