@@ -61,6 +61,7 @@ export function DocumentShell(props: DocumentShellProps) {
                 class="rin-search-input"
                 data-rin-search-input="true"
                 placeholder={placeholder}
+                aria-label={placeholder}
                 autocomplete="off"
               />
               <button

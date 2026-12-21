@@ -103,7 +103,7 @@ html[data-color-mode="dark"] .rin-wizard-mode-card {
   height: 36px;
   padding: 0 0.7rem;
   border-radius: 0.55rem;
-  border: 1px solid var(--rin-border);
+  border: 1px solid #85858e;
   background: var(--rin-surface);
   color: var(--rin-text);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -111,8 +111,9 @@ html[data-color-mode="dark"] .rin-wizard-mode-card {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &::placeholder { color: var(--rin-text-muted); opacity: 0.62; }
-  &:hover { border-color: rgb(var(--rin-border-rgb) / 0.25); }
-  &:focus {
+  &:hover { border-color: #52525b; }
+  &:focus,
+  &:focus-visible {
     outline: none;
     border-color: var(--rin-accent);
     box-shadow: 0 0 0 3px rgb(var(--rin-accent-rgb) / 0.14);
@@ -121,12 +122,17 @@ html[data-color-mode="dark"] .rin-wizard-mode-card {
     border-color: var(--rin-accent);
     box-shadow: 0 0 0 4px rgb(var(--rin-accent-rgb) / 0.22);
   }
+  @media (max-width: 640px), (pointer: coarse) {
+    min-height: 44px;
+    font-size: 1rem;
+  }
 }
 
 :root.dark .rin-wizard-input,
 html[data-color-mode="dark"] .rin-wizard-input {
   background: #1b1b1f;
-  border-color: rgb(255 255 255 / 0.15);
+  border-color: #686873;
+  &:hover { border-color: #9898a2; }
 }
 
 .rin-wizard-hint {
