@@ -69,7 +69,9 @@ function annotateAnchor(tag: string, byToken: Map<string, VarPattern>, re: RegEx
   try {
     const uri = decodeURIComponent(decoded);
     if (uri !== decoded) candidates.push(uri);
-  } catch {}
+  } catch {
+    // Malformed percent-encoding in raw href; fall back to HTML-decoded candidate only.
+  }
   for (const text of candidates) {
     re.lastIndex = 0;
     for (let hit = re.exec(text); hit; hit = re.exec(text)) {
