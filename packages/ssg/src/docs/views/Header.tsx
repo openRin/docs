@@ -55,7 +55,6 @@ export function Header(props: HeaderProps) {
 
   return (
     <>
-      <div class="rin-docs-glow" aria-hidden="true" />
       <header class="rin-docs-header">
         <div class="rin-header-top">
           <div class="rin-header-top-inner">

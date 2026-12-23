@@ -240,7 +240,7 @@ export const v1EnLocale: DocsLocaleConfig = {
       {
         title: "Ecosystem Plugins & Themes",
         description:
-          "Standalone OAuth2 / OIDC Login, Cloudflare Turnstile, Mailbox inbox, Edge Short Links, Post Reactions, Friend Circle RSS aggregator, Media Shelf, Guestbook & Danmaku Wall, Now & Uses pages, Edge Blog Cards & Badges, Post Polls, Download Panels, Product Showcase, Demo Mode sandbox, DB Migrator, Entry Notice, and Shiue masonry theme — installable directly from Admin.",
+          "19 standalone official plugins & themes including OAuth2 / OIDC, Turnstile, Mailbox inbox, Short Links, Guestbook, Media Shelf, Product Showcase, and Shiue masonry theme — installable directly from Admin.",
         href: "/en/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",

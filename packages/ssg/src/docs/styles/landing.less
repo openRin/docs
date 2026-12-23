@@ -6,11 +6,17 @@
 
 .rin-hero {
   position: relative;
-  padding: 3.5rem 1.25rem 2rem;
+  padding: 3rem 1.25rem 2rem;
+  background: radial-gradient(62% 85% at 50% 0%, rgb(var(--rin-accent-rgb) / 0.075), transparent 72%);
 
   @media (min-width: 768px) {
-    padding: 4.25rem 1.5rem 2.25rem;
+    padding: 3.75rem 1.5rem 2.5rem;
   }
+}
+
+:root.dark .rin-hero,
+html[data-color-mode="dark"] .rin-hero {
+  background: radial-gradient(62% 85% at 50% 0%, rgb(var(--rin-accent-rgb) / 0.12), transparent 72%);
 }
 
 .rin-hero-inner {
@@ -22,10 +28,10 @@
 .rin-hero-mark {
   width: 56px;
   height: 56px;
-  border-radius: 1rem;
+  border-radius: var(--rin-radius-xl);
   object-fit: cover;
-  box-shadow: var(--rin-classic-shadow);
-  border: 1px solid var(--rin-glass-border);
+  box-shadow: var(--rin-shadow-sm);
+  border: 1px solid var(--rin-border);
 }
 
 .rin-hero-badge {
@@ -34,24 +40,25 @@
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 550;
   color: var(--rin-accent-text);
-  background: rgb(var(--rin-accent-rgb) / 0.09);
+  background: var(--rin-accent-soft);
+  border: 1px solid rgb(var(--rin-accent-rgb) / 0.18);
 }
 
 .rin-hero-title {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
   color: var(--rin-text);
 }
 
 .rin-hero-tagline {
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--rin-text-muted);
-  max-width: 540px;
+  max-width: 580px;
 }
 
 .rin-hero-actions {
@@ -61,15 +68,17 @@
 .rin-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  height: 40px;
+  height: var(--rin-control-h-lg);
   padding: 0 1.25rem;
-  border-radius: 9999px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  border-radius: var(--rin-radius-md);
+  font-size: 0.875rem;
+  font-weight: 550;
   text-decoration: none;
   transition:
     background-color 0.15s ease,
+    border-color 0.15s ease,
     color 0.15s ease,
     transform 0.15s ease;
 
@@ -86,6 +95,7 @@
 .rin-btn-primary {
   background: var(--rin-accent-solid);
   color: var(--rin-accent-foreground);
+  border: 1px solid transparent;
 
   &:hover {
     background: var(--rin-accent-solid-hover);
@@ -97,24 +107,24 @@
 }
 
 .rin-btn-secondary {
-  border: 1px solid var(--rin-glass-border);
-  background: var(--rin-glass-bg);
-  backdrop-filter: var(--rin-glass-blur);
-  -webkit-backdrop-filter: var(--rin-glass-blur);
+  border: 1px solid var(--rin-border);
+  background: var(--rin-surface);
   color: var(--rin-text);
-  box-shadow: var(--rin-classic-shadow);
+  box-shadow: var(--rin-shadow-xs);
 
   &:hover {
+    border-color: var(--rin-border-strong);
+    background: var(--rin-surface-subtle);
     color: var(--rin-accent-text);
   }
 }
 
 /* Live Demo Showcase */
 .rin-showcase-section {
-  padding: 0.5rem 1rem 2.5rem;
+  padding: 0.25rem 1.25rem 2.75rem;
 
   @media (min-width: 768px) {
-    padding: 0.75rem 1.5rem 3rem;
+    padding: 0.5rem 1.5rem 3.25rem;
   }
 }
 
@@ -125,24 +135,23 @@
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: 3px;
-    border-radius: 1.125rem;
+    border-radius: var(--rin-radius-xl);
   }
 }
 
 .rin-showcase-frame {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
-  border-radius: 1.125rem;
-  border: 1px solid var(--rin-glass-border);
-  background: var(--rin-glass-bg);
-  backdrop-filter: var(--rin-glass-blur);
-  -webkit-backdrop-filter: var(--rin-glass-blur);
-  box-shadow: var(--rin-classic-shadow);
+  border-radius: var(--rin-radius-xl);
+  border: 1px solid var(--rin-border);
+  background: var(--rin-surface);
+  box-shadow: var(--rin-shadow-modal);
   overflow: hidden;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 
   .rin-showcase-link:hover & {
     transform: translateY(-2px);
+    border-color: var(--rin-border-strong);
   }
 }
 
@@ -150,8 +159,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.5rem 0.9rem;
+  padding: 0.6rem 1rem;
   border-bottom: 1px solid var(--rin-border);
+  background: var(--rin-surface-subtle);
+  font-family: var(--rin-font-mono);
   font-size: 0.75rem;
   color: var(--rin-text-muted);
 }
@@ -172,7 +183,7 @@
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
-    border-radius: 0.25rem;
+    border-radius: var(--rin-radius-xs);
   }
 }
 
@@ -188,7 +199,7 @@
   background: var(--rin-bg);
 
   @media (min-width: 768px) {
-    height: 640px;
+    height: 620px;
   }
 }
 
@@ -214,17 +225,17 @@ html[data-color-mode="dark"] .rin-showcase-img.is-dark {
 
 /* Open Borderless Feature Strip */
 .rin-features-section {
-  padding: 0.5rem 1.25rem 2.5rem;
+  padding: 0.5rem 1.25rem 3rem;
 
   @media (min-width: 768px) {
-    padding: 0.5rem 1.5rem 3rem;
+    padding: 0.5rem 1.5rem 3.5rem;
   }
 }
 
 .rin-feature-strip {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding-top: 2rem;
+  padding-top: 2.25rem;
   border-top: 1px solid var(--rin-border);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -256,11 +267,12 @@ html[data-color-mode="dark"] .rin-showcase-img.is-dark {
 
 .rin-docs-footer {
   margin-top: auto;
-  padding: 2rem 1.25rem 2.25rem;
+  padding: 2rem 1.5rem 2.5rem;
+  border-top: 1px solid var(--rin-border);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.75rem;
   text-align: center;
 }
 
@@ -268,9 +280,10 @@ html[data-color-mode="dark"] .rin-showcase-img.is-dark {
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
-  border: 1px solid rgb(var(--rin-border-rgb) / 0.14);
+  border: 1px solid var(--rin-border);
+  background: var(--rin-surface-subtle);
   padding: 3px;
-  margin: 0.25rem 0 0;
+  margin: 0.125rem 0 0;
 
   button {
     width: 2rem;
@@ -282,12 +295,17 @@ html[data-color-mode="dark"] .rin-showcase-img.is-dark {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: var(--rin-text);
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    color: var(--rin-text-muted);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: var(--rin-text);
+    }
 
     &[aria-pressed="true"] {
+      color: var(--rin-text);
       background-color: var(--rin-surface);
-      box-shadow: var(--rin-classic-shadow);
+      box-shadow: var(--rin-shadow-xs);
     }
 
     &:focus-visible {

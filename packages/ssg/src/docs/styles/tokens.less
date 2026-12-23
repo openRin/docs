@@ -1,0 +1,145 @@
+:root {
+  /* Typography */
+  --rin-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei",
+    sans-serif;
+  --rin-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+
+  /* Layout Geometry */
+  --rin-header-height: 60px;
+  --rin-sidebar-width: 272px;
+  --rin-toc-width: 224px;
+  --rin-content-max-width: 1440px;
+  --rin-prose-max-width: 780px;
+  --header-scroll-offset: 5rem;
+
+  /* Unified Controls & Radii */
+  --rin-control-h: 34px;
+  --rin-control-h-lg: 40px;
+  --rin-radius-xs: 0.25rem;
+  --rin-radius-sm: 0.375rem;
+  --rin-radius-md: 0.5rem;
+  --rin-radius-lg: 0.75rem;
+  --rin-radius-xl: 1rem;
+
+  /* Light Surface & Text Ladder */
+  --rin-bg: #ffffff;
+  --rin-surface: #ffffff;
+  --rin-surface-subtle: #fafafa;
+  --rin-surface-muted: #f4f4f5;
+  --rin-code-bg: #f8f9fb;
+  --rin-code-inline-bg: #f3f4f6;
+  --rin-hover: #f4f4f5;
+  --rin-popover-bg: #ffffff;
+  --rin-header-bg: rgb(255 255 255 / 0.88);
+  --rin-glass-blur: blur(16px) saturate(150%);
+  --rin-control-bg: #fafafa;
+  --rin-control-hover: #f4f4f5;
+
+  --rin-text: #111113;
+  --rin-text-secondary: #3f3f46;
+  --rin-text-muted: #52525b;
+  --rin-text-subtle: #63636c;
+
+  --rin-border-rgb: 24 24 27;
+  --rin-border: rgb(24 24 27 / 0.09);
+  --rin-border-strong: rgb(24 24 27 / 0.18);
+  --rin-input-border: #85858e;
+  --rin-input-border-hover: #52525b;
+
+  /* Brand Accent (WCAG AA semantic tokens) */
+  --rin-accent: #fc466b;
+  --rin-accent-rgb: 252 70 107;
+  --rin-accent-text: #be184c;
+  --rin-accent-solid: #c81e51;
+  --rin-accent-solid-hover: #a81944;
+  --rin-accent-solid-active: #8f1439;
+  --rin-accent-hover: #972a40;
+  --rin-accent-foreground: #ffffff;
+  --rin-accent-soft: rgb(252 70 107 / 0.08);
+
+  /* Semantic Status */
+  --rin-success: #047857;
+  --rin-success-solid: #047857;
+  --rin-success-bg: rgb(16 185 129 / 0.06);
+  --rin-success-border: rgb(16 185 129 / 0.24);
+  --rin-amber: #b45309;
+  --rin-amber-bg: rgb(245 158 11 / 0.07);
+  --rin-amber-border: rgb(245 158 11 / 0.26);
+  --rin-danger: #dc2626;
+
+  /* Elevation Shadows */
+  --rin-shadow-xs: 0 1px 2px rgb(24 24 27 / 0.04);
+  --rin-shadow-sm:
+    0 2px 8px -2px rgb(24 24 27 / 0.06),
+    0 1px 2px rgb(24 24 27 / 0.04);
+  --rin-shadow-popover:
+    0 12px 32px -8px rgb(24 24 27 / 0.14),
+    0 2px 6px -1px rgb(24 24 27 / 0.06);
+  --rin-shadow-modal:
+    0 24px 48px -12px rgb(24 24 27 / 0.18),
+    0 4px 12px -2px rgb(24 24 27 / 0.08);
+
+  color-scheme: light;
+}
+
+:root.dark,
+html[data-color-mode="dark"] {
+  /* Dark Surface & Text Ladder */
+  --rin-bg: #0c0c0e;
+  --rin-surface: #141418;
+  --rin-surface-subtle: #111115;
+  --rin-surface-muted: #1b1b21;
+  --rin-code-bg: #131318;
+  --rin-code-inline-bg: #1e1e26;
+  --rin-hover: #1e1e24;
+  --rin-popover-bg: #18181e;
+  --rin-header-bg: rgb(12 12 14 / 0.86);
+  --rin-control-bg: rgb(255 255 255 / 0.04);
+  --rin-control-hover: rgb(255 255 255 / 0.08);
+
+  --rin-text: #f4f4f6;
+  --rin-text-secondary: #d4d4d8;
+  --rin-text-muted: #a1a1aa;
+  --rin-text-subtle: #92929c;
+
+  --rin-border-rgb: 255 255 255;
+  --rin-border: rgb(255 255 255 / 0.09);
+  --rin-border-strong: rgb(255 255 255 / 0.18);
+  --rin-input-border: #686873;
+  --rin-input-border-hover: #9898a2;
+
+  /* Brand Accent (WCAG AA semantic tokens) */
+  --rin-accent: #fc466b;
+  --rin-accent-rgb: 252 70 107;
+  --rin-accent-text: #ff7592;
+  --rin-accent-solid: #c81e51;
+  --rin-accent-solid-hover: #b01846;
+  --rin-accent-solid-active: #97143b;
+  --rin-accent-hover: #ff94ab;
+  --rin-accent-foreground: #ffffff;
+  --rin-accent-soft: rgb(252 70 107 / 0.13);
+
+  /* Semantic Status */
+  --rin-success: #34d399;
+  --rin-success-solid: #047857;
+  --rin-success-bg: rgb(16 185 129 / 0.1);
+  --rin-success-border: rgb(16 185 129 / 0.28);
+  --rin-amber: #fbbf24;
+  --rin-amber-bg: rgb(245 158 11 / 0.1);
+  --rin-amber-border: rgb(251 191 36 / 0.26);
+  --rin-danger: #f87171;
+
+  /* Elevation Shadows */
+  --rin-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.25);
+  --rin-shadow-sm: 0 4px 12px -2px rgb(0 0 0 / 0.35);
+  --rin-shadow-popover:
+    0 16px 36px -8px rgb(0 0 0 / 0.55),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+  --rin-shadow-modal:
+    0 28px 60px -12px rgb(0 0 0 / 0.65),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+
+  color-scheme: dark;
+}

@@ -5,19 +5,22 @@
   gap: 0.45rem;
   margin-bottom: 0.75rem;
   padding: 0.58rem 0.78rem;
-  border-radius: 0.55rem;
+  border-radius: var(--rin-radius-md);
   border: 1px solid rgb(var(--rin-accent-rgb) / 0.24);
-  background: rgb(var(--rin-accent-rgb) / 0.06);
+  background: var(--rin-accent-soft);
   font-size: 0.78rem;
   line-height: 1.5;
   color: var(--rin-text);
 
-  &[hidden] { display: none; }
+  &[hidden] {
+    display: none;
+  }
+
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--rin-font-mono);
     font-size: 0.74rem;
     padding: 0.06rem 0.34rem;
-    border-radius: 0.3rem;
+    border-radius: var(--rin-radius-xs);
     border: 1px solid rgb(var(--rin-accent-rgb) / 0.22);
     background: var(--rin-surface);
     color: var(--rin-text);
@@ -25,11 +28,10 @@
   }
 }
 
-.rin-wizard-info-icon { color: var(--rin-accent-text); flex-shrink: 0; margin-top: 2px; }
-:root.dark .rin-wizard-info-note,
-html[data-color-mode="dark"] .rin-wizard-info-note {
-  background: rgb(var(--rin-accent-rgb) / 0.11);
-  code { background: #1d1d21; }
+.rin-wizard-info-icon {
+  color: var(--rin-accent-text);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .rin-wizard-security-note {
@@ -38,46 +40,45 @@ html[data-color-mode="dark"] .rin-wizard-info-note {
   gap: 0.45rem;
   margin-bottom: 0.75rem;
   padding: 0.55rem 0.75rem;
-  border-radius: 0.55rem;
-  border: 1px solid rgb(16 185 129 / 0.26);
-  background: rgb(16 185 129 / 0.06);
+  border-radius: var(--rin-radius-md);
+  border: 1px solid var(--rin-success-border);
+  background: var(--rin-success-bg);
   font-size: 0.78rem;
   line-height: 1.48;
   color: var(--rin-text);
 }
 
-.rin-wizard-security-icon { color: #059669; flex-shrink: 0; margin-top: 2px; }
-:root.dark .rin-wizard-security-icon,
-html[data-color-mode="dark"] .rin-wizard-security-icon { color: #34d399; }
+.rin-wizard-security-icon {
+  color: var(--rin-success);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
 
 .rin-wizard-manual-note {
   margin-top: 0.75rem;
   padding: 0.72rem 0.88rem;
-  border-radius: 0.6rem;
+  border-radius: var(--rin-radius-md);
   border: 1px solid var(--rin-amber-border);
   background: var(--rin-amber-bg);
   font-size: 0.78rem;
   line-height: 1.58;
   color: var(--rin-text);
 
-  &[hidden] { display: none; }
+  &[hidden] {
+    display: none;
+  }
 
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--rin-font-mono);
     font-size: 0.73rem;
     padding: 0.06rem 0.34rem;
-    border-radius: 0.3rem;
+    border-radius: var(--rin-radius-xs);
     border: 1px solid var(--rin-amber-border);
     background: var(--rin-surface);
     color: var(--rin-text);
     white-space: normal;
     overflow-wrap: anywhere;
   }
-}
-
-:root.dark .rin-wizard-manual-note code,
-html[data-color-mode="dark"] .rin-wizard-manual-note code {
-  background: #1d1d21;
 }
 
 .rin-wizard-manual-head {
@@ -88,10 +89,14 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
   font-size: 0.8rem;
   line-height: 1.4;
 
-  strong { font-weight: 650; }
+  strong {
+    font-weight: 650;
+  }
 }
 
-.rin-wizard-manual-icon { flex-shrink: 0; }
+.rin-wizard-manual-icon {
+  flex-shrink: 0;
+}
 
 .rin-wizard-manual-list {
   list-style: disc;
@@ -104,8 +109,14 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
   li {
     margin: 0;
     color: var(--rin-text);
-    &::marker { color: var(--rin-amber); }
-    strong { font-weight: 600; }
+
+    &::marker {
+      color: var(--rin-amber);
+    }
+
+    strong {
+      font-weight: 600;
+    }
   }
 }
 
@@ -118,21 +129,40 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
   text-decoration: underline;
   text-underline-offset: 2px;
 
-  &:hover { opacity: 0.82; }
-  &:focus-visible { outline: 2px solid var(--rin-amber); outline-offset: 2px; border-radius: 0.2rem; }
-  svg { flex-shrink: 0; }
+  &:hover {
+    opacity: 0.82;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--rin-amber);
+    outline-offset: 2px;
+    border-radius: var(--rin-radius-xs);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
 }
 
 .rin-wizard-perms {
   margin-top: 0.65rem;
   font-size: 0.78rem;
   color: var(--rin-text-muted);
+
   summary {
     cursor: pointer;
     user-select: none;
     font-weight: 500;
-    &:hover { color: var(--rin-text); }
-    &:focus-visible { outline: 2px solid var(--rin-accent-text); outline-offset: 2px; border-radius: 0.2rem; }
+
+    &:hover {
+      color: var(--rin-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--rin-accent-text);
+      outline-offset: 2px;
+      border-radius: var(--rin-radius-xs);
+    }
   }
 }
 
@@ -140,7 +170,7 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
   list-style: none;
   margin: 0.5rem 0 0;
   padding: 0.6rem 0.75rem;
-  border-radius: 0.55rem;
+  border-radius: var(--rin-radius-md);
   border: 1px solid var(--rin-border);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -152,15 +182,19 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
     align-items: center;
     gap: 0.35rem 0.4rem;
     min-width: 0;
-    &[hidden] { display: none; }
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   code {
+    font-family: var(--rin-font-mono);
     font-size: 0.72rem;
     padding: 0.08rem 0.35rem;
-    border-radius: 0.3rem;
+    border-radius: var(--rin-radius-xs);
     border: 1px solid var(--rin-border);
-    background: var(--rin-control-bg);
+    background: var(--rin-code-inline-bg);
     color: var(--rin-text);
     flex-shrink: 0;
   }
@@ -196,14 +230,12 @@ html[data-color-mode="dark"] .rin-wizard-manual-note code {
   }
 }
 
-:root.dark .rin-wizard-perm-tag.is-manual,
-html[data-color-mode="dark"] .rin-wizard-perm-tag.is-manual {
-  background: #1d1d21;
-}
-
 .rin-wizard-perms-manual {
   margin-top: 0.55rem;
-  &[hidden] { display: none; }
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 .rin-wizard-perms-manual-heading {

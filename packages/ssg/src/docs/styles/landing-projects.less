@@ -1,23 +1,23 @@
 .rin-projects-section {
-  padding: 0.25rem 1.25rem 2.25rem;
+  padding: 0.25rem 1.25rem 2.5rem;
 
   @media (min-width: 768px) {
-    padding: 0.5rem 1.5rem 2.75rem;
+    padding: 0.5rem 1.5rem 3rem;
   }
 }
 
 .rin-projects-wrap {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
 .rin-projects-heading {
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--rin-text-muted);
-  margin: 0 0 1rem;
+  letter-spacing: 0.08em;
+  color: var(--rin-text-subtle);
+  margin: 0 0 1.25rem;
   text-align: center;
 }
 
@@ -34,18 +34,17 @@
 .rin-project-card {
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.375rem;
-  border-radius: 1rem;
-  border: 1px solid var(--rin-glass-border);
-  background: var(--rin-glass-bg);
-  backdrop-filter: var(--rin-glass-blur);
-  -webkit-backdrop-filter: var(--rin-glass-blur);
-  box-shadow: var(--rin-classic-shadow);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  padding: 1.375rem 1.5rem;
+  border-radius: var(--rin-radius-lg);
+  border: 1px solid var(--rin-border);
+  background: var(--rin-surface);
+  box-shadow: var(--rin-shadow-xs);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: rgb(var(--rin-accent-rgb) / 0.28);
+    transform: translateY(-1px);
+    border-color: rgb(var(--rin-accent-rgb) / 0.36);
+    box-shadow: var(--rin-shadow-sm);
 
     .rin-project-title,
     .rin-project-cta {
@@ -80,7 +79,7 @@
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--rin-accent-text);
-  background: rgb(var(--rin-accent-rgb) / 0.1);
+  background: var(--rin-accent-soft);
 }
 
 .rin-project-repo {
@@ -89,9 +88,10 @@
   gap: 0.25rem;
   flex-shrink: 0;
   white-space: nowrap;
-  font-size: 0.75rem;
+  font-family: var(--rin-font-mono);
+  font-size: 0.72rem;
   line-height: 1.35;
-  color: var(--rin-text-muted);
+  color: var(--rin-text-subtle);
   text-decoration: none;
   transition: color 0.15s ease;
 
@@ -102,7 +102,7 @@
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
-    border-radius: 0.25rem;
+    border-radius: var(--rin-radius-xs);
   }
 }
 
@@ -116,7 +116,7 @@
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: 3px;
-    border-radius: 0.5rem;
+    border-radius: var(--rin-radius-md);
   }
 
   .rin-project-title {
@@ -126,9 +126,11 @@
 
 .rin-project-title {
   margin: 0;
+  flex: 1 1 auto;
   min-width: 0;
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   line-height: 1.35;
   color: var(--rin-text);
   transition: color 0.15s ease;
@@ -141,14 +143,14 @@
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: 2px;
-    border-radius: 0.25rem;
+    border-radius: var(--rin-radius-xs);
   }
 }
 
 .rin-project-desc {
-  margin: 0 0 1rem;
+  margin: 0 0 1.125rem;
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--rin-text-muted);
   flex: 1 1 auto;
 }

@@ -80,9 +80,19 @@ describe("docs a11y, accent contrast, motion, and anti-left-border styles", () =
       const lightSolid = extractToken(css, lightBlockRe, "--rin-accent-solid");
       const lightSolidHover = extractToken(css, lightBlockRe, "--rin-accent-solid-hover");
       const lightHover = extractToken(css, lightBlockRe, "--rin-accent-hover");
+      const lightBodyText = extractToken(css, lightBlockRe, "--rin-text");
+      const lightSubtleText = extractToken(css, lightBlockRe, "--rin-text-subtle");
+      const lightSuccessSolid = extractToken(css, lightBlockRe, "--rin-success-solid");
 
       expect(lightBrand).toBe("#fc466b");
+      expect(contrastRatio(lightBodyText, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(lightBodyText, "#fafafa")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(lightSubtleText, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(lightSubtleText, "#fafafa")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(lightSubtleText, "#f4f4f5")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio("#ffffff", lightSuccessSolid)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(lightText, "#ffffff")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(lightText, "#fafafa")).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(lightText, "#f5f5f5")).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(lightText, blendHex("#fc466b", "#ffffff", 0.12))).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(lightText, blendHex("#fc466b", "#ffffff", 0.2))).toBeGreaterThanOrEqual(4.5);
@@ -96,14 +106,44 @@ describe("docs a11y, accent contrast, motion, and anti-left-border styles", () =
       const darkText = extractToken(css, darkBlockRe, "--rin-accent-text");
       const darkSolid = extractToken(css, darkBlockRe, "--rin-accent-solid");
       const darkHover = extractToken(css, darkBlockRe, "--rin-accent-hover");
+      const darkBodyText = extractToken(css, darkBlockRe, "--rin-text");
+      const darkSubtleText = extractToken(css, darkBlockRe, "--rin-text-subtle");
+      const darkSuccessSolid = extractToken(css, darkBlockRe, "--rin-success-solid");
 
       expect(darkBrand).toBe("#fc466b");
+      expect(contrastRatio(darkBodyText, "#0c0c0e")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkBodyText, "#141418")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkBodyText, "#18181e")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkSubtleText, "#0c0c0e")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkSubtleText, "#141418")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkSubtleText, "#18181e")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkSubtleText, "#1b1b21")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio("#ffffff", darkSuccessSolid)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkText, "#0c0c0e")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkText, "#141418")).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(darkText, "#18181e")).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(darkText, "#333333")).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(darkText, "#242428")).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(darkText, "#1c1c1e")).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(darkText, blendHex("#fc466b", "#242428", 0.2))).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio("#ffffff", darkSolid)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(darkHover, "#333333")).toBeGreaterThanOrEqual(4.5);
+
+      // Clean sans font stack (no serif/Linux-only Cantarell defaults)
+      expect(css).not.toContain("Source Han Serif");
+      expect(css).not.toContain("Cantarell");
+
+      // Zero opacity:0 entrance animation blocking first paint
+      expect(css).not.toContain("rinClassicAnvil");
+      expect(css).not.toMatch(/\.rin-classic-show\{[^}]*opacity:\s*0/);
+      expect(css).not.toMatch(/\.rin-docs-content\{[^}]*opacity:\s*0/);
+
+      // Anti-left-border guard: zero docs-owned rules combine border-radius with border-left
+      const stylesDir = join(import.meta.dir, "../docs/styles");
+      for (const file of readdirSync(stylesDir).filter((f) => f.endsWith(".less"))) {
+        const lessSrc = readFileSync(join(stylesDir, file), "utf8");
+        expect(lessSrc).not.toMatch(/border-left\s*:/);
+      }
 
       // Docs-owned rules use semantic tokens rather than raw --rin-accent for text/foreground.
       // Only upstream @openrin/ui `.rin-prose a` and `.rin-text[data-tone="accent"]` may remain
