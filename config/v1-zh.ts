@@ -189,6 +189,8 @@ export const v1ZhLocale: DocsLocaleConfig = {
           { text: "文章互动投票", slug: "ecosystem/plugin-polls" },
           { text: "资源下载面板", slug: "ecosystem/plugin-downloads" },
           { text: "产品展示与落地页", slug: "ecosystem/plugin-showcase" },
+          { text: "文章自定义字段", slug: "ecosystem/plugin-custom-fields" },
+          { text: "评论者属地与设备", slug: "ecosystem/plugin-comment-meta" },
           { text: "Shiue 瀑布流主题", slug: "ecosystem/theme-shiue" },
         ],
       },
