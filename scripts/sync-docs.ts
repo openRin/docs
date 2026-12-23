@@ -1,6 +1,12 @@
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import {
+  buildOfficialPluginCatalog,
+  extractOfficialPluginCatalogEntry,
+  isEcosystemSource,
+  type OfficialPluginCatalogEntry,
+} from "./plugins-catalog.ts";
 
 export interface RepoSourceEntry {
   /** GitHub owner/repo, e.g. "openRin/sdk" */
@@ -164,6 +170,8 @@ async function main() {
         const enRoot = join(versionOut, "en_US");
         mkdirSync(zhRoot, { recursive: true });
         mkdirSync(enRoot, { recursive: true });
+        const collectCatalog = item.version === manifest.defaultVersion;
+        const catalogEntries: OfficialPluginCatalogEntry[] = [];
 
         for (let idx = 0; idx < sources.length; idx++) {
           const src = sources[idx]!;
@@ -186,6 +194,24 @@ async function main() {
           rewriteRepoRelativeLinks(zhDest, src.repo, src.editBranch ?? src.ref);
           rewriteRepoRelativeLinks(enDest, src.repo, src.editBranch ?? src.ref);
           mergeDirNoOverwrite(join(docsRoot, "public"), join(GENERATED_DIR, "public"));
+
+          if (collectCatalog && isEcosystemSource(src)) {
+            catalogEntries.push(extractOfficialPluginCatalogEntry(src, repoDir));
+          }
+        }
+
+        if (collectCatalog) {
+          const publicOut = join(GENERATED_DIR, "public");
+          mkdirSync(publicOut, { recursive: true });
+          const catalog = buildOfficialPluginCatalog(catalogEntries, {
+            docsBaseUrl: process.env.DOCS_SITE_URL || "https://docs.openrin.org",
+          });
+          writeFileSync(
+            join(publicOut, "plugins.json"),
+            `${JSON.stringify(catalog, null, 2)}\n`,
+            "utf8",
+          );
+          console.log(`Generated plugins.json (${catalog.plugins.length} official extension(s))`);
         }
       } else {
         const repo = item.repo ?? manifest.repo;
