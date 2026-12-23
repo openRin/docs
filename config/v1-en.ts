@@ -190,6 +190,8 @@ export const v1EnLocale: DocsLocaleConfig = {
           { text: "Post Polls", slug: "ecosystem/plugin-polls" },
           { text: "Download Panels", slug: "ecosystem/plugin-downloads" },
           { text: "Product Showcase & Landing Pages", slug: "ecosystem/plugin-showcase" },
+          { text: "Entry Custom Fields", slug: "ecosystem/plugin-custom-fields" },
+          { text: "Commenter Geo & Device", slug: "ecosystem/plugin-comment-meta" },
           { text: "Shiue Theme", slug: "ecosystem/theme-shiue" },
         ],
       },

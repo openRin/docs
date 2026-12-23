@@ -178,6 +178,24 @@
           "label": "openRin/plugin-showcase"
         },
         {
+          "repo": "openRin/plugin-custom-fields",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-custom-fields",
+          "localDir": "plugin-custom-fields",
+          "label": "openRin/plugin-custom-fields"
+        },
+        {
+          "repo": "openRin/plugin-comment-meta",
+          "ref": "main",
+          "editBranch": "main",
+          "docsPath": "docs",
+          "targetPrefix": "ecosystem/plugin-comment-meta",
+          "localDir": "plugin-comment-meta",
+          "label": "openRin/plugin-comment-meta"
+        },
+        {
           "repo": "openRin/theme-shiue",
           "ref": "main",
           "editBranch": "main",

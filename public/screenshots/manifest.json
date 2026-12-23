@@ -227,6 +227,44 @@
       }
     ]
   },
+  "/screenshots/plugin-comment-meta-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-comment-meta-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-comment-meta-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-comment-meta-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-comment-meta-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-comment-meta-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-comment-meta-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-comment-meta-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-comment-meta-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-comment-meta-public-1440w.webp"
+      }
+    ]
+  },
   "/screenshots/plugin-comments-admin.webp": {
     "width": 2880,
     "height": 1800,
@@ -262,6 +300,44 @@
       {
         "width": 1440,
         "src": "/screenshots/plugin-comments-public-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-custom-fields-admin.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-custom-fields-admin-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-custom-fields-admin-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-custom-fields-admin-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-custom-fields-admin-1440w.webp"
+      }
+    ]
+  },
+  "/screenshots/plugin-custom-fields-public.webp": {
+    "width": 2880,
+    "height": 1800,
+    "defaultSrc": "/screenshots/plugin-custom-fields-public-960w.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/screenshots/plugin-custom-fields-public-480w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/screenshots/plugin-custom-fields-public-960w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/screenshots/plugin-custom-fields-public-1440w.webp"
       }
     ]
   },
