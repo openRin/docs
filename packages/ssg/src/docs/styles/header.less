@@ -2,17 +2,17 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--rin-glass-bg);
+  background: var(--rin-header-bg);
   backdrop-filter: var(--rin-glass-blur);
   -webkit-backdrop-filter: var(--rin-glass-blur);
   border-bottom: 1px solid var(--rin-border);
 }
 
 .rin-header-top-inner {
-  max-width: 1380px;
-  height: 56px;
+  max-width: var(--rin-content-max-width);
+  height: var(--rin-header-height);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 400px) minmax(0, 1fr);
   align-items: center;
@@ -43,26 +43,26 @@
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: 3px;
-    border-radius: 0.45rem;
+    border-radius: var(--rin-radius-md);
   }
 }
 
 .rin-docs-brand-title {
   white-space: nowrap;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   transition: color 0.15s ease;
 }
 
 .rin-docs-logo {
   width: 1.875rem;
   height: 1.875rem;
-  border-radius: 0.55rem;
-  border: 1.5px solid rgb(var(--rin-border-rgb) / 0.1);
+  border-radius: var(--rin-radius-md);
+  border: 1px solid var(--rin-border);
   object-fit: cover;
 }
 
 .rin-header-divider {
-  color: rgb(var(--rin-border-rgb) / 0.25);
+  color: var(--rin-border-strong);
   font-size: 1rem;
   font-weight: 300;
   user-select: none;
@@ -87,12 +87,12 @@
 
 .rin-search-trigger {
   width: 100%;
-  height: 36px;
-  padding: 0 0.625rem 0 0.75rem;
+  height: var(--rin-control-h);
+  padding: 0 0.5rem 0 0.75rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 0.625rem;
+  border-radius: var(--rin-radius-md);
   border: 1px solid var(--rin-border);
   background: var(--rin-control-bg);
   color: var(--rin-text-muted);
@@ -106,7 +106,7 @@
 
   &:hover {
     color: var(--rin-text);
-    border-color: rgb(var(--rin-border-rgb) / 0.22);
+    border-color: var(--rin-border-strong);
     background: var(--rin-control-hover);
   }
 
@@ -118,7 +118,7 @@
 
 .rin-search-trigger-icon {
   flex-shrink: 0;
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 .rin-search-label {
@@ -144,14 +144,14 @@
   min-width: 1.25rem;
   height: 1.25rem;
   padding: 0 0.3rem;
-  border-radius: 5px;
-  font-family: inherit;
+  border-radius: var(--rin-radius-xs);
+  font-family: var(--rin-font-sans);
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1;
   background: var(--rin-surface);
-  border: 1px solid rgb(var(--rin-border-rgb) / 0.14);
-  box-shadow: 0 1px 0 rgb(var(--rin-border-rgb) / 0.08);
+  border: 1px solid var(--rin-border);
+  box-shadow: var(--rin-shadow-xs);
   color: var(--rin-text-muted);
 }
 
@@ -160,9 +160,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 0.55rem;
+  width: var(--rin-control-h);
+  height: var(--rin-control-h);
+  border-radius: var(--rin-radius-md);
   border: 1px solid transparent;
   background: transparent;
   color: var(--rin-text-muted);
@@ -172,7 +172,7 @@
 
   &:hover {
     color: var(--rin-text);
-    background: var(--rin-control-hover);
+    background: var(--rin-hover);
   }
 
   &:focus-visible {
@@ -183,5 +183,7 @@
 
 .rin-theme-btn .rin-icon-sun { display: none; }
 .rin-theme-btn .rin-icon-moon { display: inline-flex; }
-:root.dark .rin-theme-btn .rin-icon-sun { display: inline-flex; }
-:root.dark .rin-theme-btn .rin-icon-moon { display: none; }
+:root.dark .rin-theme-btn .rin-icon-sun,
+html[data-color-mode="dark"] .rin-theme-btn .rin-icon-sun { display: inline-flex; }
+:root.dark .rin-theme-btn .rin-icon-moon,
+html[data-color-mode="dark"] .rin-theme-btn .rin-icon-moon { display: none; }

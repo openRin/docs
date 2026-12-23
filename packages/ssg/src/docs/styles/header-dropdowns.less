@@ -7,10 +7,10 @@
 .rin-version-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  height: 32px;
+  gap: 0.375rem;
+  height: var(--rin-control-h);
   padding: 0 0.65rem;
-  border-radius: 0.55rem;
+  border-radius: var(--rin-radius-md);
   border: 1px solid var(--rin-border);
   background: var(--rin-control-bg);
   color: var(--rin-text);
@@ -28,7 +28,7 @@
 
   &:hover {
     background: var(--rin-control-hover);
-    border-color: rgb(var(--rin-border-rgb) / 0.22);
+    border-color: var(--rin-border-strong);
   }
 
   &:focus-visible {
@@ -51,15 +51,13 @@
   display: none;
   position: absolute;
   right: 0;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
   min-width: 152px;
   padding: 0.35rem;
-  border-radius: 0.875rem;
+  border-radius: var(--rin-radius-lg);
   border: 1px solid var(--rin-border);
   background: var(--rin-popover-bg);
-  box-shadow:
-    0 16px 36px -12px rgb(0 0 0 / 0.18),
-    0 4px 10px -2px rgb(0 0 0 / 0.08);
+  box-shadow: var(--rin-shadow-popover);
   z-index: 50;
 }
 
@@ -81,23 +79,25 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.45rem 0.65rem;
-  border-radius: 0.55rem;
+  border-radius: var(--rin-radius-md);
   font-size: 0.8125rem;
   color: var(--rin-text);
   text-decoration: none;
   transition: background-color 0.12s ease;
 
   &:hover {
-    background: var(--rin-control-hover);
+    background: var(--rin-hover);
   }
+
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: -2px;
   }
+
   &.is-active {
     color: var(--rin-accent-text);
     font-weight: 600;
-    background: rgb(var(--rin-accent-rgb) / 0.08);
+    background: var(--rin-accent-soft);
   }
 }
 
@@ -106,20 +106,22 @@
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.55rem 0.65rem;
-  border-radius: 0.625rem;
+  border-radius: var(--rin-radius-md);
   color: var(--rin-text);
   text-decoration: none;
   transition: background-color 0.12s ease;
 
   &:hover {
-    background: var(--rin-control-hover);
+    background: var(--rin-hover);
   }
+
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: -2px;
   }
+
   &.is-active {
-    background: rgb(var(--rin-accent-rgb) / 0.08);
+    background: var(--rin-accent-soft);
   }
 }
 
@@ -150,7 +152,7 @@
 
   &.is-latest {
     color: var(--rin-accent-text);
-    background: rgb(var(--rin-accent-rgb) / 0.12);
+    background: var(--rin-accent-soft);
   }
 
   &.is-legacy {

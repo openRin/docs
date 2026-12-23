@@ -234,7 +234,7 @@ export const v1ZhLocale: DocsLocaleConfig = {
       },
       {
         title: "官方插件与主题生态",
-        description: "独立维护的 OAuth2 / OIDC 登录、Turnstile 人机验证、Mailbox 边缘收件箱、边缘短链、文章表情互动、友链朋友圈、书影音与追番墙、留言板与弹幕墙、近况与装备清单、边缘动态博客名片、文章互动投票、资源下载面板、产品展示与落地页、Demo Mode 沙箱、DB Migrator、文章内容声明与 Shiue 瀑布流主题，支持后台一键安装。",
+        description: "19 个独立维护的官方扩展插件与主题，涵盖 OAuth2 / OIDC、Turnstile、Mailbox 收件箱、边缘短链、留言板、书影音墙、产品展示与落地页及 Shiue 瀑布流主题，支持后台一键安装。",
         href: "/ecosystem/plugin-mailbox",
         repoUrl: "https://github.com/openRin",
         repoLabel: "github.com/openRin",

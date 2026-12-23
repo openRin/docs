@@ -4,9 +4,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  height: 34px;
+  height: var(--rin-control-h);
   padding: 0 0.65rem;
-  border-radius: 0.55rem;
+  border-radius: var(--rin-radius-md);
   border: 1px solid var(--rin-border);
   background: var(--rin-control-bg);
   color: var(--rin-text-muted);
@@ -22,7 +22,7 @@
 
   &:hover {
     color: var(--rin-text);
-    border-color: rgb(var(--rin-border-rgb) / 0.22);
+    border-color: var(--rin-border-strong);
     background: var(--rin-control-hover);
   }
 
@@ -70,10 +70,10 @@ html[data-rin-vars-active="true"] {
   .rin-mobile-vars-pill {
     color: var(--rin-text);
     border-color: rgb(var(--rin-accent-rgb) / 0.35);
-    background: rgb(var(--rin-accent-rgb) / 0.06);
+    background: var(--rin-accent-soft);
 
     &:hover {
-      background: rgb(var(--rin-accent-rgb) / 0.11);
+      background: rgb(var(--rin-accent-rgb) / 0.13);
     }
   }
 
@@ -103,7 +103,7 @@ html[data-rin-vars-active="true"] {
 
 @media (max-width: 1120px) {
   .rin-vars-trigger {
-    width: 34px;
+    width: var(--rin-control-h);
     padding: 0;
     justify-content: center;
 
@@ -128,7 +128,7 @@ html[data-rin-vars-active="true"] {
     border-color 0.15s ease;
 
   &:hover {
-    background: rgb(var(--rin-accent-rgb) / 0.08);
+    background: var(--rin-accent-soft);
     border-bottom-color: var(--rin-accent);
   }
 
@@ -139,28 +139,14 @@ html[data-rin-vars-active="true"] {
   }
 
   &.is-customized {
-    background: rgb(var(--rin-accent-rgb) / 0.09);
+    background: var(--rin-accent-soft);
     border-bottom: 1px dashed rgb(var(--rin-accent-rgb) / 0.58);
     padding: 0 2px;
     margin: 0 -1px;
 
     &:hover {
-      background: rgb(var(--rin-accent-rgb) / 0.15);
+      background: rgb(var(--rin-accent-rgb) / 0.16);
       border-bottom-color: var(--rin-accent);
-    }
-  }
-}
-
-:root.dark .rin-doc-var,
-html[data-color-mode="dark"] .rin-doc-var {
-  border-bottom-color: rgb(255 255 255 / 0.3);
-
-  &.is-customized {
-    background: rgb(var(--rin-accent-rgb) / 0.15);
-    border-bottom-color: rgb(var(--rin-accent-rgb) / 0.65);
-
-    &:hover {
-      background: rgb(var(--rin-accent-rgb) / 0.22);
     }
   }
 }
@@ -170,7 +156,7 @@ html[data-color-mode="dark"] .rin-doc-var {
   position: fixed;
   inset: 0;
   z-index: 105;
-  background: rgb(0 0 0 / 0.32);
+  background: rgb(0 0 0 / 0.36);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-start;
@@ -197,24 +183,16 @@ html[data-color-mode="dark"] .rin-doc-var {
 .rin-vars-dialog {
   width: 100%;
   max-width: 500px;
-  border-radius: 1rem;
+  border-radius: var(--rin-radius-xl);
   border: 1px solid var(--rin-border);
-  background: var(--rin-surface);
-  box-shadow:
-    0 24px 48px -12px rgb(0 0 0 / 0.18),
-    0 4px 12px -2px rgb(0 0 0 / 0.08);
+  background: var(--rin-popover-bg);
+  box-shadow: var(--rin-shadow-modal);
   overflow: hidden;
   animation: rinVarsEnter 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-}
-
-:root.dark .rin-vars-dialog,
-html[data-color-mode="dark"] .rin-vars-dialog {
-  background: #242428;
-  border-color: rgb(255 255 255 / 0.12);
 }
 
 .rin-vars-head {
@@ -228,8 +206,8 @@ html[data-color-mode="dark"] .rin-vars-dialog {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 0.5rem;
-  background: rgb(var(--rin-accent-rgb) / 0.1);
+  border-radius: var(--rin-radius-md);
+  background: var(--rin-accent-soft);
   color: var(--rin-accent-text);
   flex-shrink: 0;
 }
@@ -255,6 +233,7 @@ html[data-color-mode="dark"] .rin-vars-dialog {
   gap: 1rem;
   max-height: min(60vh, 460px);
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .rin-vars-field {
@@ -278,12 +257,12 @@ html[data-color-mode="dark"] .rin-vars-dialog {
 }
 
 .rin-vars-default {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--rin-font-mono);
   font-size: 0.72rem;
   color: var(--rin-text-muted);
   background: var(--rin-control-bg);
   border: 1px solid var(--rin-border);
-  border-radius: 0.35rem;
+  border-radius: var(--rin-radius-sm);
   padding: 0.1rem 0.4rem;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -294,21 +273,20 @@ html[data-color-mode="dark"] .rin-vars-dialog {
   width: 100%;
   height: 38px;
   padding: 0 0.75rem;
-  border-radius: 0.625rem;
-  border: 1px solid #85858e;
+  border-radius: var(--rin-radius-md);
+  border: 1px solid var(--rin-input-border);
   background: var(--rin-surface);
   color: var(--rin-text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--rin-font-mono);
   font-size: 0.8125rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &::placeholder {
-    color: var(--rin-text-muted);
-    opacity: 0.65;
+    color: var(--rin-text-subtle);
   }
 
   &:hover {
-    border-color: #52525b;
+    border-color: var(--rin-input-border-hover);
   }
 
   &:focus,
@@ -324,22 +302,6 @@ html[data-color-mode="dark"] .rin-vars-dialog {
   }
 }
 
-:root.dark .rin-vars-input,
-html[data-color-mode="dark"] .rin-vars-input {
-  background: #1b1b1f;
-  border-color: #686873;
-
-  &:hover {
-    border-color: #9898a2;
-  }
-
-  &:focus,
-  &:focus-visible {
-    border-color: var(--rin-accent);
-    outline: none;
-  }
-}
-
 .rin-vars-hint {
   margin: 0;
   font-size: 0.75rem;
@@ -350,12 +312,7 @@ html[data-color-mode="dark"] .rin-vars-input {
 .rin-vars-foot {
   padding: 0.75rem 1.25rem;
   border-top: 1px solid var(--rin-border);
-  background: var(--rin-surface-muted);
-}
-
-:root.dark .rin-vars-foot,
-html[data-color-mode="dark"] .rin-vars-foot {
-  background: rgb(255 255 255 / 0.03);
+  background: var(--rin-surface-subtle);
 }
 
 .rin-vars-reset-btn,
@@ -363,11 +320,11 @@ html[data-color-mode="dark"] .rin-vars-foot {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  height: 34px;
+  height: var(--rin-control-h);
   padding: 0 0.85rem;
-  border-radius: 0.55rem;
+  border-radius: var(--rin-radius-md);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 550;
   cursor: pointer;
   transition:
     background-color 0.15s ease,
@@ -388,19 +345,14 @@ html[data-color-mode="dark"] .rin-vars-foot {
 
   &:hover:not(:disabled) {
     color: var(--rin-text);
-    border-color: rgb(var(--rin-border-rgb) / 0.24);
-    background: var(--rin-control-hover);
+    border-color: var(--rin-border-strong);
+    background: var(--rin-hover);
   }
 
   &:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
-}
-
-:root.dark .rin-vars-reset-btn,
-html[data-color-mode="dark"] .rin-vars-reset-btn {
-  background: transparent;
 }
 
 .rin-vars-done-btn {

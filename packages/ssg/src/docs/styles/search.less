@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgb(0 0 0 / 0.28);
+  background: rgb(0 0 0 / 0.36);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-start;
@@ -18,28 +18,20 @@
 .rin-search-dialog {
   width: 100%;
   max-width: 600px;
-  border-radius: 1rem;
+  border-radius: var(--rin-radius-xl);
   border: 1px solid var(--rin-border);
-  background: var(--rin-surface);
-  box-shadow:
-    0 24px 48px -12px rgb(0 0 0 / 0.18),
-    0 4px 12px -2px rgb(0 0 0 / 0.08);
+  background: var(--rin-popover-bg);
+  box-shadow: var(--rin-shadow-modal);
   overflow: hidden;
 }
 
-:root.dark .rin-search-dialog,
-html[data-color-mode="dark"] .rin-search-dialog {
-  background: #242428;
-  border-color: rgb(255 255 255 / 0.12);
-}
-
 .rin-search-head {
-  padding: 0.625rem 0.875rem;
+  padding: 0.65rem 0.9rem;
   border-bottom: 1px solid var(--rin-border);
 }
 
 .rin-search-icon {
-  color: var(--rin-text-muted);
+  color: var(--rin-text-subtle);
   flex-shrink: 0;
 }
 
@@ -50,6 +42,10 @@ html[data-color-mode="dark"] .rin-search-dialog {
   background: transparent;
   color: var(--rin-text);
   font-size: 0.9375rem;
+
+  &::placeholder {
+    color: var(--rin-text-subtle);
+  }
 
   &::-webkit-search-cancel-button,
   &::-webkit-search-decoration {
@@ -73,6 +69,7 @@ html[data-color-mode="dark"] .rin-search-dialog {
 .rin-search-body {
   max-height: 55vh;
   overflow-y: auto;
+  scrollbar-width: thin;
   padding: 0.5rem;
 }
 
@@ -84,23 +81,25 @@ html[data-color-mode="dark"] .rin-search-dialog {
 .rin-search-item {
   display: block;
   padding: 0.625rem 0.75rem;
-  border-radius: 0.75rem;
+  border-radius: var(--rin-radius-md);
   text-decoration: none;
   color: var(--rin-text);
 
   &:hover,
   &.is-selected {
-    background: rgb(var(--rin-accent-rgb) / 0.08);
+    background: var(--rin-accent-soft);
   }
+
   &:focus-visible {
     outline: 2px solid var(--rin-accent-text);
     outline-offset: -2px;
-    background: rgb(var(--rin-accent-rgb) / 0.08);
+    background: var(--rin-accent-soft);
   }
+
   mark {
     background: rgb(var(--rin-accent-rgb) / 0.2);
     color: var(--rin-accent-text);
-    border-radius: 3px;
+    border-radius: var(--rin-radius-xs);
     padding: 0 2px;
   }
 }
@@ -121,9 +120,9 @@ html[data-color-mode="dark"] .rin-search-dialog {
 }
 
 .rin-search-foot {
-  padding: 0.5rem 0.875rem;
+  padding: 0.5rem 0.9rem;
   border-top: 1px solid var(--rin-border);
-  background: var(--rin-surface-muted);
+  background: var(--rin-surface-subtle);
 }
 
 .rin-not-found {
@@ -137,12 +136,10 @@ html[data-color-mode="dark"] .rin-search-dialog {
 .rin-not-found-card {
   width: 100%;
   max-width: 460px;
-  border-radius: 1rem;
-  border: 1px solid var(--rin-glass-border);
-  background: var(--rin-glass-bg);
-  backdrop-filter: var(--rin-glass-blur);
-  -webkit-backdrop-filter: var(--rin-glass-blur);
-  box-shadow: var(--rin-classic-shadow);
+  border-radius: var(--rin-radius-xl);
+  border: 1px solid var(--rin-border);
+  background: var(--rin-surface);
+  box-shadow: var(--rin-shadow-sm);
   padding: 2.5rem;
   text-align: center;
 }
