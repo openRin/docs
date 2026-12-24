@@ -126,7 +126,7 @@ describe("buildStaticSite with docs screenshots and lightbox", () => {
 
       const css = readFileSync(join(outDir, "assets", cssFile!), "utf8");
       expect(css).toContain(".rin-lightbox-dialog");
-      expect(css).toMatch(/\.rin-lightbox-dialog\{transition:opacity\s+(?:220ms|\.22s)\s+cubic-bezier\(0?\.22,\s*1,\s*0?\.36,\s*1\)/);
+      expect(css).toMatch(/\.rin-lightbox-dialog\{[^}]*transition:opacity\s+(?:220ms|\.22s)\s+cubic-bezier\(0?\.22,\s*1,\s*0?\.36,\s*1\)/);
       expect(css).not.toMatch(/\.rin-lightbox-dialog\{[^}]*cubic-bezier\([^)]+\)\s+ease/);
 
       const html = readFileSync(join(outDir, "index.html"), "utf8");
