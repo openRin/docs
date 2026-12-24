@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
-import type { BrowserMarkdownOptions } from "@openrin/markdown";
-import { renderMarkdownBrowser } from "@openrin/markdown/browser";
+import type { HookedMarkdownOptions } from "@openrin/markdown";
+import { renderMarkdownWithHooks } from "@openrin/markdown/browser";
 import { renderMarkdownEdgeFallback } from "@openrin/markdown/edge";
 import { parseFrontmatter } from "./frontmatter.ts";
 import { normalizeRoutePath, rewriteMarkdownLinks } from "./paths.ts";
@@ -11,7 +11,7 @@ export interface LoadMarkdownOptions {
   routePrefix?: string;
   base?: string;
   cleanUrls?: boolean;
-  markdown?: BrowserMarkdownOptions;
+  markdown?: HookedMarkdownOptions;
 }
 
 function collectMarkdownFiles(dir: string, relBase = ""): string[] {
@@ -89,7 +89,7 @@ export async function loadMarkdownDirectory(
     });
 
     const compiled = hasHooks
-      ? await renderMarkdownBrowser(rewrittenBody, opts.markdown)
+      ? await renderMarkdownWithHooks(rewrittenBody, opts.markdown)
       : await renderMarkdownEdgeFallback(rewrittenBody);
 
     const slug = relativeToSlug(relativePath);

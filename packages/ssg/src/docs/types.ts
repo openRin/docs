@@ -1,4 +1,4 @@
-import type { BrowserMarkdownOptions } from "@openrin/markdown";
+import type { HookedMarkdownOptions } from "@openrin/markdown";
 import type { MarkdownDocument } from "../types.ts";
 
 export type DocsNavIconName =
@@ -171,7 +171,7 @@ export interface DocsSiteConfig {
   defaultVersion: string;
   defaultLocale: string;
   versions: DocsVersionConfig[];
-  markdown?: BrowserMarkdownOptions;
+  markdown?: HookedMarkdownOptions;
   mermaid?: boolean | DocsMermaidConfig;
   readonly variables?: DocsVariablesConfig | Record<string, DocsVariablesConfig>;
   readonly deployWizardSlugs?: readonly string[];

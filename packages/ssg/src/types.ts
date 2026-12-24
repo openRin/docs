@@ -1,4 +1,4 @@
-import type { BrowserMarkdownOptions, CompiledMarkdownResult } from "@openrin/markdown";
+import type { CompiledMarkdownResult, HookedMarkdownOptions } from "@openrin/markdown";
 import type { SsrNode } from "@openrin/jsx";
 
 export interface CompiledStyleAsset {
@@ -35,7 +35,7 @@ export interface StaticSiteConfig {
   styles?: string[];
   routes: StaticRoute[] | (() => Promise<StaticRoute[]> | StaticRoute[]);
   extraFiles?: ExtraFile[] | (() => Promise<ExtraFile[]> | ExtraFile[]);
-  markdown?: BrowserMarkdownOptions;
+  markdown?: HookedMarkdownOptions;
   cleanUrls?: boolean;
   minifyCss?: boolean;
 }

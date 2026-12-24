@@ -4,46 +4,6 @@
 @import "@openrin/ui/styles/primitives.less";
 @import "@openrin/ui/styles/lightbox.less";
 
-// Patch invalid double-timing-function transition in @openrin/ui@1.1.0-alpha.1 lightbox.less
-// so close animations (Hero FLIP fly-back and fade-out) play smoothly instead of snapping to opacity: 0.
-.rin-lightbox-dialog {
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  &[data-closing="true"] {
-    pointer-events: none;
-    transition: opacity 220ms cubic-bezier(0.6, 0, 1, 1);
-
-    .rin-lightbox-topbar,
-    .rin-lightbox-toolbar,
-    .rin-lightbox-nav {
-      opacity: 0;
-      transition: opacity 160ms ease;
-    }
-  }
-
-  &[data-closing="true"][data-closing-mode="hero"] {
-    opacity: 1;
-
-    .rin-lightbox-img {
-      box-shadow: 0 0 0 rgb(0 0 0 / 0);
-    }
-  }
-}
-
-.rin-lightbox-img {
-  transition: opacity 150ms ease, box-shadow 220ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rin-lightbox-dialog,
-  .rin-lightbox-dialog::backdrop,
-  .rin-lightbox-topbar,
-  .rin-lightbox-toolbar,
-  .rin-lightbox-img {
-    transition: none;
-  }
-}
-
 @import "./tokens.less";
 @import "./prose.less";
 @import "./header.less";

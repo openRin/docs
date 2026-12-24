@@ -6,7 +6,7 @@ Multi-repo bilingual documentation hub for the `openRin/*` ecosystem (`https://d
 
 - **`v1` (`locale-bcp47`, default)** pulls bilingual Markdown docs from `main` across:
   - Core repositories: `openRin/Rin`, `openRin/sdk`, `openRin/stats`
-  - Official standalone plugins (16): `openRin/plugin-mailbox`, `openRin/plugin-demo-mode`, `openRin/plugin-db-migrator`, `openRin/plugin-entry-notice`, `openRin/plugin-shortlinks`, `openRin/plugin-reactions`, `openRin/plugin-friend-circle`, `openRin/plugin-media-shelf`, `openRin/plugin-guestbook`, `openRin/plugin-now`, `openRin/plugin-blog-cards`, `openRin/plugin-polls`, `openRin/plugin-downloads`, `openRin/plugin-showcase`, `openRin/plugin-custom-fields`, `openRin/plugin-comment-meta`
+  - Official standalone plugins (18): `openRin/plugin-mailbox`, `openRin/plugin-oauth-oidc`, `openRin/plugin-turnstile`, `openRin/plugin-demo-mode`, `openRin/plugin-db-migrator`, `openRin/plugin-entry-notice`, `openRin/plugin-shortlinks`, `openRin/plugin-reactions`, `openRin/plugin-friend-circle`, `openRin/plugin-media-shelf`, `openRin/plugin-guestbook`, `openRin/plugin-now`, `openRin/plugin-blog-cards`, `openRin/plugin-polls`, `openRin/plugin-downloads`, `openRin/plugin-showcase`, `openRin/plugin-custom-fields`, `openRin/plugin-comment-meta`
   - Official standalone theme (1): `openRin/theme-shiue`
 - **`v0` (`legacy-rspress`)** is frozen at the `v0.3.2` commit on `openRin/Rin`'s `legacy` branch for archival reference.
 
