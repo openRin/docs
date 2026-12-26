@@ -7,22 +7,48 @@ var cachedEntries=null;
 var activeIdx=-1;
 var lastSearchFocus=null;
 
-function esc(s){
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function safeSearchUrl(raw){
+  if(typeof raw!=="string")return null;
+  var s=raw.trim();
+  if(!s||/[\\u0000-\\u001f\\u007f]/.test(s))return null;
+  if(s.charAt(0)==="/"){
+    if(s.charAt(1)==="/"||s.charAt(1)==="\\\\")return null;
+    return s;
+  }
+  if(/^https?:\\/\\//i.test(s)){
+    try{
+      var u=new URL(s);
+      if(u.protocol==="http:"||u.protocol==="https:")return u.href;
+    }catch(_err){
+      return null;
+    }
+  }
+  return null;
 }
 
-function highlightMatch(text,q){
-  if(!q)return esc(text);
-  var idx=text.toLowerCase().indexOf(q.toLowerCase());
-  if(idx===-1)return esc(text);
-  return esc(text.slice(0,idx))+"<mark>"+esc(text.slice(idx,idx+q.length))+"</mark>"+esc(text.slice(idx+q.length));
+function appendHighlighted(parent,text,q){
+  var s=text==null?"":String(text);
+  if(!q){
+    parent.appendChild(document.createTextNode(s));
+    return;
+  }
+  var idx=s.toLowerCase().indexOf(q.toLowerCase());
+  if(idx===-1){
+    parent.appendChild(document.createTextNode(s));
+    return;
+  }
+  if(idx>0)parent.appendChild(document.createTextNode(s.slice(0,idx)));
+  var mark=document.createElement("mark");
+  mark.textContent=s.slice(idx,idx+q.length);
+  parent.appendChild(mark);
+  if(idx+q.length<s.length)parent.appendChild(document.createTextNode(s.slice(idx+q.length)));
 }
 
 function renderResults(q){
   if(!searchResults||!cachedEntries)return;
   var query=q.trim().toLowerCase();
   if(!query){
-    searchResults.innerHTML="";
+    searchResults.textContent="";
     if(searchEmpty)searchEmpty.hidden=false;
     activeIdx=-1;
     return;
@@ -31,29 +57,49 @@ function renderResults(q){
   var scored=[];
   for(var i=0;i<cachedEntries.length;i++){
     var item=cachedEntries[i];
-    var hay=(item.title+" "+(item.section||"")+" "+item.excerpt).toLowerCase();
+    if(!item||typeof item!=="object")continue;
+    var href=safeSearchUrl(item.url);
+    if(!href)continue;
+    var title=typeof item.title==="string"?item.title:"";
+    var section=typeof item.section==="string"?item.section:"";
+    var excerpt=typeof item.excerpt==="string"?item.excerpt:"";
+    var hay=(title+" "+section+" "+excerpt).toLowerCase();
     var ok=true;
     for(var t=0;t<tokens.length;t++){
       if(hay.indexOf(tokens[t])===-1){ok=false;break;}
     }
     if(!ok)continue;
     var score=0;
-    if(item.title.toLowerCase().indexOf(query)!==-1)score+=10;
-    if(item.section&&item.section.toLowerCase().indexOf(query)!==-1)score+=6;
-    if(!item.section)score+=2;
-    scored.push({item:item,score:score});
+    if(title.toLowerCase().indexOf(query)!==-1)score+=10;
+    if(section&&section.toLowerCase().indexOf(query)!==-1)score+=6;
+    if(!section)score+=2;
+    scored.push({title:title,section:section,excerpt:excerpt,href:href,score:score});
   }
   scored.sort(function(a,b){return b.score-a.score;});
   var top=scored.slice(0,12);
   if(searchEmpty)searchEmpty.hidden=top.length>0;
-  searchResults.innerHTML=top.map(function(row,idx){
-    var it=row.item;
-    var head=it.section?highlightMatch(it.title,tokens[0])+" · "+highlightMatch(it.section,tokens[0]):highlightMatch(it.title,tokens[0]);
-    return '<a class="rin-search-item'+(idx===0?' is-selected':'')+'" href="'+esc(it.url)+'">'+
-      '<div class="rin-search-item-title">'+head+'</div>'+
-      '<div class="rin-search-item-excerpt">'+highlightMatch(it.excerpt,tokens[0])+'</div>'+
-    '</a>';
-  }).join("");
+  searchResults.textContent="";
+  var frag=document.createDocumentFragment();
+  for(var j=0;j<top.length;j++){
+    var row=top[j];
+    var a=document.createElement("a");
+    a.className="rin-search-item"+(j===0?" is-selected":"");
+    a.setAttribute("href",row.href);
+    var titleEl=document.createElement("div");
+    titleEl.className="rin-search-item-title";
+    appendHighlighted(titleEl,row.title,tokens[0]);
+    if(row.section){
+      titleEl.appendChild(document.createTextNode(" · "));
+      appendHighlighted(titleEl,row.section,tokens[0]);
+    }
+    var excerptEl=document.createElement("div");
+    excerptEl.className="rin-search-item-excerpt";
+    appendHighlighted(excerptEl,row.excerpt,tokens[0]);
+    a.appendChild(titleEl);
+    a.appendChild(excerptEl);
+    frag.appendChild(a);
+  }
+  searchResults.appendChild(frag);
   activeIdx=top.length>0?0:-1;
 }
 
