@@ -47,6 +47,66 @@ const GENERATED_DIR = join(ROOT, ".generated-docs");
 const TMP_DIR = join(ROOT, ".tmp-sync");
 const PUBLIC_SRC = join(ROOT, "public");
 
+export const MAX_TARBALL_BYTES = 50 * 1024 * 1024;
+export const FETCH_TIMEOUT_MS = 30_000;
+
+export async function readResponseBytesWithLimit(
+  res: Response,
+  maxBytes: number = MAX_TARBALL_BYTES,
+  label = "response",
+): Promise<Uint8Array> {
+  const contentLengthHeader = res.headers.get("content-length")?.trim();
+  if (contentLengthHeader && /^\d+$/.test(contentLengthHeader)) {
+    const contentLength = Number(contentLengthHeader);
+    if (contentLength > maxBytes) {
+      await res.body?.cancel();
+      throw new Error(
+        `Tarball ${label} exceeds max allowed size (${contentLength} > ${maxBytes} bytes)`,
+      );
+    }
+  }
+
+  if (!res.body) {
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.byteLength > maxBytes) {
+      throw new Error(
+        `Tarball ${label} exceeds max allowed size (${bytes.byteLength} > ${maxBytes} bytes)`,
+      );
+    }
+    return bytes;
+  }
+
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value || value.byteLength === 0) continue;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        throw new Error(
+          `Tarball ${label} exceeds max allowed size (> ${maxBytes} bytes)`,
+        );
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const result = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return result;
+}
+
 function rewriteRepoRelativeLinks(dir: string, repo: string, ref: string): void {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -92,7 +152,11 @@ function mergeDirNoOverwrite(srcDir: string, destDir: string): void {
   }
 }
 
-async function fetchAndExtractRef(repo: string, ref: string, destDir: string): Promise<string> {
+export async function fetchAndExtractRef(
+  repo: string,
+  ref: string,
+  destDir: string,
+): Promise<string> {
   const url = `https://codeload.github.com/${repo}/tar.gz/${ref}`;
   const headers: Record<string, string> = { "User-Agent": "openrin-docs-sync" };
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -100,14 +164,19 @@ async function fetchAndExtractRef(repo: string, ref: string, destDir: string): P
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(url, { headers });
+  const res = await fetch(url, {
+    headers,
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
   if (!res.ok) {
+    await res.body?.cancel();
     throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
   }
 
+  const tarballBytes = await readResponseBytesWithLimit(res, MAX_TARBALL_BYTES, `${repo}@${ref}`);
   const safeName = `${repo.replace(/[^a-zA-Z0-9_-]/g, "_")}-${ref.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
   const tarPath = join(TMP_DIR, `${safeName}.tar.gz`);
-  writeFileSync(tarPath, new Uint8Array(await res.arrayBuffer()));
+  writeFileSync(tarPath, tarballBytes);
 
   mkdirSync(destDir, { recursive: true });
   const proc = spawnSync("tar", ["-xzf", tarPath, "-C", destDir, "--strip-components=1"], {
@@ -232,4 +301,6 @@ async function main() {
   console.log(`Synced ${manifest.versions.length} doc version(s) into .generated-docs/`);
 }
 
-await main();
+if (import.meta.main) {
+  await main();
+}
